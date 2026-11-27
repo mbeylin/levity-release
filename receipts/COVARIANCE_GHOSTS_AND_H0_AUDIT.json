@@ -1,0 +1,196 @@
+{
+  "generated_at": "2026-11-25T01:11:04.300Z",
+  "part1_law_b_covariance": {
+    "identity": "delta(G_{ab} u^a u^b) / (G_{ab} u^a u^b)_bar = delta_rho_tot / rho_tot_bar (exact at linear order in both synchronous and Newtonian gauges)",
+    "max_synchronous_rel_err": 5.972968332056505e-14,
+    "max_newtonian_rel_err": 2.0051086408351922e-16,
+    "max_gauge_transform_rel_err": 2.0304321613725292e-10,
+    "cases": [
+      {
+        "a": 1,
+        "syn_rel_err": 8.9611233026578e-15,
+        "newt_rel_err": 0,
+        "gauge_transform_rel_err": 2.0304321613725292e-10
+      },
+      {
+        "a": 0.5,
+        "syn_rel_err": 2.421016426984471e-15,
+        "newt_rel_err": 0,
+        "gauge_transform_rel_err": 3.0474615998333045e-11
+      },
+      {
+        "a": 0.2,
+        "syn_rel_err": 1.102907483404037e-14,
+        "newt_rel_err": 2.0051086408351922e-16,
+        "gauge_transform_rel_err": 1.2241002181962763e-10
+      },
+      {
+        "a": 0.0001,
+        "syn_rel_err": 5.972968332056505e-14,
+        "newt_rel_err": 0,
+        "gauge_transform_rel_err": 8.341210861232963e-11
+      }
+    ],
+    "ir_vacuum_regulator": {
+      "definition": "H_geom,reg = sqrt((1/3) G_{ab} u^a u^b + mu_IR^2)",
+      "H0_eV": 1.4400690946084617e-33,
+      "mu_IR_over_H0": 0.01,
+      "mu_IR_eV": 1.4400690946084617e-35,
+      "vacuum_ratio_Qrad_over_Hreg": 0,
+      "max_fractional_shift_z_ge_0": 0.000049998750062396624,
+      "fractional_shift_BBN": 6.783340116673452e-35
+    },
+    "v4_btot_sensitivity_bound": {
+      "Q8_bTot0": 12686.75254295213,
+      "Q8_bTot1": 12686.813276583523,
+      "Q8_bTot2": 12686.886148511065,
+      "dQ8_b2_minus_b0": 0.1336055589345051,
+      "slope_dQ8_per_unit_btot": 0.06680277946725255,
+      "effective_bias_shift_z0": -0.1565,
+      "effective_bias_shift_z2": -0.4624097176625082,
+      "effective_bias_shift_highz": -0.5,
+      "implied_dQ8_bound_range": [
+        0.010454634986625024,
+        0.033401389733626274
+      ]
+    }
+  },
+  "part2_ghosts_and_kallen_lehmann": {
+    "naive_inout_kinetic_matrix": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "kinetic_eigenvalues": [
+      -1,
+      1
+    ],
+    "kallen_lehmann_double_pole": {
+      "identity": "1/(p^2 + m^2)^2 = lim_{dm->0} [1/(p^2 + m^2) - 1/(p^2 + m^2 + dm)] / dm",
+      "propagator_split_rel_err_at_dm_1e6": 2.224529995209501e-7,
+      "test_positive_phi_increasing_integral": -0.6065306596969577,
+      "test_positive_phi_decreasing_integral": 0.6065306596969577,
+      "violates_nonnegative_spectral_measure": true,
+      "physical_implication": "A bare Box^{-2} pole violates Kallen-Lehmann spectral positivity (rho(s) >= 0) if extrapolated to UV infinity; a unitary quantum completion must regulate the retarded kernel below Lambda_EFT with a positive spectral density and a paired O(g_Delta^2) Schwinger-Keldysh noise kernel."
+    }
+  },
+  "part3_hubble_ladder_and_siren_drift": {
+    "inverse_distance_ladder": [
+      {
+        "model": "LCDM",
+        "H0": 68.241,
+        "rd_Mpc": 147.733,
+        "H0_times_rd": 10081.49
+      },
+      {
+        "model": "CPL",
+        "H0": 67.264,
+        "rd_Mpc": 147.442,
+        "H0_times_rd": 9917.51
+      },
+      {
+        "model": "V4_Reproj_b1",
+        "H0": 67.536,
+        "rd_Mpc": 147.352,
+        "H0_times_rd": 9951.64
+      },
+      {
+        "model": "V4_Unproj_b1",
+        "H0": 67.5,
+        "rd_Mpc": 147.369,
+        "H0_times_rd": 9947.45
+      },
+      {
+        "model": "V5_Qrad_Hfid_bTot0",
+        "H0": 67.483,
+        "rd_Mpc": 147.356,
+        "H0_times_rd": 9943.98
+      }
+    ],
+    "external_H0_offsets": {
+      "V4_Reproj_b1_H0_med_68": [
+        67.50542121445858,
+        66.96054721848468,
+        67.91243513051546
+      ],
+      "vs_SH0ES_external_units": -5.3217103707129105,
+      "vs_CCHP_TRGB_combined_external_units": -1.4901266218088522,
+      "vs_CCHP_TRGB_JWST_external_units": -0.586571969121444,
+      "vs_CCHP_JAGB_JWST_external_units": -0.10830029218159956
+    },
+    "z01_exact_vs_XiParam_diff": 0.005859090378917631,
+    "apparent_H0_GW_GR_drift": [
+      {
+        "z": 0.01,
+        "source": "exact small-z exp(delta_M0 * z)",
+        "dL_GW_over_EM": 0.9967,
+        "H0_GW_GR_inferred_med": 67.73,
+        "H0_GW_GR_conservative_68": [
+          67.17,
+          68.14
+        ],
+        "apparent_shift_pct": 0.33
+      },
+      {
+        "z": 0.1,
+        "source": "v4 2000-draw exact",
+        "dL_GW_over_EM": 0.9709,
+        "H0_GW_GR_inferred_med": 69.53,
+        "H0_GW_GR_conservative_68": [
+          68.91,
+          70
+        ],
+        "apparent_shift_pct": 3
+      },
+      {
+        "z": 0.3,
+        "source": "v4 2000-draw exact",
+        "dL_GW_over_EM": 0.9297,
+        "H0_GW_GR_inferred_med": 72.61,
+        "H0_GW_GR_conservative_68": [
+          71.87,
+          73.15
+        ],
+        "apparent_shift_pct": 7.56
+      },
+      {
+        "z": 0.5,
+        "source": "v4 2000-draw exact",
+        "dL_GW_over_EM": 0.903,
+        "H0_GW_GR_inferred_med": 74.75,
+        "H0_GW_GR_conservative_68": [
+          73.96,
+          75.34
+        ],
+        "apparent_shift_pct": 10.74
+      },
+      {
+        "z": 0.7,
+        "source": "v4 2000-draw exact",
+        "dL_GW_over_EM": 0.8852,
+        "H0_GW_GR_inferred_med": 76.26,
+        "H0_GW_GR_conservative_68": [
+          75.44,
+          76.88
+        ],
+        "apparent_shift_pct": 12.97
+      },
+      {
+        "z": 1,
+        "source": "v4 2000-draw exact",
+        "dL_GW_over_EM": 0.8685,
+        "H0_GW_GR_inferred_med": 77.72,
+        "H0_GW_GR_conservative_68": [
+          76.88,
+          78.35
+        ],
+        "apparent_shift_pct": 15.13
+      }
+    ]
+  }
+}

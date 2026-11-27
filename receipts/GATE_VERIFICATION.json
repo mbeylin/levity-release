@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "jeans_mass_test_Msun": 5842030863.723188,
+  "jeans_mass_rel_err": 5.283074835398882e-06,
+  "lee_shandarin_max_err": 4.7927557265958765e-06,
+  "classy_vs_camb_sigma": {
+    "1e+09": {
+      "classy": 4.8482,
+      "camb": 4.853,
+      "rel_diff": 0.001
+    },
+    "1e+10": {
+      "classy": 3.8932,
+      "camb": 3.896,
+      "rel_diff": 0.0007
+    },
+    "1e+11": {
+      "classy": 3.0187,
+      "camb": 3.021,
+      "rel_diff": 0.0008
+    },
+    "1e+12": {
+      "classy": 2.2376,
+      "camb": 2.239,
+      "rel_diff": 0.0006
+    }
+  },
+  "models_seeded": {
+    "K6_Jeans_Walther": {
+      "m2_seed": 16.72568,
+      "h": 0.6765,
+      "p0": 0.7076,
+      "z_peak": 1.327,
+      "w0": -0.9134,
+      "M_RT2_over_H02": 3.0456,
+      "bianchi_max_res": 1.9817788685423177e-06
+    },
+    "K6_Jeans_Walther_0p5x": {
+      "m2_seed": 17.17506,
+      "h": 0.6765,
+      "p0": 0.7283,
+      "z_peak": 1.541,
+      "w0": -0.9062,
+      "M_RT2_over_H02": 3.1274,
+      "bianchi_max_res": 1.1011937791005266e-06
+    },
+    "K6_Jeans_Walther_2p0x": {
+      "m2_seed": 16.31313,
+      "h": 0.6765,
+      "p0": 0.6835,
+      "z_peak": 1.115,
+      "w0": -0.9234,
+      "M_RT2_over_H02": 2.9704,
+      "bianchi_max_res": 3.222297518154064e-06
+    },
+    "K6_Jeans_Walther_H2": {
+      "m2_seed": 16.01393,
+      "h": 0.6765,
+      "p0": 0.7078,
+      "z_peak": 1.324,
+      "w0": -0.9325,
+      "M_RT2_over_H02": 2.916,
+      "bianchi_max_res": 1.3909134241725907e-06
+    },
+    "K6_Jeans_T6500": {
+      "m2_seed": 16.47473,
+      "h": 0.6765,
+      "p0": 0.7027,
+      "z_peak": 1.327,
+      "w0": -0.9154,
+      "M_RT2_over_H02": 2.9999,
+      "bianchi_max_res": 6.600209571636444e-09
+    },
+    "K6_Filter_Walther": {
+      "m2_seed": 17.50638,
+      "h": 0.6765,
+      "p0": 0.7494,
+      "z_peak": 1.792,
+      "w0": -0.8965,
+      "M_RT2_over_H02": 3.1877,
+      "bianchi_max_res": 1.55147640153042e-08
+    }
+  },
+  "primary_seed_coarse_Q6": 12697.5728,
+  "primary_seed_dQ6": 10.8522,
+  "primary_seed_blocks": {
+    "CamSpec_PR4": 10565.8101,
+    "lowTT": 23.4876,
+    "ThreeXTwoACTPlanck": 72.9071,
+    "lowEE": 396.2762,
+    "DESI": 8.7029,
+    "SN": 1630.3889
+  }
+}

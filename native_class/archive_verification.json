@@ -1,0 +1,12 @@
+{
+  "matched": 534,
+  "changed": [],
+  "counts": {
+    "btg_levity_v5_source_attribution": 22,
+    "btg_levity_v4_hardening": 512
+  },
+  "done_files": {
+    "btg_levity_v5_source_attribution": 10,
+    "btg_levity_v4_hardening": 486
+  }
+}

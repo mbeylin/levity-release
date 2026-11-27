@@ -1,0 +1,207 @@
+{
+  "generated_at": "2026-11-24T17:53:08.508Z",
+  "part1_primordial_impulse_audit": [
+    {
+      "pulse": "BBN_He4_7.07MeV_PitrouYp",
+      "z": 300000000,
+      "eV_per_cosmic_baryon": 1746926.3,
+      "Hi_times_green": 0.999939,
+      "LawA": {
+        "dU_green": 1.7533e-31,
+        "dU_ode": 1.7533e-31,
+        "ode_vs_green_rel": 1.31e-8,
+        "dU_radLim": 1.7535e-31,
+        "ratio_to_Usat_A": 2733
+      },
+      "LawB": {
+        "dU_green": 9.9157e-9,
+        "dU_ode": 9.9177e-9,
+        "ode_vs_green_rel": 0.0002,
+        "dU_analyticLim": 9.9164e-9,
+        "ratio_to_Usat_B": 0.001021
+      }
+    },
+    {
+      "pulse": "BBN_He4_6.68MeV_Yp025",
+      "z": 300000000,
+      "eV_per_cosmic_baryon": 1670000,
+      "Hi_times_green": 0.999939,
+      "LawA": {
+        "dU_green": 1.6761e-31,
+        "dU_ode": 1.6761e-31,
+        "ode_vs_green_rel": 1.31e-8,
+        "dU_radLim": 1.6763e-31,
+        "ratio_to_Usat_A": 2612
+      },
+      "LawB": {
+        "dU_green": 9.479e-9,
+        "dU_ode": 9.4809e-9,
+        "ode_vs_green_rel": 0.0002,
+        "dU_analyticLim": 9.4797e-9,
+        "ratio_to_Usat_B": 0.0009757
+      }
+    },
+    {
+      "pulse": "Recombination_allH_13.6eV",
+      "z": 1100,
+      "eV_per_cosmic_baryon": 13.6,
+      "Hi_times_green": 0.702998,
+      "LawA": {
+        "dU_green": 4.7337e-37,
+        "dU_ode": 4.7338e-37,
+        "ode_vs_green_rel": 0.0000231,
+        "dU_radLim": 1.3651e-36,
+        "ratio_to_Usat_A": 0.007378
+      },
+      "LawB": {
+        "dU_green": 3.5982e-9,
+        "dU_ode": 3.5981e-9,
+        "ode_vs_green_rel": 0.000023,
+        "dU_analyticLim": 4.5095e-9,
+        "ratio_to_Usat_B": 0.0003704
+      }
+    },
+    {
+      "pulse": "Recombination_Hfrac_13.6eV",
+      "z": 1100,
+      "eV_per_cosmic_baryon": 10.24,
+      "Hi_times_green": 0.702998,
+      "LawA": {
+        "dU_green": 3.5641e-37,
+        "dU_ode": 3.5642e-37,
+        "ode_vs_green_rel": 0.0000231,
+        "dU_radLim": 1.0278e-36,
+        "ratio_to_Usat_A": 0.005555
+      },
+      "LawB": {
+        "dU_green": 2.7091e-9,
+        "dU_ode": 2.709e-9,
+        "ode_vs_green_rel": 0.000023,
+        "dU_analyticLim": 3.3952e-9,
+        "ratio_to_Usat_B": 0.0002789
+      }
+    }
+  ],
+  "part2_single_unified_screening_table": [
+    {
+      "name": "Law B: Q_rad / H_geom (live)",
+      "dChi2_5": -13.833,
+      "dChi2_3": -10.889,
+      "DESI": 9.62,
+      "SN": 1630.57,
+      "H0": 67.67,
+      "gw_z1": 0.8689,
+      "m2": 17.171
+    },
+    {
+      "name": "Q_rad / H_fid (reprojected)",
+      "dChi2_5": -13.834,
+      "dChi2_3": -10.894,
+      "DESI": 9.62,
+      "SN": 1630.57,
+      "H0": 67.66,
+      "gw_z1": 0.8689,
+      "m2": 17.162
+    },
+    {
+      "name": "SFR_Reproj (primary)",
+      "dChi2_5": -13.821,
+      "dChi2_3": -10.831,
+      "DESI": 9.66,
+      "SN": 1630.59,
+      "H0": 67.66,
+      "gw_z1": 0.8685,
+      "m2": 17.222
+    },
+    {
+      "name": "Law A (phenom): Q_rad / (k_B T_eff)",
+      "dChi2_5": -13.67,
+      "dChi2_3": -11.03,
+      "DESI": 9.54,
+      "SN": 1630.43,
+      "H0": 67.72,
+      "gw_z1": 0.8723,
+      "m2": 16.814
+    },
+    {
+      "name": "DM_Collapse_ST (M_min=1e12)",
+      "dChi2_5": -13.295,
+      "dChi2_3": -10.118,
+      "DESI": 10.09,
+      "SN": 1630.81,
+      "H0": 67.6,
+      "gw_z1": 0.8639,
+      "m2": 17.52
+    },
+    {
+      "name": "Smooth_Clock_a2",
+      "dChi2_5": -13.132,
+      "dChi2_3": -11.28,
+      "DESI": 9.56,
+      "SN": 1630,
+      "H0": 67.54,
+      "gw_z1": 0.8821,
+      "m2": 16.097
+    },
+    {
+      "name": "DM_Collapse_ST (M_min=1e11)",
+      "dChi2_5": -12.984,
+      "dChi2_3": -10.735,
+      "DESI": 9.67,
+      "SN": 1630.42,
+      "H0": 67.8,
+      "gw_z1": 0.8733,
+      "m2": 16.513
+    },
+    {
+      "name": "H-free J_div (tau_* psi)",
+      "dChi2_5": -11.578,
+      "dChi2_3": -9.715,
+      "DESI": 9.96,
+      "SN": 1630.78,
+      "H0": 67.91,
+      "gw_z1": 0.8819,
+      "m2": 16.035
+    },
+    {
+      "name": "H-free Q_rad (tau_* Q_rad)",
+      "dChi2_5": -11.448,
+      "dChi2_3": -9.633,
+      "DESI": 9.99,
+      "SN": 1630.8,
+      "H0": 67.91,
+      "gw_z1": 0.8821,
+      "m2": 15.997
+    }
+  ],
+  "part3_subsidiary_checks": {
+    "symmetric_pair_operator_max_diff": 0,
+    "pair_basis_table": [
+      {
+        "state": "|00>",
+        "lhs": 0,
+        "rhs": 0,
+        "diff": 0
+      },
+      {
+        "state": "|01>",
+        "lhs": 0.5,
+        "rhs": 0.5,
+        "diff": 0
+      },
+      {
+        "state": "|10>",
+        "lhs": 0.5,
+        "rhs": 0.5,
+        "diff": 0
+      },
+      {
+        "state": "|11>",
+        "lhs": 0,
+        "rhs": 0,
+        "diff": 0
+      }
+    ],
+    "Q2_IR_AMM97_exact": 8.02778
+  }
+}

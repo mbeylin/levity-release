@@ -1,0 +1,343 @@
+{
+  "locked_geometry_sn_catalog_eval": {
+    "LCDM_locked": {
+      "DES_Dovekie_1820": 1634.538,
+      "PantheonPlus_1590": 1405.323,
+      "Union3_22": 27.996,
+      "DESI_DR2_13": 13.281,
+      "Q6_profile": 12686.7206,
+      "dchi2_Dovekie_vs_LCDM": 0.0,
+      "dchi2_PantheonPlus_vs_LCDM": 0.0,
+      "dchi2_Union3_vs_LCDM": 0.0
+    },
+    "K6_Jeans_Walther_Homog": {
+      "DES_Dovekie_1820": 1630.348,
+      "PantheonPlus_1590": 1402.52,
+      "Union3_22": 23.662,
+      "DESI_DR2_13": 8.891,
+      "Q6_profile": 12673.4866,
+      "dchi2_Dovekie_vs_LCDM": -4.19,
+      "dchi2_PantheonPlus_vs_LCDM": -2.803,
+      "dchi2_Union3_vs_LCDM": -4.334
+    },
+    "K6_Jeans_Walther_Local_dQ": {
+      "DES_Dovekie_1820": 1630.348,
+      "PantheonPlus_1590": 1402.519,
+      "Union3_22": 23.665,
+      "DESI_DR2_13": 8.883,
+      "Q6_profile": 12674.3608,
+      "dchi2_Dovekie_vs_LCDM": -4.19,
+      "dchi2_PantheonPlus_vs_LCDM": -2.804,
+      "dchi2_Union3_vs_LCDM": -4.331
+    },
+    "Branch_T_locked": {
+      "DES_Dovekie_1820": 1630.728,
+      "PantheonPlus_1590": 1402.992,
+      "Union3_22": 22.991,
+      "DESI_DR2_13": 9.629,
+      "Q6_profile": 12674.3053,
+      "dchi2_Dovekie_vs_LCDM": -3.81,
+      "dchi2_PantheonPlus_vs_LCDM": -2.331,
+      "dchi2_Union3_vs_LCDM": -5.005
+    },
+    "Weyl_T_locked": {
+      "DES_Dovekie_1820": 1629.968,
+      "PantheonPlus_1590": 1402.778,
+      "Union3_22": 23.256,
+      "DESI_DR2_13": 8.78,
+      "Q6_profile": 12673.3567,
+      "dchi2_Dovekie_vs_LCDM": -4.57,
+      "dchi2_PantheonPlus_vs_LCDM": -2.545,
+      "dchi2_Union3_vs_LCDM": -4.74
+    },
+    "Clock_a2_locked": {
+      "DES_Dovekie_1820": 1629.876,
+      "PantheonPlus_1590": 1402.934,
+      "Union3_22": 23.108,
+      "DESI_DR2_13": 8.886,
+      "Q6_profile": 12673.199,
+      "dchi2_Dovekie_vs_LCDM": -4.662,
+      "dchi2_PantheonPlus_vs_LCDM": -2.389,
+      "dchi2_Union3_vs_LCDM": -4.888
+    }
+  },
+  "reoptimized_3block_sn_swaps": {
+    "DES_Dovekie": {
+      "LCDM": {
+        "chi2_tot": 1649.467,
+        "CMB": 2.312,
+        "BAO": 12.321,
+        "SN": 1634.833,
+        "H0": 68.283,
+        "wm": 0.14108
+      },
+      "K6_Jeans_Walther": {
+        "chi2_tot": 1639.284,
+        "CMB": 0.119,
+        "BAO": 8.777,
+        "SN": 1630.389,
+        "H0": 67.592,
+        "wm": 0.14254,
+        "m2": 16.642
+      },
+      "dchi2_K6_vs_LCDM": -10.182,
+      "dBAO": -3.545,
+      "dSN": -4.444,
+      "dCMB": -2.193
+    },
+    "PantheonPlus": {
+      "LCDM": {
+        "chi2_tot": 1420.157,
+        "CMB": 2.501,
+        "BAO": 12.021,
+        "SN": 1405.635,
+        "H0": 68.321,
+        "wm": 0.14101
+      },
+      "K6_Jeans_Walther": {
+        "chi2_tot": 1411.456,
+        "CMB": 0.118,
+        "BAO": 8.777,
+        "SN": 1402.561,
+        "H0": 67.591,
+        "wm": 0.14254,
+        "m2": 16.641
+      },
+      "dchi2_K6_vs_LCDM": -8.701,
+      "dBAO": -3.244,
+      "dSN": -3.074,
+      "dCMB": -2.383
+    },
+    "Union3": {
+      "LCDM": {
+        "chi2_tot": 42.798,
+        "CMB": 2.562,
+        "BAO": 11.932,
+        "SN": 28.304,
+        "H0": 68.333,
+        "wm": 0.14098
+      },
+      "K6_Jeans_Walther": {
+        "chi2_tot": 32.403,
+        "CMB": 0.064,
+        "BAO": 8.848,
+        "SN": 23.491,
+        "H0": 67.518,
+        "wm": 0.14267,
+        "m2": 16.588
+      },
+      "dchi2_K6_vs_LCDM": -10.395,
+      "dBAO": -3.084,
+      "dSN": -4.813,
+      "dCMB": -2.498
+    },
+    "No_SN": {
+      "LCDM": {
+        "chi2_tot": 14.382,
+        "CMB": 3.105,
+        "BAO": 11.277,
+        "SN": 0.0,
+        "H0": 68.434,
+        "wm": 0.14078
+      },
+      "K6_Jeans_Walther": {
+        "chi2_tot": 8.889,
+        "CMB": 0.098,
+        "BAO": 8.792,
+        "SN": 0.0,
+        "H0": 67.567,
+        "wm": 0.14258,
+        "m2": 16.623
+      },
+      "dchi2_K6_vs_LCDM": -5.493,
+      "dBAO": -2.486,
+      "dSN": 0.0,
+      "dCMB": -3.008
+    }
+  },
+  "nextgen_discriminators_at_locked_bestfit": {
+    "K6_Jeans_Walther_vs_LCDM_locked": {
+      "StageIV_Geo": {
+        "total_dchi2": 46.17,
+        "sigma": 6.8,
+        "BAO": 23.46,
+        "Roman_SN": 22.71,
+        "GW_Sirens": 0.0
+      },
+      "LISA": {
+        "total_dchi2": 432.45,
+        "sigma": 20.8,
+        "BAO": 23.46,
+        "Roman_SN": 22.71,
+        "GW_Sirens": 386.28
+      },
+      "ET": {
+        "total_dchi2": 6208.77,
+        "sigma": 78.8,
+        "BAO": 23.46,
+        "Roman_SN": 22.71,
+        "GW_Sirens": 6162.6
+      },
+      "SpecS5": {
+        "total_dchi2": 6243.63,
+        "sigma": 79.02,
+        "BAO": 58.32,
+        "Roman_SN": 22.71,
+        "GW_Sirens": 6162.6
+      }
+    },
+    "K6_Jeans_Walther_vs_Branch_T_locked": {
+      "StageIV_Geo": {
+        "total_dchi2": 9.38,
+        "sigma": 3.06,
+        "BAO": 6.3,
+        "Roman_SN": 3.08,
+        "GW_Sirens": 0.0
+      },
+      "LISA": {
+        "total_dchi2": 10.35,
+        "sigma": 3.22,
+        "BAO": 6.3,
+        "Roman_SN": 3.08,
+        "GW_Sirens": 0.97
+      },
+      "ET": {
+        "total_dchi2": 32.98,
+        "sigma": 5.74,
+        "BAO": 6.3,
+        "Roman_SN": 3.08,
+        "GW_Sirens": 23.6
+      },
+      "SpecS5": {
+        "total_dchi2": 42.28,
+        "sigma": 6.5,
+        "BAO": 15.6,
+        "Roman_SN": 3.08,
+        "GW_Sirens": 23.6
+      }
+    },
+    "K6_Jeans_Walther_vs_Weyl_T_locked": {
+      "StageIV_Geo": {
+        "total_dchi2": 3.5,
+        "sigma": 1.87,
+        "BAO": 1.71,
+        "Roman_SN": 1.79,
+        "GW_Sirens": 0.0
+      },
+      "LISA": {
+        "total_dchi2": 6.47,
+        "sigma": 2.54,
+        "BAO": 1.71,
+        "Roman_SN": 1.79,
+        "GW_Sirens": 2.97
+      },
+      "ET": {
+        "total_dchi2": 47.93,
+        "sigma": 6.92,
+        "BAO": 1.71,
+        "Roman_SN": 1.79,
+        "GW_Sirens": 44.43
+      },
+      "SpecS5": {
+        "total_dchi2": 50.44,
+        "sigma": 7.1,
+        "BAO": 4.22,
+        "Roman_SN": 1.79,
+        "GW_Sirens": 44.43
+      }
+    },
+    "K6_Jeans_Walther_vs_Clock_a2_locked": {
+      "StageIV_Geo": {
+        "total_dchi2": 5.91,
+        "sigma": 2.43,
+        "BAO": 2.41,
+        "Roman_SN": 3.5,
+        "GW_Sirens": 0.0
+      },
+      "LISA": {
+        "total_dchi2": 8.27,
+        "sigma": 2.88,
+        "BAO": 2.41,
+        "Roman_SN": 3.5,
+        "GW_Sirens": 2.36
+      },
+      "ET": {
+        "total_dchi2": 39.27,
+        "sigma": 6.27,
+        "BAO": 2.41,
+        "Roman_SN": 3.5,
+        "GW_Sirens": 33.36
+      },
+      "SpecS5": {
+        "total_dchi2": 42.81,
+        "sigma": 6.54,
+        "BAO": 5.95,
+        "Roman_SN": 3.5,
+        "GW_Sirens": 33.36
+      }
+    }
+  },
+  "xi_comparison_table": [
+    {
+      "z": 0.0,
+      "K6_Jeans_Walther_Homog": 1.0,
+      "Branch_T_locked": 1.0,
+      "Weyl_T_locked": 1.0,
+      "Clock_a2_locked": 1.0
+    },
+    {
+      "z": 0.3,
+      "K6_Jeans_Walther_Homog": 0.9344,
+      "Branch_T_locked": 0.9304,
+      "Weyl_T_locked": 0.9395,
+      "Clock_a2_locked": 0.9386
+    },
+    {
+      "z": 0.5,
+      "K6_Jeans_Walther_Homog": 0.9061,
+      "Branch_T_locked": 0.9006,
+      "Weyl_T_locked": 0.9135,
+      "Clock_a2_locked": 0.9123
+    },
+    {
+      "z": 0.8,
+      "K6_Jeans_Walther_Homog": 0.8823,
+      "Branch_T_locked": 0.8754,
+      "Weyl_T_locked": 0.8918,
+      "Clock_a2_locked": 0.8904
+    },
+    {
+      "z": 1.0,
+      "K6_Jeans_Walther_Homog": 0.8724,
+      "Branch_T_locked": 0.8652,
+      "Weyl_T_locked": 0.8829,
+      "Clock_a2_locked": 0.8815
+    },
+    {
+      "z": 1.5,
+      "K6_Jeans_Walther_Homog": 0.8589,
+      "Branch_T_locked": 0.8521,
+      "Weyl_T_locked": 0.8711,
+      "Clock_a2_locked": 0.8697
+    },
+    {
+      "z": 2.0,
+      "K6_Jeans_Walther_Homog": 0.8534,
+      "Branch_T_locked": 0.8474,
+      "Weyl_T_locked": 0.8662,
+      "Clock_a2_locked": 0.8649
+    },
+    {
+      "z": 3.0,
+      "K6_Jeans_Walther_Homog": 0.8503,
+      "Branch_T_locked": 0.8452,
+      "Weyl_T_locked": 0.8629,
+      "Clock_a2_locked": 0.8617
+    }
+  ],
+  "cM_z0_estimate": {
+    "K6_Jeans_Walther_Homog": -0.496,
+    "Branch_T_locked": -0.526
+  },
+  "gwtc4_v2_note": "K6_Jeans_Walther_Homog predicts Xi(z=1)=0.8724 (within 0.4% of Paper 1's 0.869 and Branch T's 0.8652), fully compatible with all 5 LVK GWTC-4.0 v2 analyses (10.5281/zenodo.22284039)."
+}

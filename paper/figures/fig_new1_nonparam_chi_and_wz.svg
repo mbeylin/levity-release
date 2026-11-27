@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="435" viewBox="0 0 1080 435">
+  <rect width="1080" height="435" fill="#ffffff"/>
+
+  <!-- Panel A -->
+  <text x="78" y="28" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">A.  Non-Parametric Spline Check of χ(ln x)</text>
+  <rect x="78" y="48" width="427" height="320" fill="#fafbfc" stroke="#475569" stroke-width="1.1"/>
+  
+    <line x1="78" y1="368.0" x2="505" y2="368.0" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="69" y="372.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">0.0</text>
+  
+    <line x1="78" y1="313.8" x2="505" y2="313.8" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="69" y="318.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">0.2</text>
+  
+    <line x1="78" y1="259.5" x2="505" y2="259.5" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="69" y="264.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">0.4</text>
+  
+    <line x1="78" y1="205.3" x2="505" y2="205.3" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="69" y="209.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">0.6</text>
+  
+    <line x1="78" y1="151.1" x2="505" y2="151.1" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="69" y="155.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">0.8</text>
+  
+    <line x1="78" y1="96.8" x2="505" y2="96.8" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="69" y="101.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">1.0</text>
+  
+  
+    <line x1="90.2" y1="48" x2="90.2" y2="368" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="90.2" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">-4</text>
+  
+    <line x1="151.2" y1="48" x2="151.2" y2="368" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="151.2" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">-3</text>
+  
+    <line x1="212.2" y1="48" x2="212.2" y2="368" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="212.2" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">-2</text>
+  
+    <line x1="273.2" y1="48" x2="273.2" y2="368" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="273.2" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">-1</text>
+  
+    <line x1="334.2" y1="48" x2="334.2" y2="368" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="334.2" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">0</text>
+  
+    <line x1="395.2" y1="48" x2="395.2" y2="368" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="395.2" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">1</text>
+  
+    <line x1="456.2" y1="48" x2="456.2" y2="368" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="456.2" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">2</text>
+  
+
+  <path d="M90.20,363.12 L92.18,362.96 L94.17,362.80 L96.15,362.63 L98.13,362.46 L100.11,362.28 L102.09,362.10 L104.08,361.90 L106.06,361.71 L108.04,361.50 L110.03,361.30 L112.01,361.08 L113.99,360.86 L115.97,360.63 L117.96,360.39 L119.94,360.15 L121.92,359.90 L123.90,359.64 L125.89,359.37 L127.87,359.09 L129.85,358.81 L131.83,358.52 L133.81,358.21 L135.80,357.90 L137.78,357.58 L139.76,357.25 L141.75,356.91 L143.73,356.56 L145.71,356.20 L147.69,355.83 L149.68,355.44 L151.66,355.05 L153.64,354.64 L155.62,354.22 L157.61,353.79 L159.59,353.35 L161.57,352.89 L163.55,352.42 L165.54,351.93 L167.52,351.44 L169.50,350.92 L171.48,350.39 L173.47,349.85 L175.45,349.29 L177.43,348.72 L179.41,348.13 L181.40,347.52 L183.38,346.90 L185.36,346.26 L187.34,345.60 L189.32,344.92 L191.31,344.23 L193.29,343.51 L195.27,342.78 L197.25,342.03 L199.24,341.25 L201.22,340.46 L203.20,339.64 L205.19,338.81 L207.17,337.95 L209.15,337.07 L211.13,336.17 L213.12,335.24 L215.10,334.30 L217.08,333.33 L219.06,332.33 L221.05,331.31 L223.03,330.27 L225.01,329.20 L226.99,328.11 L228.98,326.99 L230.96,325.84 L232.94,324.67 L234.92,323.48 L236.91,322.26 L238.89,321.01 L240.87,319.73 L242.85,318.43 L244.84,317.10 L246.82,315.74 L248.80,314.35 L250.78,312.94 L252.77,311.50 L254.75,310.04 L256.73,308.54 L258.71,307.02 L260.70,305.47 L262.68,303.89 L264.66,302.29 L266.64,300.65 L268.63,299.00 L270.61,297.31 L272.59,295.60 L274.57,293.86 L276.56,292.10 L278.54,290.31 L280.52,288.49 L282.50,286.66 L284.49,284.79 L286.47,282.91 L288.45,281.00 L290.43,279.07 L292.41,277.11 L294.40,275.14 L296.38,273.14 L298.36,271.13 L300.35,269.10 L302.33,267.05 L304.31,264.98 L306.29,262.89 L308.28,260.79 L310.26,258.68 L312.24,256.55 L314.22,254.41 L316.21,252.26 L318.19,250.10 L320.17,247.93 L322.15,245.75 L324.13,243.57 L326.12,241.38 L328.10,239.18 L330.08,236.98 L332.06,234.78 L334.05,232.58 L336.03,230.37 L338.01,228.17 L340.00,225.97 L341.98,223.77 L343.96,221.58 L345.94,219.40 L347.93,217.22 L349.91,215.04 L351.89,212.88 L353.87,210.73 L355.86,208.59 L357.84,206.46 L359.82,204.34 L361.80,202.24 L363.79,200.16 L365.77,198.08 L367.75,196.03 L369.73,194.00 L371.72,191.98 L373.70,189.98 L375.68,188.00 L377.66,186.05 L379.65,184.11 L381.63,182.20 L383.61,180.31 L385.59,178.44 L387.57,176.60 L389.56,174.78 L391.54,172.99 L393.52,171.22 L395.50,169.48 L397.49,167.76 L399.47,166.08 L401.45,164.41 L403.44,162.78 L405.42,161.17 L407.40,159.59 L409.38,158.03 L411.37,156.51 L413.35,155.01 L415.33,153.53 L417.31,152.09 L419.30,150.67 L421.28,149.29 L423.26,147.92 L425.24,146.59 L427.23,145.28 L429.21,144.00 L431.19,142.75 L433.17,141.52 L435.16,140.32 L437.14,139.15 L439.12,138.00 L441.10,136.88 L443.09,135.78 L445.07,134.71 L447.05,133.66 L449.03,132.64 L451.01,131.64 L453.00,130.66 L454.98,129.71 L456.96,128.79 L458.94,127.88 L460.93,127.00 L462.91,126.14 L464.89,125.30 L466.88,124.48 L468.86,123.68 L470.84,122.91 L472.82,122.15 L474.81,121.41 L476.79,120.70 L478.77,120.00 L480.75,119.32 L482.74,118.66 L484.72,118.01 L486.70,117.39" fill="none" stroke="#be123c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+  <path d="M90.20,348.84 L92.18,348.23 L94.17,347.60 L96.15,346.96 L98.13,346.29 L100.11,345.60 L102.09,344.89 L104.08,344.17 L106.06,343.41 L108.04,342.64 L110.03,341.85 L112.01,341.03 L113.99,340.18 L115.97,339.31 L117.96,338.42 L119.94,337.50 L121.92,336.55 L123.90,335.57 L125.89,334.57 L127.87,333.54 L129.85,332.48 L131.83,331.39 L133.81,330.27 L135.80,329.11 L137.78,327.93 L139.76,326.71 L141.75,325.45 L143.73,324.17 L145.71,322.84 L147.69,321.49 L149.68,320.09 L151.66,318.66 L153.64,317.19 L155.62,315.68 L157.61,314.14 L159.59,312.55 L161.57,310.92 L163.55,309.25 L165.54,307.54 L167.52,305.79 L169.50,303.99 L171.48,302.15 L173.47,300.27 L175.45,298.34 L177.43,296.36 L179.41,294.34 L181.40,292.28 L183.38,290.16 L185.36,288.01 L187.34,285.80 L189.32,283.54 L191.31,281.24 L193.29,278.89 L195.27,276.50 L197.25,274.05 L199.24,271.56 L201.22,269.02 L203.20,266.43 L205.19,263.80 L207.17,261.12 L209.15,258.39 L211.13,255.62 L213.12,252.80 L215.10,249.94 L217.08,247.04 L219.06,244.09 L221.05,241.10 L223.03,238.07 L225.01,235.01 L226.99,231.90 L228.98,228.76 L230.96,225.59 L232.94,222.39 L234.92,219.15 L236.91,215.89 L238.89,212.60 L240.87,209.29 L242.85,205.96 L244.84,202.61 L246.82,199.24 L248.80,195.87 L250.78,192.48 L252.77,189.09 L254.75,185.70 L256.73,182.31 L258.71,178.92 L260.70,175.55 L262.68,172.19 L264.66,168.84 L266.64,165.51 L268.63,162.22 L270.61,158.95 L272.59,155.71 L274.57,152.52 L276.56,149.37 L278.54,146.26 L280.52,143.21 L282.50,140.22 L284.49,137.29 L286.47,134.43 L288.45,131.64 L290.43,128.93 L292.41,126.29 L294.40,123.75 L296.38,121.29 L298.36,118.93 L300.35,116.67 L302.33,114.51 L304.31,112.46 L306.29,110.52 L308.28,108.70 L310.26,107.00 L312.24,105.41 L314.22,103.96 L316.21,102.63 L318.19,101.43 L320.17,100.37 L322.15,99.44 L324.13,98.65 L326.12,98.00 L328.10,97.49 L330.08,97.12 L332.06,96.90 L334.05,96.81 L336.03,96.87 L338.01,97.08 L340.00,97.42 L341.98,97.91 L343.96,98.54 L345.94,99.31 L347.93,100.22 L349.91,101.26 L351.89,102.44 L353.87,103.74 L355.86,105.18 L357.84,106.74 L359.82,108.43 L361.80,110.23 L363.79,112.16 L365.77,114.19 L367.75,116.33 L369.73,118.58 L371.72,120.92 L373.70,123.36 L375.68,125.90 L377.66,128.52 L379.65,131.22 L381.63,134.00 L383.61,136.85 L385.59,139.77 L387.57,142.75 L389.56,145.79 L391.54,148.89 L393.52,152.03 L395.50,155.22 L397.49,158.45 L399.47,161.71 L401.45,165.01 L403.44,168.33 L405.42,171.67 L407.40,175.03 L409.38,178.40 L411.37,181.79 L413.35,185.18 L415.33,188.57 L417.31,191.96 L419.30,195.35 L421.28,198.72 L423.26,202.09 L425.24,205.44 L427.23,208.78 L429.21,212.09 L431.19,215.38 L433.17,218.65 L435.16,221.89 L437.14,225.10 L439.12,228.28 L441.10,231.42 L443.09,234.53 L445.07,237.60 L447.05,240.64 L449.03,243.63 L451.01,246.59 L453.00,249.50 L454.98,252.37 L456.96,255.19 L458.94,257.97 L460.93,260.70 L462.91,263.39 L464.89,266.03 L466.88,268.63 L468.86,271.17 L470.84,273.67 L472.82,276.12 L474.81,278.53 L476.79,280.89 L478.77,283.19 L480.75,285.45 L482.74,287.67 L484.72,289.84 L486.70,291.96" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90.20,310.07 L242.70,171.91 L334.20,96.81 L395.20,178.84 L486.70,368.00" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7,4"/>
+  <circle cx="90.2" cy="310.1" r="5.2" fill="#0f766e" stroke="#fff" stroke-width="1.6"/><circle cx="242.7" cy="171.9" r="5.2" fill="#0f766e" stroke="#fff" stroke-width="1.6"/><circle cx="334.2" cy="96.8" r="5.2" fill="#0f766e" stroke="#fff" stroke-width="1.6"/><circle cx="395.2" cy="178.8" r="5.2" fill="#0f766e" stroke="#fff" stroke-width="1.6"/><circle cx="486.7" cy="368.0" r="5.2" fill="#0f766e" stroke="#fff" stroke-width="1.6"/>
+
+  <!-- Legend A -->
+  <rect x="90" y="270" width="276" height="86" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="100" y1="291" x2="126" y2="291" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="134" y="295" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="600" fill="#0f172a">4p(1−p) = 4x/(1+x)²  (Δχ² = −10.07)</text>
+  <line x1="100" y1="315" x2="126" y2="315" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="6,3"/>
+  <circle cx="113" cy="315" r="4.2" fill="#0f766e" stroke="#fff" stroke-width="1.3"/>
+  <text x="134" y="319" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="600" fill="#0f766e">Free 4-node spline  (Δχ² = −10.47)</text>
+  <line x1="100" y1="339" x2="126" y2="339" stroke="#be123c" stroke-width="2.2" stroke-dasharray="5,4"/>
+  <text x="134" y="343" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.3" fill="#be123c">Monotone x/(1+x)  (−3.18; +6.89 worse)</text>
+
+  <text x="291.5" y="416" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Log Saturation Ratio  ln(U / U_sat)</text>
+  <text x="24" y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a" transform="rotate(-90 24 208)" text-anchor="middle">Normalized Kernel  χ(ln x) / χ(0)</text>
+
+  <!-- Panel B -->
+  <text x="595" y="28" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">B.  Dark-Energy Equation of State and Density</text>
+  <rect x="595" y="48" width="410" height="320" fill="#fafbfc" stroke="#475569" stroke-width="1.1"/>
+  
+    <line x1="595" y1="325.3" x2="1005" y2="325.3" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="586" y="329.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#1d4ed8" text-anchor="end">-1.4</text>
+  
+    <line x1="595" y1="240.0" x2="1005" y2="240.0" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="586" y="244.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#1d4ed8" text-anchor="end">-1.2</text>
+  
+    <line x1="595" y1="154.7" x2="1005" y2="154.7" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="586" y="159.2" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#1d4ed8" text-anchor="end">-1.0</text>
+  
+    <line x1="595" y1="69.3" x2="1005" y2="69.3" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="586" y="73.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#1d4ed8" text-anchor="end">-0.8</text>
+  
+  
+    <text x="1014" y="329.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#0f766e" text-anchor="start">0.5</text>
+  
+    <text x="1014" y="244.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#0f766e" text-anchor="start">0.7</text>
+  
+    <text x="1014" y="159.2" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#0f766e" text-anchor="start">0.9</text>
+  
+    <text x="1014" y="116.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#0f766e" text-anchor="start">1.0</text>
+  
+    <text x="1014" y="73.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#0f766e" text-anchor="start">1.1</text>
+  
+  
+    <line x1="595.0" y1="48" x2="595.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="595.0" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">0.0</text>
+  
+    <line x1="677.0" y1="48" x2="677.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="677.0" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">0.5</text>
+  
+    <line x1="759.0" y1="48" x2="759.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="759.0" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">1.0</text>
+  
+    <line x1="841.0" y1="48" x2="841.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="841.0" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">1.5</text>
+  
+    <line x1="923.0" y1="48" x2="923.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="923.0" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">2.0</text>
+  
+    <line x1="1005.0" y1="48" x2="1005.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="1005.0" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">2.5</text>
+  
+
+  <path d="M845.49,366.04 L843.12,362.09 L840.77,358.15 L838.43,354.24 L836.11,350.36 L833.79,346.50 L831.50,342.66 L829.21,338.85 L826.94,335.07 L824.68,331.32 L822.43,327.60 L820.20,323.91 L817.98,320.25 L815.77,316.62 L813.57,313.03 L811.39,309.47 L809.22,305.94 L807.06,302.45 L804.91,298.99 L802.78,295.57 L800.66,292.19 L798.55,288.84 L796.45,285.53 L794.36,282.26 L792.29,279.02 L790.23,275.82 L788.18,272.67 L786.14,269.55 L784.11,266.46 L782.10,263.42 L780.09,260.42 L778.10,257.45 L776.12,254.53 L774.15,251.64 L772.19,248.80 L770.25,245.99 L768.31,243.22 L766.39,240.49 L764.47,237.81 L762.57,235.16 L760.68,232.55 L758.79,229.98 L756.92,227.44 L755.06,224.95 L753.21,222.50 L751.38,220.08 L749.55,217.70 L747.73,215.37 L745.92,213.06 L744.12,210.80 L742.34,208.57 L740.56,206.38 L738.79,204.23 L737.04,202.11 L735.29,200.04 L733.55,197.99 L731.83,195.98 L730.11,194.01 L728.40,192.07 L726.71,190.17 L725.02,188.30 L723.34,186.47 L721.67,184.66 L720.01,182.90 L718.36,181.16 L716.72,179.46 L715.09,177.79 L713.47,176.15 L711.86,174.54 L710.26,172.97 L708.66,171.42 L707.08,169.91 L705.50,168.42 L703.94,166.97 L702.38,165.54 L700.83,164.14 L699.29,162.77 L697.76,161.43 L696.24,160.12 L694.72,158.83 L693.22,157.57 L691.72,156.34 L690.23,155.14 L688.75,153.95 L687.28,152.80 L685.82,151.67 L684.37,150.56 L682.92,149.48 L681.48,148.42 L680.05,147.39 L678.63,146.38 L677.22,145.39 L675.81,144.43 L674.42,143.48 L673.03,142.56 L671.65,141.66 L670.27,140.78 L668.91,139.92 L667.55,139.08 L666.20,138.26 L664.86,137.46 L663.52,136.68 L662.20,135.92 L660.88,135.18 L659.56,134.46 L658.26,133.75 L656.96,133.06 L655.67,132.39 L654.39,131.74 L653.12,131.10 L651.85,130.48 L650.59,129.88 L649.34,129.29 L648.09,128.72 L646.85,128.16 L645.62,127.62 L644.39,127.09 L643.18,126.57 L641.96,126.07 L640.76,125.59 L639.56,125.12 L638.37,124.66 L637.19,124.21 L636.01,123.78 L634.84,123.36 L633.68,122.95 L632.52,122.55 L631.37,122.16 L630.23,121.79 L629.09,121.43 L627.96,121.08 L626.84,120.74 L625.72,120.41 L624.61,120.09 L623.50,119.78 L622.41,119.48 L621.31,119.19 L620.23,118.90 L619.15,118.63 L618.07,118.37 L617.01,118.12 L615.94,117.87 L614.89,117.63 L613.84,117.40 L612.80,117.18 L611.76,116.97 L610.73,116.76 L609.70,116.56 L608.68,116.37 L607.67,116.19 L606.66,116.01 L605.66,115.84 L604.66,115.67 L603.67,115.51 L602.68,115.36 L601.70,115.22 L600.73,115.08 L599.76,114.94 L598.80,114.81 L597.84,114.69 L596.89,114.57 L595.94,114.45" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1002.09,368.00 L998.83,366.48 L995.59,363.54 L992.37,360.58 L989.17,357.58 L985.98,354.56 L982.81,351.51 L979.66,348.43 L976.53,345.33 L973.42,342.21 L970.32,339.06 L967.25,335.89 L964.19,332.70 L961.14,329.49 L958.12,326.26 L955.11,323.01 L952.12,319.74 L949.14,316.46 L946.19,313.16 L943.25,309.84 L940.32,306.51 L937.42,303.17 L934.53,299.82 L931.65,296.46 L928.80,293.09 L925.95,289.71 L923.13,286.33 L920.32,282.94 L917.53,279.54 L914.75,276.14 L911.99,272.75 L909.25,269.35 L906.52,265.95 L903.80,262.55 L901.10,259.16 L898.42,255.78 L895.75,252.40 L893.10,249.02 L890.46,245.66 L887.84,242.31 L885.24,238.96 L882.64,235.63 L880.07,232.32 L877.50,229.02 L874.95,225.73 L872.42,222.47 L869.90,219.22 L867.40,215.99 L864.91,212.78 L862.43,209.60 L859.97,206.44 L857.52,203.30 L855.09,200.19 L852.67,197.11 L850.26,194.05 L847.87,191.02 L845.49,188.03 L843.12,185.06 L840.77,182.12 L838.43,179.22 L836.11,176.35 L833.79,173.51 L831.50,170.71 L829.21,167.95 L826.94,165.22 L824.68,162.52 L822.43,159.87 L820.20,157.25 L817.98,154.67 L815.77,152.14 L813.57,149.64 L811.39,147.18 L809.22,144.76 L807.06,142.38 L804.91,140.04 L802.78,137.75 L800.66,135.50 L798.55,133.29 L796.45,131.12 L794.36,129.00 L792.29,126.91 L790.23,124.87 L788.18,122.88 L786.14,120.93 L784.11,119.02 L782.10,117.15 L780.09,115.33 L778.10,113.55 L776.12,111.81 L774.15,110.12 L772.19,108.47 L770.25,106.86 L768.31,105.29 L766.39,103.77 L764.47,102.29 L762.57,100.85 L760.68,99.45 L758.79,98.09 L756.92,96.78 L755.06,95.51 L753.21,94.27 L751.38,93.08 L749.55,91.93 L747.73,90.81 L745.92,89.74 L744.12,88.70 L742.34,87.71 L740.56,86.75 L738.79,85.83 L737.04,84.94 L735.29,84.09 L733.55,83.28 L731.83,82.50 L730.11,81.76 L728.40,81.06 L726.71,80.39 L725.02,79.75 L723.34,79.14 L721.67,78.57 L720.01,78.03 L718.36,77.52 L716.72,77.05 L715.09,76.60 L713.47,76.19 L711.86,75.80 L710.26,75.45 L708.66,75.12 L707.08,74.82 L705.50,74.55 L703.94,74.31 L702.38,74.09 L700.83,73.90 L699.29,73.74 L697.76,73.60 L696.24,73.48 L694.72,73.39 L693.22,73.33 L691.72,73.28 L690.23,73.26 L688.75,73.27 L687.28,73.29 L685.82,73.34 L684.37,73.40 L682.92,73.49 L681.48,73.60 L680.05,73.72 L678.63,73.87 L677.22,74.03 L675.81,74.22 L674.42,74.42 L673.03,74.63 L671.65,74.87 L670.27,75.12 L668.91,75.39 L667.55,75.67 L666.20,75.97 L664.86,76.28 L663.52,76.61 L662.20,76.95 L660.88,77.30 L659.56,77.67 L658.26,78.05 L656.96,78.45 L655.67,78.85 L654.39,79.27 L653.12,79.70 L651.85,80.14 L650.59,80.59 L649.34,81.06 L648.09,81.53 L646.85,82.01 L645.62,82.50 L644.39,83.00 L643.18,83.51 L641.96,84.03 L640.76,84.56 L639.56,85.09 L638.37,85.64 L637.19,86.19 L636.01,86.75 L634.84,87.31 L633.68,87.88 L632.52,88.46 L631.37,89.05 L630.23,89.64 L629.09,90.24 L627.96,90.84 L626.84,91.45 L625.72,92.06 L624.61,92.68 L623.50,93.30 L622.41,93.93 L621.31,94.56 L620.23,95.20 L619.15,95.84 L618.07,96.48 L617.01,97.13 L615.94,97.78 L614.89,98.43 L613.84,99.09 L612.80,99.75 L611.76,100.42 L610.73,101.08 L609.70,101.75 L608.68,102.42 L607.67,103.10 L606.66,103.77 L605.66,104.45 L604.66,105.13 L603.67,105.81 L602.68,106.49 L601.70,107.18 L600.73,107.86 L599.76,108.55 L598.80,109.24 L597.84,109.93 L596.89,110.62 L595.94,111.31" fill="none" stroke="#0f766e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8,4"/>
+  <circle cx="690.2" cy="73.3" r="4.8" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+  <text x="700.2" y="65.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f766e">Peak ρ_DE (z ≈ 0.58)</text>
+  <circle cx="595.0" cy="114.3" r="4.8" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
+  <text x="607.0" y="152.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1d4ed8">w₀ = −0.907</text>
+
+  <!-- Legend B -->
+  <rect x="609" y="290" width="244" height="66" rx="5" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="619" y1="313" x2="647" y2="313" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="655" y="317" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1d4ed8">w_DE(z)  (left axis; ΛCDM = −1)</text>
+  <line x1="619" y1="338" x2="647" y2="338" stroke="#0f766e" stroke-width="2.8" stroke-dasharray="8,4"/>
+  <text x="655" y="342" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f766e">ρ_DE(z) / ρ_DE(0)  (right axis)</text>
+
+  <text x="800" y="416" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Redshift  z</text>
+  <text x="540" y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1d4ed8" transform="rotate(-90 540 208)" text-anchor="middle">Equation of State  w_DE(z)</text>
+  <text x="1056" y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f766e" transform="rotate(-90 1056 208)" text-anchor="middle">Normalized Density  ρ_DE(z) / ρ_DE(0)</text>
+</svg>

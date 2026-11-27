@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-11-25T22:41:41.807Z",
+  "zenodo_doi": "10.5281/zenodo.22284039",
+  "release_version": "v2 (published ApJL 1007, L17 (2026))",
+  "H0_anchor": {
+    "center": 67.63,
+    "sigma": 1.5
+  },
+  "CL_targets": {
+    "Xi_z1": 0.869,
+    "cM_O4": -0.63
+  },
+  "note": "Scalar conditional compatibility diagnostic at z=1 / c_M across five analyses of the same GWTC-4.0 event catalog (robustness checks, not independent confirmations or a full hierarchical selection-weighted CL curve comparison).",
+  "chains": [
+    {
+      "key": "icarogw_dark_Xi0_v2",
+      "file": "label_result_icarogw_PROD_dark_Xi0CDM_multipop_eps1.json",
+      "sha256": "72524557171fdaa96063000da32477a2787eb9e94d5a38e9e9ffbdb70f01523f",
+      "N": 4596,
+      "uncond_H0_med": 86.92,
+      "uncond_Xi0_med_68": [
+        1.24,
+        0.88,
+        1.85
+      ],
+      "uncond_Xi0_90": [
+        0.71,
+        2.68
+      ],
+      "cond_Xi1_med_68": [
+        1.001,
+        0.834,
+        1.258
+      ],
+      "nEff": 342,
+      "prior_bounds": {
+        "xiMin": 0.435,
+        "xiMax": 10,
+        "nMin": 0.1,
+        "nMax": 10
+      },
+      "induced_prior_ratio": 0.849824,
+      "raw_kde_ratio": 0.936,
+      "R_SD_scalar": 1.1,
+      "R_SD_boot_se": 0.08,
+      "tail_P_le_CL_pct": 23
+    },
+    {
+      "key": "icarogw_dark_cM_v2",
+      "file": "label_result_icarogw_PROD_dark_cMCDM_multipop_eps1.json",
+      "sha256": "34446efc7affa8a7a58c9c7dcc26beed804a0fb67610ce049eb3c2e558829497",
+      "N": 4494,
+      "uncond_H0_med": 83.8,
+      "uncond_cM_med_68": [
+        0.68,
+        -0.87,
+        2.51
+      ],
+      "cond_cM_med_68": [
+        -0.25,
+        -1.33,
+        1.38
+      ],
+      "nEff": 390,
+      "induced_prior_ratio": 1,
+      "R_SD_scalar": 1.11,
+      "R_SD_boot_se": 0.06,
+      "tail_P_le_CL_pct": 35.6
+    },
+    {
+      "key": "icarogw_spectral_Xi0_v2",
+      "file": "label_result_icarogw_PROD_spectral_Xi0CDM_multipop.json",
+      "sha256": "b670497cf14cba1d6d649878f2b244e6cb206192dfe2b5143650bbf17b0f71ab",
+      "N": 4406,
+      "uncond_H0_med": 81.64,
+      "uncond_Xi0_med_68": [
+        1.32,
+        0.9,
+        2.19
+      ],
+      "uncond_Xi0_90": [
+        0.69,
+        3.36
+      ],
+      "cond_Xi1_med_68": [
+        1.105,
+        0.88,
+        1.448
+      ],
+      "nEff": 354,
+      "prior_bounds": {
+        "xiMin": 0.435,
+        "xiMax": 10,
+        "nMin": 0.1,
+        "nMax": 10
+      },
+      "induced_prior_ratio": 0.849824,
+      "raw_kde_ratio": 0.724,
+      "R_SD_scalar": 0.85,
+      "R_SD_boot_se": 0.05,
+      "tail_P_le_CL_pct": 14.5
+    },
+    {
+      "key": "gwcosmo_dark_Xi0_v2",
+      "file": "label_result_gwcosmo_PROD_dark_Xi0CDM_multipop_eps1.json",
+      "sha256": "3adc8d9ae3126de0b1bba3fb207131ecc8eb0a16f37d7cea16613bc5342c3255",
+      "N": 6540,
+      "uncond_H0_med": 86.6,
+      "uncond_Xi0_med_68": [
+        1.57,
+        1.04,
+        3.15
+      ],
+      "uncond_Xi0_90": [
+        0.83,
+        5.15
+      ],
+      "cond_Xi1_med_68": [
+        1.143,
+        0.887,
+        1.678
+      ],
+      "nEff": 457,
+      "prior_bounds": {
+        "xiMin": 0.435,
+        "xiMax": 10,
+        "nMin": 0.1,
+        "nMax": 10
+      },
+      "induced_prior_ratio": 0.849824,
+      "raw_kde_ratio": 0.807,
+      "R_SD_scalar": 0.95,
+      "R_SD_boot_se": 0.03,
+      "tail_P_le_CL_pct": 12.5
+    },
+    {
+      "key": "gwcosmo_dark_cM_v2",
+      "file": "label_result_gwcosmo_PROD_dark_cMCDM_multipop_eps1.json",
+      "sha256": "547be2c45a48106a64d8328d6f59b787b84e555574f5748a14284755ecd689a5",
+      "N": 6476,
+      "uncond_H0_med": 87.19,
+      "uncond_cM_med_68": [
+        2.11,
+        0.1,
+        4.12
+      ],
+      "cond_cM_med_68": [
+        0.92,
+        -0.59,
+        3.18
+      ],
+      "nEff": 423,
+      "induced_prior_ratio": 1,
+      "R_SD_scalar": 0.85,
+      "R_SD_boot_se": 0.06,
+      "tail_P_le_CL_pct": 15.5
+    }
+  ]
+}

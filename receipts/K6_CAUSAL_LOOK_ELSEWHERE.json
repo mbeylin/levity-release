@@ -1,0 +1,32 @@
+{
+  "locked_dQ6": -13.5211,
+  "locked_dBIC6": -13.5211,
+  "causal_14_operators": {
+    "M": 14,
+    "best_3block": -10.584,
+    "B_menu": 44.705,
+    "neg2lnB_3block": -7.6,
+    "LE_charge": 2.984,
+    "bonferroni_2lnM": 5.278
+  },
+  "nonringing_7_operators": {
+    "M": 7,
+    "best_3block": -10.584,
+    "B_menu": 70.251,
+    "neg2lnB_3block": -8.504,
+    "LE_charge": 2.08,
+    "bonferroni_2lnM": 3.892
+  },
+  "combined_64_model_menu": {
+    "M": 64,
+    "prior_M": 51,
+    "new_causal_ops": 13,
+    "B_menu_3block": 21.106,
+    "neg2lnB_3block": -6.099,
+    "LE_charge": 4.485,
+    "bonferroni_2lnM": 8.318,
+    "adjusted_locked_neg2lnB": -9.036,
+    "adjusted_locked_Bayes_factor": 91.7,
+    "worst_case_bonferroni_locked": -5.203
+  }
+}

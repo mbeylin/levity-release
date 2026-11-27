@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-11-25T23:47:06.722Z",
+  "part1a_epem_annihilation": {
+    "aT_ratio": 1.4009994867808047,
+    "exact_11_4_cube_root": 1.4010196653276936,
+    "DeltaU_photon_side": 1.3775378318287,
+    "DeltaU_baryon_side": 0
+  },
+  "part1b_compton_recombination_ode": {
+    "DeltaU_compton_3e7_to_2500": -7.790120693941232e-9,
+    "DeltaU_compton_3e7_to_10": -8.41293820988457e-9,
+    "sanity_xe_z150": 0.00034366059145682267,
+    "sanity_Tm_over_Tg_z150": 0.7751944091817184,
+    "sanity_Tm_over_Tg_z50": 0.37882501616191694
+  },
+  "part1c_full_100GeV_to_today_budget": {
+    "Usat_rad": 0.00000969214716407265,
+    "photon_side_Q_gamma": {
+      "e_plus_e_minus_DeltaU": 1.3775378318287,
+      "e_plus_e_minus_over_Usat": 142129.2731640547,
+      "verdict": "FAILS: e+e- annihilation produces 1.4e5 U_sat pedestal, saturating chi before cosmic dawn."
+    },
+    "baryon_side_Q_B": {
+      "entries": [
+        {
+          "epoch": "Electroweak / baryogenesis (z~4e14, <=m_p/baryon)",
+          "DeltaU": 3.982315371959431e-12,
+          "over_Usat": 4.108806134022895e-7
+        },
+        {
+          "epoch": "QCD hadronization (T~150 MeV, z~6.4e11, 300 MeV - m_p)",
+          "DeltaU_range": [
+            7.958076785944298e-10,
+            2.4889471074707616e-9
+          ],
+          "over_Usat_range": [
+            0.00008210850135915915,
+            0.0002568003833760303
+          ]
+        },
+        {
+          "epoch": "e+e- annihilation (T~0.5 MeV, B = 0)",
+          "DeltaU": 0,
+          "over_Usat": 0
+        },
+        {
+          "epoch": "Collisionless CDM (B = 0)",
+          "DeltaU": 0,
+          "over_Usat": 0
+        },
+        {
+          "epoch": "BBN helium binding (z~3e8, Y_p * 7.07 MeV)",
+          "DeltaU": 9.885990107354104e-9,
+          "over_Usat": 0.00102
+        },
+        {
+          "epoch": "Gas-CMB Compton heating (z = 3e7 -> 10)",
+          "DeltaU": -8.41293820988457e-9,
+          "over_Usat": -0.0008680159377965371
+        },
+        {
+          "epoch": "Recombination H + He (z~1100-6000)",
+          "DeltaU": 4.68632923077426e-9,
+          "over_Usat": 0.0004835181669698316
+        },
+        {
+          "epoch": "NET pre-stellar budget (100 GeV -> z=30)",
+          "DeltaU": 6.955188806838224e-9,
+          "over_Usat": 0.0007176107305324537,
+          "max_abs_sum_over_Usat": 0.0026283344881423993
+        },
+        {
+          "epoch": "Cosmic Dawn/Noon stars (MD14+JWST j_bol)",
+          "DeltaU": 0.0000241334464385409,
+          "over_Usat": 2.49
+        },
+        {
+          "epoch": "AGN accretion (Soltan ~8% of stellar bolometric)",
+          "DeltaU": 0.000001930675715083272,
+          "over_Usat": 0.1992
+        }
+      ],
+      "stellar_to_prestellar_ratio": 3469.8477796624734,
+      "verdict": "PASSES AUTOMATICALLY: Total pre-stellar budget from 100 GeV to z=30 is < 1e-3 U_sat (>3000x below Cosmic Noon stars), with zero z=30 cutoff."
+    }
+  },
+  "part1d_smoothing_scale_audit": {
+    "assumed_source_bias_bQ": 1.5,
+    "exponent_bQ_over_2_minus_3_8": 0.375,
+    "note": "Non-perturbative lognormal averaging gives (1 + sigma^2)^{-(b_Q/2 - 3/8)}, reducing the R_s=10 Mpc z=0 shift from -31% (perturbative) to -20.1% (lognormal) and R_s=30 Mpc to -4.9%, R_s=50 Mpc to -1.7%, R_s=100 Mpc to -0.4%. Note that for R_s >= 50 Mpc, the effective tilt gamma <= +0.014 is negligible (< 0.1 Q_8 compared to the v4 +/-0.25 tilt systematics).",
+    "rows": [
+      {
+        "R_s_Mpc": 10,
+        "sigma_z0": 0.9071,
+        "sigma_z2": 0.3798,
+        "lognormal_shift_z0_pct": -20.16,
+        "lognormal_shift_z2_pct": -4.93,
+        "lognormal_tilt_z0_vs_z2_pct": -16.02,
+        "equiv_powerlaw_tilt_gamma": 0.1589,
+        "perturbative_shift_z0_pct": -30.86,
+        "perturbative_tilt_z0_vs_z2_pct": -26.9
+      },
+      {
+        "R_s_Mpc": 20,
+        "sigma_z0": 0.5515,
+        "sigma_z2": 0.231,
+        "lognormal_shift_z0_pct": -9.48,
+        "lognormal_shift_z2_pct": -1.93,
+        "lognormal_tilt_z0_vs_z2_pct": -7.7,
+        "equiv_powerlaw_tilt_gamma": 0.0729,
+        "perturbative_shift_z0_pct": -11.41,
+        "perturbative_tilt_z0_vs_z2_pct": -9.6
+      },
+      {
+        "R_s_Mpc": 30,
+        "sigma_z0": 0.3907,
+        "sigma_z2": 0.1636,
+        "lognormal_shift_z0_pct": -5.19,
+        "lognormal_shift_z2_pct": -0.99,
+        "lognormal_tilt_z0_vs_z2_pct": -4.24,
+        "equiv_powerlaw_tilt_gamma": 0.0395,
+        "perturbative_shift_z0_pct": -5.72,
+        "perturbative_tilt_z0_vs_z2_pct": -4.77
+      },
+      {
+        "R_s_Mpc": 50,
+        "sigma_z0": 0.2366,
+        "sigma_z2": 0.0991,
+        "lognormal_shift_z0_pct": -2.02,
+        "lognormal_shift_z2_pct": -0.37,
+        "lognormal_tilt_z0_vs_z2_pct": -1.66,
+        "equiv_powerlaw_tilt_gamma": 0.0153,
+        "perturbative_shift_z0_pct": -2.1,
+        "perturbative_tilt_z0_vs_z2_pct": -1.74
+      },
+      {
+        "R_s_Mpc": 100,
+        "sigma_z0": 0.1054,
+        "sigma_z2": 0.0441,
+        "lognormal_shift_z0_pct": -0.41,
+        "lognormal_shift_z2_pct": -0.07,
+        "lognormal_tilt_z0_vs_z2_pct": -0.34,
+        "equiv_powerlaw_tilt_gamma": 0.0031,
+        "perturbative_shift_z0_pct": -0.42,
+        "perturbative_tilt_z0_vs_z2_pct": -0.34
+      },
+      {
+        "R_s_Mpc": 200,
+        "sigma_z0": 0.0407,
+        "sigma_z2": 0.017,
+        "lognormal_shift_z0_pct": -0.06,
+        "lognormal_shift_z2_pct": -0.01,
+        "lognormal_tilt_z0_vs_z2_pct": -0.05,
+        "equiv_powerlaw_tilt_gamma": 0.0005,
+        "perturbative_shift_z0_pct": -0.06,
+        "perturbative_tilt_z0_vs_z2_pct": -0.05
+      },
+      {
+        "R_s_Mpc": "Infinity (H_FRW)",
+        "sigma_z0": 0,
+        "sigma_z2": 0,
+        "lognormal_shift_z0_pct": 0,
+        "lognormal_shift_z2_pct": 0,
+        "lognormal_tilt_z0_vs_z2_pct": 0,
+        "equiv_powerlaw_tilt_gamma": 0,
+        "perturbative_shift_z0_pct": 0,
+        "perturbative_tilt_z0_vs_z2_pct": 0
+      }
+    ]
+  }
+}

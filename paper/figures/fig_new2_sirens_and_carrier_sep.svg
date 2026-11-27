@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="435" viewBox="0 0 1080 435">
+  <rect width="1080" height="435" fill="#ffffff"/>
+
+  <!-- Panel A -->
+  <text x="78" y="28" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">A.  Standard-Siren Consistency Relation  Ξ(z)</text>
+  <rect x="78" y="48" width="434" height="320" fill="#fafbfc" stroke="#475569" stroke-width="1.1"/>
+  
+    <line x1="78" y1="336.0" x2="512" y2="336.0" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="69" y="340.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">0.84</text>
+  
+    <line x1="78" y1="272.0" x2="512" y2="272.0" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="69" y="276.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">0.88</text>
+  
+    <line x1="78" y1="208.0" x2="512" y2="208.0" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="69" y="212.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">0.92</text>
+  
+    <line x1="78" y1="144.0" x2="512" y2="144.0" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="69" y="148.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">0.96</text>
+  
+    <line x1="78" y1="80.0" x2="512" y2="80.0" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="5,4"/>
+    <text x="69" y="84.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="end">1.00</text>
+  
+  
+    <line x1="78.0" y1="48" x2="78.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="78.0" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">0.0</text>
+  
+    <line x1="150.3" y1="48" x2="150.3" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="150.3" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">0.5</text>
+  
+    <line x1="222.7" y1="48" x2="222.7" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="222.7" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">1.0</text>
+  
+    <line x1="295.0" y1="48" x2="295.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="295.0" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">1.5</text>
+  
+    <line x1="367.3" y1="48" x2="367.3" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="367.3" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">2.0</text>
+  
+    <line x1="439.7" y1="48" x2="439.7" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="439.7" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">2.5</text>
+  
+    <line x1="512.0" y1="48" x2="512.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+    <text x="512.0" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">3.0</text>
+  
+
+  <path d="M78.00,80.00 L81.62,92.32 L85.23,103.88 L88.85,114.74 L92.47,124.96 L96.08,134.58 L99.70,143.65 L103.32,152.21 L106.93,160.29 L110.55,167.93 L114.17,175.16 L117.78,182.00 L121.40,188.48 L125.02,194.62 L128.63,200.44 L132.25,205.97 L135.87,211.22 L139.48,216.20 L143.10,220.94 L146.72,225.44 L150.33,229.72 L153.95,233.80 L157.57,237.67 L161.18,241.36 L164.80,244.88 L168.42,248.22 L172.03,251.41 L175.65,254.45 L179.27,257.34 L182.88,260.10 L186.50,262.72 L190.12,265.23 L193.73,267.62 L197.35,269.89 L200.97,272.06 L204.58,274.13 L208.20,276.11 L211.82,277.99 L215.43,279.78 L219.05,281.49 L222.67,283.12 L226.28,284.67 L229.90,286.15 L233.52,287.57 L237.13,288.91 L240.75,290.19 L244.37,291.42 L247.98,292.58 L251.60,293.69 L255.22,294.75 L258.83,295.76 L262.45,296.72 L266.07,297.63 L269.68,298.50 L273.30,299.33 L276.92,300.12 L280.53,300.87 L284.15,301.59 L287.77,302.27 L291.38,302.92 L295.00,303.54 L298.62,304.12 L302.23,304.68 L305.85,305.21 L309.47,305.72 L313.08,306.20 L316.70,306.66 L320.32,307.09 L323.93,307.51 L327.55,307.90 L331.17,308.27 L334.78,308.63 L338.40,308.97 L342.02,309.29 L345.63,309.60 L349.25,309.89 L352.87,310.16 L356.48,310.42 L360.10,310.67 L363.72,310.91 L367.33,311.14 L370.95,311.35 L374.57,311.56 L378.18,311.75 L381.80,311.93 L385.42,312.11 L389.03,312.28 L392.65,312.43 L396.27,312.58 L399.88,312.73 L403.50,312.86 L407.12,312.99 L410.73,313.12 L414.35,313.23 L417.97,313.35 L421.58,313.45 L425.20,313.55 L428.82,313.65 L432.43,313.75 L436.05,313.84 L439.67,313.92 L443.28,314.01 L446.90,314.08 L450.52,314.16 L454.13,314.23 L457.75,314.30 L461.37,314.36 L464.98,314.42 L468.60,314.48 L472.22,314.54 L475.83,314.59 L479.45,314.64 L483.07,314.69 L486.68,314.73 L490.30,314.78 L493.92,314.82 L497.53,314.86 L501.15,314.90 L504.77,314.93 L508.38,314.97 L512.00,315.00 L512.00,333.40 L508.38,333.37 L504.77,333.33 L501.15,333.30 L497.53,333.26 L493.92,333.22 L490.30,333.18 L486.68,333.13 L483.07,333.09 L479.45,333.04 L475.83,332.99 L472.22,332.94 L468.60,332.88 L464.98,332.82 L461.37,332.76 L457.75,332.70 L454.13,332.63 L450.52,332.56 L446.90,332.48 L443.28,332.41 L439.67,332.32 L436.05,332.24 L432.43,332.15 L428.82,332.05 L425.20,331.95 L421.58,331.84 L417.97,331.73 L414.35,331.61 L410.73,331.48 L407.12,331.35 L403.50,331.21 L399.88,331.06 L396.27,330.91 L392.65,330.74 L389.03,330.57 L385.42,330.39 L381.80,330.20 L378.18,330.00 L374.57,329.80 L370.95,329.58 L367.33,329.34 L363.72,329.10 L360.10,328.84 L356.48,328.57 L352.87,328.29 L349.25,327.99 L345.63,327.68 L342.02,327.35 L338.40,327.00 L334.78,326.64 L331.17,326.25 L327.55,325.85 L323.93,325.43 L320.32,324.98 L316.70,324.51 L313.08,324.02 L309.47,323.50 L305.85,322.95 L302.23,322.38 L298.62,321.78 L295.00,321.14 L291.38,320.48 L287.77,319.78 L284.15,319.04 L280.53,318.27 L276.92,317.46 L273.30,316.61 L269.68,315.71 L266.07,314.77 L262.45,313.79 L258.83,312.75 L255.22,311.67 L251.60,310.53 L247.98,309.33 L244.37,308.07 L240.75,306.75 L237.13,305.37 L233.52,303.92 L229.90,302.39 L226.28,300.79 L222.67,299.12 L219.05,297.36 L215.43,295.52 L211.82,293.58 L208.20,291.55 L204.58,289.42 L200.97,287.19 L197.35,284.85 L193.73,282.40 L190.12,279.82 L186.50,277.12 L182.88,274.28 L179.27,271.31 L175.65,268.19 L172.03,264.91 L168.42,261.48 L164.80,257.87 L161.18,254.07 L157.57,250.09 L153.95,245.91 L150.33,241.52 L146.72,236.90 L143.10,232.04 L139.48,226.93 L135.87,221.55 L132.25,215.89 L128.63,209.93 L125.02,203.65 L121.40,197.02 L117.78,190.03 L114.17,182.66 L110.55,174.86 L106.93,166.62 L103.32,157.90 L99.70,148.67 L96.08,138.88 L92.47,128.50 L88.85,117.48 L85.23,105.76 L81.62,93.29 L78.00,80.00 Z" fill="#1d4ed8" fill-opacity="0.16" stroke="none"/>
+  <path d="M78.00,80.00 L81.62,83.52 L85.23,88.81 L88.85,93.73 L92.47,98.34 L96.08,102.65 L99.70,106.69 L103.32,110.44 L106.93,113.97 L110.55,117.28 L114.17,120.38 L117.78,123.30 L121.40,126.04 L125.02,128.62 L128.63,131.04 L132.25,133.32 L135.87,135.47 L139.48,137.50 L143.10,139.41 L146.72,141.22 L150.33,142.92 L153.95,144.53 L157.57,146.06 L161.18,147.51 L164.80,148.87 L168.42,150.15 L172.03,151.37 L175.65,152.54 L179.27,153.64 L182.88,154.69 L186.50,155.68 L190.12,156.62 L193.73,157.52 L197.35,158.38 L200.97,159.18 L204.58,159.95 L208.20,160.69 L211.82,161.39 L215.43,162.06 L219.05,162.70 L222.67,163.31 L226.28,163.88 L229.90,164.44 L233.52,164.97 L237.13,165.48 L240.75,165.96 L244.37,166.43 L247.98,166.87 L251.60,167.30 L255.22,167.70 L258.83,168.09 L262.45,168.47 L266.07,168.82 L269.68,169.17 L273.30,169.50 L276.92,169.81 L280.53,170.12 L284.15,170.41 L287.77,170.69 L291.38,170.96 L295.00,171.23 L298.62,171.47 L302.23,171.72 L305.85,171.94 L309.47,172.17 L313.08,172.38 L316.70,172.59 L320.32,172.79 L323.93,172.98 L327.55,173.17 L331.17,173.35 L334.78,173.52 L338.40,173.69 L342.02,173.85 L345.63,174.00 L349.25,174.15 L352.87,174.30 L356.48,174.44 L360.10,174.58 L363.72,174.71 L367.33,174.83 L370.95,174.96 L374.57,175.07 L378.18,175.19 L381.80,175.30 L385.42,175.41 L389.03,175.51 L392.65,175.62 L396.27,175.71 L399.88,175.81 L403.50,175.90 L407.12,175.99 L410.73,176.08 L414.35,176.16 L417.97,176.24 L421.58,176.32 L425.20,176.40 L428.82,176.48 L432.43,176.55 L436.05,176.62 L439.67,176.69 L443.28,176.75 L446.90,176.82 L450.52,176.88 L454.13,176.94 L457.75,177.00 L461.37,177.06 L464.98,177.12 L468.60,177.17 L472.22,177.23 L475.83,177.28 L479.45,177.33 L483.07,177.38 L486.68,177.43 L490.30,177.47 L493.92,177.52 L497.53,177.57 L501.15,177.61 L504.77,177.65 L508.38,177.69 L512.00,177.73" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8,3,2,3"/>
+  <path d="M78.00,80.00 L81.62,87.39 L85.23,94.78 L88.85,102.17 L92.47,109.56 L96.08,116.95 L99.70,124.34 L103.32,131.73 L106.93,139.12 L110.55,146.51 L114.17,153.90 L117.78,161.30 L121.40,168.69 L125.02,172.95 L128.63,177.21 L132.25,181.47 L135.87,185.73 L139.48,190.00 L143.10,194.26 L146.72,198.52 L150.33,202.78 L153.95,204.99 L157.57,207.19 L161.18,209.39 L164.80,211.60 L168.42,213.80 L172.03,216.01 L175.65,218.21 L179.27,220.42 L182.88,222.62 L186.50,224.82 L190.12,227.03 L193.73,229.23 L197.35,231.44 L200.97,233.64 L204.58,235.85 L208.20,238.05 L211.82,240.25 L215.43,242.46 L219.05,244.66 L222.67,246.87 L226.28,247.75 L229.90,248.64 L233.52,249.53 L237.13,250.41 L240.75,251.30 L244.37,252.19 L247.98,253.07 L251.60,253.96 L255.22,254.85 L258.83,255.73 L262.45,256.62 L266.07,257.51 L269.68,258.40 L273.30,259.28 L276.92,260.17 L280.53,261.06 L284.15,261.94 L287.77,262.83 L291.38,263.72 L295.00,264.60 L298.62,264.99 L302.23,265.39 L305.85,265.78 L309.47,266.17 L313.08,266.56 L316.70,266.96 L320.32,267.35 L323.93,267.74 L327.55,268.13 L331.17,268.52 L334.78,268.92 L338.40,269.31 L342.02,269.70 L345.63,270.09 L349.25,270.48 L352.87,270.88 L356.48,271.27 L360.10,271.66 L363.72,272.05 L367.33,272.44 L370.95,272.59 L374.57,272.73 L378.18,272.88 L381.80,273.02 L385.42,273.16 L389.03,273.31 L392.65,273.45 L396.27,273.59 L399.88,273.74 L403.50,273.88 L407.12,274.02 L410.73,274.17 L414.35,274.31 L417.97,274.45 L421.58,274.60 L425.20,274.74 L428.82,274.88 L432.43,275.03 L436.05,275.17 L439.67,275.31 L443.28,275.46 L446.90,275.60 L450.52,275.74 L454.13,275.89 L457.75,276.03 L461.37,276.17 L464.98,276.32 L468.60,276.46 L472.22,276.60 L475.83,276.75 L479.45,276.89 L483.07,277.03 L486.68,277.18 L490.30,277.32 L493.92,277.46 L497.53,277.61 L501.15,277.75 L504.77,277.89 L508.38,278.04 L512.00,278.18" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3"/>
+  <path d="M78.00,80.00 L81.62,90.74 L85.23,100.91 L88.85,110.53 L92.47,119.64 L96.08,128.25 L99.70,136.41 L103.32,144.13 L106.93,151.44 L110.55,158.35 L114.17,164.91 L117.78,171.11 L121.40,176.99 L125.02,182.55 L128.63,187.83 L132.25,192.82 L135.87,197.56 L139.48,202.04 L143.10,206.30 L146.72,210.33 L150.33,214.16 L153.95,217.78 L157.57,221.22 L161.18,224.49 L164.80,227.58 L168.42,230.52 L172.03,233.31 L175.65,235.96 L179.27,238.48 L182.88,240.87 L186.50,243.14 L190.12,245.29 L193.73,247.34 L197.35,249.29 L200.97,251.14 L204.58,252.91 L208.20,254.58 L211.82,256.18 L215.43,257.70 L219.05,259.14 L222.67,260.52 L226.28,261.83 L229.90,263.08 L233.52,264.27 L237.13,265.41 L240.75,266.49 L244.37,267.52 L247.98,268.50 L251.60,269.44 L255.22,270.34 L258.83,271.20 L262.45,272.01 L266.07,272.79 L269.68,273.54 L273.30,274.25 L276.92,274.94 L280.53,275.59 L284.15,276.21 L287.77,276.81 L291.38,277.38 L295.00,277.93 L298.62,278.45 L302.23,278.95 L305.85,279.43 L309.47,279.89 L313.08,280.33 L316.70,280.75 L320.32,281.16 L323.93,281.55 L327.55,281.92 L331.17,282.28 L334.78,282.62 L338.40,282.95 L342.02,283.27 L345.63,283.58 L349.25,283.87 L352.87,284.15 L356.48,284.42 L360.10,284.68 L363.72,284.93 L367.33,285.17 L370.95,285.40 L374.57,285.63 L378.18,285.84 L381.80,286.05 L385.42,286.25 L389.03,286.44 L392.65,286.62 L396.27,286.80 L399.88,286.97 L403.50,287.14 L407.12,287.30 L410.73,287.45 L414.35,287.60 L417.97,287.74 L421.58,287.88 L425.20,288.02 L428.82,288.15 L432.43,288.27 L436.05,288.39 L439.67,288.51 L443.28,288.62 L446.90,288.73 L450.52,288.83 L454.13,288.93 L457.75,289.03 L461.37,289.13 L464.98,289.22 L468.60,289.31 L472.22,289.39 L475.83,289.48 L479.45,289.56 L483.07,289.64 L486.68,289.71 L490.30,289.79 L493.92,289.86 L497.53,289.93 L501.15,289.99 L504.77,290.06 L508.38,290.12 L512.00,290.18" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2,4"/>
+  <path d="M78.00,80.00 L81.62,88.41 L85.23,96.82 L88.85,105.24 L92.47,113.65 L96.08,122.06 L99.70,130.47 L103.32,138.89 L106.93,147.30 L110.55,155.71 L114.17,164.12 L117.78,172.54 L121.40,180.95 L125.02,185.78 L128.63,190.60 L132.25,195.43 L135.87,200.26 L139.48,205.09 L143.10,209.91 L146.72,214.74 L150.33,219.57 L153.95,222.03 L157.57,224.48 L161.18,226.94 L164.80,229.40 L168.42,231.86 L172.03,234.32 L175.65,236.77 L179.27,239.23 L182.88,241.69 L186.50,244.15 L190.12,246.60 L193.73,249.06 L197.35,251.52 L200.97,253.98 L204.58,256.44 L208.20,258.89 L211.82,261.35 L215.43,263.81 L219.05,266.27 L222.67,268.73 L226.28,269.67 L229.90,270.61 L233.52,271.55 L237.13,272.49 L240.75,273.43 L244.37,274.38 L247.98,275.32 L251.60,276.26 L255.22,277.20 L258.83,278.14 L262.45,279.08 L266.07,280.02 L269.68,280.97 L273.30,281.91 L276.92,282.85 L280.53,283.79 L284.15,284.73 L287.77,285.67 L291.38,286.62 L295.00,287.56 L298.62,287.94 L302.23,288.33 L305.85,288.72 L309.47,289.11 L313.08,289.50 L316.70,289.88 L320.32,290.27 L323.93,290.66 L327.55,291.05 L331.17,291.44 L334.78,291.82 L338.40,292.21 L342.02,292.60 L345.63,292.99 L349.25,293.38 L352.87,293.76 L356.48,294.15 L360.10,294.54 L363.72,294.93 L367.33,295.32 L370.95,295.44 L374.57,295.57 L378.18,295.70 L381.80,295.83 L385.42,295.95 L389.03,296.08 L392.65,296.21 L396.27,296.34 L399.88,296.47 L403.50,296.59 L407.12,296.72 L410.73,296.85 L414.35,296.98 L417.97,297.10 L421.58,297.23 L425.20,297.36 L428.82,297.49 L432.43,297.62 L436.05,297.74 L439.67,297.87 L443.28,298.00 L446.90,298.13 L450.52,298.26 L454.13,298.38 L457.75,298.51 L461.37,298.64 L464.98,298.77 L468.60,298.89 L472.22,299.02 L475.83,299.15 L479.45,299.28 L483.07,299.41 L486.68,299.53 L490.30,299.66 L493.92,299.79 L497.53,299.92 L501.15,300.05 L504.77,300.17 L508.38,300.30 L512.00,300.43" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+  <path d="M78.00,80.00 L81.62,92.80 L85.23,104.82 L88.85,116.11 L92.47,126.73 L96.08,136.73 L99.70,146.16 L103.32,155.06 L106.93,163.46 L110.55,171.39 L114.17,178.91 L117.78,186.01 L121.40,192.75 L125.02,199.13 L128.63,205.19 L132.25,210.93 L135.87,216.39 L139.48,221.57 L143.10,226.49 L146.72,231.17 L150.33,235.62 L153.95,239.85 L157.57,243.88 L161.18,247.72 L164.80,251.37 L168.42,254.85 L172.03,258.16 L175.65,261.32 L179.27,264.32 L182.88,267.19 L186.50,269.92 L190.12,272.52 L193.73,275.01 L197.35,277.37 L200.97,279.63 L204.58,281.78 L208.20,283.83 L211.82,285.78 L215.43,287.65 L219.05,289.43 L222.67,291.12 L226.28,292.73 L229.90,294.27 L233.52,295.74 L237.13,297.14 L240.75,298.47 L244.37,299.74 L247.98,300.95 L251.60,302.11 L255.22,303.21 L258.83,304.26 L262.45,305.25 L266.07,306.20 L269.68,307.11 L273.30,307.97 L276.92,308.79 L280.53,309.57 L284.15,310.32 L287.77,311.02 L291.38,311.70 L295.00,312.34 L298.62,312.95 L302.23,313.53 L305.85,314.08 L309.47,314.61 L313.08,315.11 L316.70,315.58 L320.32,316.04 L323.93,316.47 L327.55,316.88 L331.17,317.26 L334.78,317.63 L338.40,317.99 L342.02,318.32 L345.63,318.64 L349.25,318.94 L352.87,319.23 L356.48,319.50 L360.10,319.76 L363.72,320.01 L367.33,320.24 L370.95,320.46 L374.57,320.68 L378.18,320.88 L381.80,321.07 L385.42,321.25 L389.03,321.42 L392.65,321.59 L396.27,321.74 L399.88,321.89 L403.50,322.04 L407.12,322.17 L410.73,322.30 L414.35,322.42 L417.97,322.54 L421.58,322.65 L425.20,322.75 L428.82,322.85 L432.43,322.95 L436.05,323.04 L439.67,323.12 L443.28,323.21 L446.90,323.28 L450.52,323.36 L454.13,323.43 L457.75,323.50 L461.37,323.56 L464.98,323.62 L468.60,323.68 L472.22,323.74 L475.83,323.79 L479.45,323.84 L483.07,323.89 L486.68,323.93 L490.30,323.98 L493.92,324.02 L497.53,324.06 L501.15,324.10 L504.77,324.13 L508.38,324.17 L512.00,324.20" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Marker at z=1 -->
+  <circle cx="222.7" cy="291.1" r="4.6" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
+  <text x="200.7" y="333.1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#1d4ed8">Ξ(1) = 0.869 ± 0.003</text>
+  <text x="502" y="73.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="600" fill="#0f172a" text-anchor="end">GR (Ξ ≡ 1)</text>
+
+  <!-- Legend A (compact, sits cleanly in open upper-right above Minimal RT) -->
+  <rect x="270" y="82" width="232" height="106" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="280" y1="98" x2="307" y2="98" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="314" y="102" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.9" font-weight="600" fill="#1d4ed8">Baryon Q_B (0.864–0.874 band)</text>
+  <line x1="280" y1="117" x2="307" y2="117" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <text x="314" y="121" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.9" font-weight="600" fill="#7c3aed">Covariant H_geom (0.896)</text>
+  <line x1="280" y1="136" x2="307" y2="136" stroke="#c2410c" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <text x="314" y="140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.9" fill="#c2410c">Covariant n_B¹ᐟ³ (0.882)</text>
+  <line x1="280" y1="155" x2="307" y2="155" stroke="#475569" stroke-width="2.1" stroke-dasharray="2,4"/>
+  <text x="314" y="159" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.9" fill="#475569">CPL via Sec. 5 identity (0.887)</text>
+  <line x1="280" y1="174" x2="307" y2="174" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="8,3,2,3"/>
+  <text x="314" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.9" fill="#0f766e">Minimal RT (Ξ(1) = 0.941)</text>
+
+  <text x="295" y="416" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Emission Redshift  z</text>
+  <text x="22" y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a" transform="rotate(-90 22 208)" text-anchor="middle">Distance Ratio  Ξ(z) = d_L^GW / d_L^EM</text>
+
+  <!-- Panel B -->
+  <text x="602" y="28" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">B.  Projected Carrier Separation (λ = 0, 3 Astro Nuisances)</text>
+  <rect x="602" y="48" width="443" height="320" fill="#fafbfc" stroke="#475569" stroke-width="1.1"/>
+  
+    <line x1="602" y1="368.0" x2="1045" y2="368.0" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="593" y="372.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.8" fill="#334155" font-weight="400" text-anchor="end">0σ</text>
+  
+    <line x1="602" y1="307.6" x2="1045" y2="307.6" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="593" y="312.1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.8" fill="#334155" font-weight="400" text-anchor="end">2σ</text>
+  
+    <line x1="602" y1="277.4" x2="1045" y2="277.4" stroke="#be123c" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <text x="593" y="281.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.8" fill="#be123c" font-weight="700" text-anchor="end">3σ</text>
+  
+    <line x1="602" y1="247.2" x2="1045" y2="247.2" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="593" y="251.7" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.8" fill="#334155" font-weight="400" text-anchor="end">4σ</text>
+  
+    <line x1="602" y1="186.9" x2="1045" y2="186.9" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="593" y="191.4" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.8" fill="#334155" font-weight="400" text-anchor="end">6σ</text>
+  
+    <line x1="602" y1="126.5" x2="1045" y2="126.5" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="593" y="131.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.8" fill="#334155" font-weight="400" text-anchor="end">8σ</text>
+  
+    <line x1="602" y1="66.1" x2="1045" y2="66.1" stroke="#e2e8f0" stroke-width="0.9" />
+    <text x="593" y="70.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.8" fill="#334155" font-weight="400" text-anchor="end">10σ</text>
+  
+  
+      <line x1="648.0" y1="48" x2="648.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="648.0" y="386" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Stage-IV EM</text>
+      <text x="648.0" y="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">Roman+BAO</text>
+    
+      <line x1="765.0" y1="48" x2="765.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="765.0" y="386" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">+ LISA</text>
+      <text x="765.0" y="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">(~2037+)</text>
+    
+      <line x1="882.0" y1="48" x2="882.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="882.0" y="386" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">+ 0.5% 3G GW</text>
+      <text x="882.0" y="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">(6-bin, λ=0)</text>
+    
+      <line x1="999.0" y1="48" x2="999.0" y2="368" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="999.0" y="386" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">+ Stage-V</text>
+      <text x="999.0" y="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">BAO</text>
+    
+
+  <path d="M648.00,291.32 L765.00,250.87 L882.00,93.89 L999.00,77.28" fill="none" stroke="#7c3aed" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="648.0" cy="291.3" r="4.6" fill="#7c3aed" stroke="#fff" stroke-width="1.4"/><circle cx="765.0" cy="250.9" r="4.6" fill="#7c3aed" stroke="#fff" stroke-width="1.4"/><circle cx="882.0" cy="93.9" r="4.6" fill="#7c3aed" stroke="#fff" stroke-width="1.4"/><circle cx="999.0" cy="77.3" r="4.6" fill="#7c3aed" stroke="#fff" stroke-width="1.4"/>
+  <path d="M648.00,243.32 L765.00,243.32 L882.00,241.21 L999.00,204.68" fill="none" stroke="#0f766e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="644.0" y="239.3" width="8.0" height="8.0" fill="#0f766e" stroke="#fff" stroke-width="1.3"/><rect x="761.0" y="239.3" width="8.0" height="8.0" fill="#0f766e" stroke="#fff" stroke-width="1.3"/><rect x="878.0" y="237.2" width="8.0" height="8.0" fill="#0f766e" stroke="#fff" stroke-width="1.3"/><rect x="995.0" y="200.7" width="8.0" height="8.0" fill="#0f766e" stroke="#fff" stroke-width="1.3"/>
+  <path d="M648.00,328.75 L765.00,314.26 L882.00,241.81 L999.00,230.04" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+  <polygon points="648.0,323.8 652.6,332.6 643.4,332.6" fill="#c2410c" stroke="#fff" stroke-width="1.2"/><polygon points="765.0,309.3 769.6,318.1 760.4,318.1" fill="#c2410c" stroke="#fff" stroke-width="1.2"/><polygon points="882.0,236.8 886.6,245.6 877.4,245.6" fill="#c2410c" stroke="#fff" stroke-width="1.2"/><polygon points="999.0,225.0 1003.6,233.8 994.4,233.8" fill="#c2410c" stroke="#fff" stroke-width="1.2"/>
+  <path d="M648.00,329.66 L765.00,319.09 L882.00,290.11 L999.00,270.79" fill="none" stroke="#1d4ed8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="648.0" cy="329.7" r="4.0" fill="#fff" stroke="#1d4ed8" stroke-width="2.2"/><circle cx="765.0" cy="319.1" r="4.0" fill="#fff" stroke="#1d4ed8" stroke-width="2.2"/><circle cx="882.0" cy="290.1" r="4.0" fill="#fff" stroke="#1d4ed8" stroke-width="2.2"/><circle cx="999.0" cy="270.8" r="4.0" fill="#fff" stroke="#1d4ed8" stroke-width="2.2"/>
+
+  <!-- Key callout labels -->
+  <text x="783.0" y="265.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#7c3aed" text-anchor="middle">3.9σ</text>
+  <text x="995.0" y="68.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#7c3aed" text-anchor="middle">9.6σ</text>
+  <text x="650.0" y="233.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f766e" text-anchor="middle">4.1σ</text>
+  <text x="1001.0" y="194.7" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f766e" text-anchor="middle">5.4σ</text>
+  <text x="1009.0" y="234.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#c2410c" text-anchor="start">4.6σ</text>
+  <text x="1009.0" y="274.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1d4ed8" text-anchor="start">3.2σ</text>
+
+  <!-- Legend B (cleanly in open top-left above 4.1σ!) -->
+  <rect x="614" y="58" width="234" height="84" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="624" y1="75" x2="650" y2="75" stroke="#7c3aed" stroke-width="2.9"/>
+  <circle cx="637" cy="75" r="3.6" fill="#7c3aed"/>
+  <text x="658" y="79" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#7c3aed">vs. Covariant H_geom clock</text>
+  <line x1="624" y1="94" x2="650" y2="94" stroke="#0f766e" stroke-width="2.6"/>
+  <rect x="633.5" y="90.5" width="7" height="7" fill="#0f766e"/>
+  <text x="658" y="98" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#0f766e">vs. Covariant constant J₀</text>
+  <line x1="624" y1="113" x2="650" y2="113" stroke="#c2410c" stroke-width="2.4" stroke-dasharray="6,3"/>
+  <text x="658" y="117" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.0" fill="#c2410c">vs. Covariant n_B¹ᐟ³ clock</text>
+  <line x1="624" y1="132" x2="650" y2="132" stroke="#1d4ed8" stroke-width="2.7"/>
+  <circle cx="637" cy="132" r="3.4" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+  <text x="658" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#1d4ed8">vs. Free power law aᵐ (m free)</text>
+
+  <text x="823.5" y="422" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="600" fill="#0f172a" text-anchor="middle">Cosmological Survey Tier (λ = 0)</text>
+  <text x="552" y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a" transform="rotate(-90 552 208)" text-anchor="middle">Marginalized Separation  [σ]</text>
+</svg>

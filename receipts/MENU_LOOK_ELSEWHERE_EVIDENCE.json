@@ -1,0 +1,47 @@
+[
+  {
+    "label": "Broad 13-family scan (26 rows, raw Node)",
+    "M": 26,
+    "best_dchi2": -7.934,
+    "B_menu": 4.21,
+    "neg2lnB_menu": -2.874,
+    "effective_LE_charge": 5.06,
+    "max_bonferroni_2lnM": 6.516
+  },
+  {
+    "label": "Broad 13-family scan (26 rows, Claude +0.40)",
+    "M": 26,
+    "best_dchi2": -7.534,
+    "B_menu": 3.45,
+    "neg2lnB_menu": -2.474,
+    "effective_LE_charge": 5.06,
+    "max_bonferroni_2lnM": 6.516
+  },
+  {
+    "label": "14 distinct families incl. Web1D Jeans (Claude +0.40)",
+    "M": 14,
+    "best_dchi2": -10.262,
+    "B_menu": 15.56,
+    "neg2lnB_menu": -5.49,
+    "effective_LE_charge": 4.772,
+    "max_bonferroni_2lnM": 5.278
+  },
+  {
+    "label": "Full 51-model menu (raw Node)",
+    "M": 51,
+    "best_dchi2": -10.662,
+    "B_menu": 17.7,
+    "neg2lnB_menu": -5.748,
+    "effective_LE_charge": 4.914,
+    "max_bonferroni_2lnM": 7.864
+  },
+  {
+    "label": "Full 51-model menu (Claude +0.40 baseline)",
+    "M": 51,
+    "best_dchi2": -10.262,
+    "B_menu": 14.5,
+    "neg2lnB_menu": -5.348,
+    "effective_LE_charge": 4.914,
+    "max_bonferroni_2lnM": 7.864
+  }
+]

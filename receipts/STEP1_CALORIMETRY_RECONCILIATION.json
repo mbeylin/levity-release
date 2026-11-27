@@ -1,0 +1,63 @@
+{
+  "mass_formed_Msun_Mpc3": 791020959.8559167,
+  "v6_kernel_truncation_at_z0": 0.9006767033968492,
+  "ssp_kernel_truncation_at_z0": 0.8628184971155068,
+  "calorimetry": {
+    "v6_stars_plus_agn_as_in_seed": {
+      "I_nW": 109.75079414401054,
+      "L0_1e35W": 1.9994934967893123,
+      "Omega_today": 0.000005561408112999266
+    },
+    "branchT_photons_as_run_v6_truncated": {
+      "I_nW": 123.87925174014681,
+      "L0_1e35W": 3.825690073527581,
+      "Omega_today": 0.000006277340232781622
+    },
+    "branchT_photons_nominal_0p002": {
+      "I_nW": 137.54019757915717,
+      "L0_1e35W": 4.247573029366936,
+      "Omega_today": 0.000006969582103219713
+    },
+    "EBL_50_exact_eps_gamma_salpeter": 0.0007270601741170812,
+    "EBL_50_eps_gamma_err": 0.00009306370228698639,
+    "textbook_eps_cc_salpeter": 0.0011415182291126646,
+    "calorimetric_E_nu_over_E_gamma": 1.5700464277236588,
+    "calorimetric_eps_tot": 0.0019485550223826247,
+    "calorimetric_photons_check": {
+      "I_nW": 50.000000000000036,
+      "L0_1e35W": 1.5441205931532715,
+      "Omega_today": 0.000002533652788745116
+    },
+    "Driver2012_local_LD_obs_h0p7": 1.26
+  },
+  "scale_reconciliation_U0": {
+    "U0_v6_seed_exact": 0.00003764842826079208,
+    "U0_bt_as_run_unrescaled_v6_trunc": 0.00006920164603410725,
+    "U0_bt_rescaled_for_CLASS": 0.000035420747733097556,
+    "U0_bt_nominal_0p002_no_trunc": 0.00007683294768602019,
+    "U0_calorimetric_photons_only": 0.000012852590392738092,
+    "U0_calorimetric_total_BranchT": 0.00003632688466404555,
+    "Paper1_Table2_U0_stars_plus_agn": 0.00002603,
+    "Paper1_Table2_over_EBL_calorimetric": 2.02527266524477
+  },
+  "locked_BranchT_6block": {
+    "Q6_first": 12674.305289068683,
+    "Q6_second": 12674.307115837768,
+    "spread": 0.0018267690848006168,
+    "delta_Q6_vs_LCDM": -12.415261373955218,
+    "sat_rescaled_CLASS": 0.000012956672896974424,
+    "Usat_phys_on_run_scale": 0.000025313499826496327,
+    "Usat_phys_on_calorimetric_scale": 0.000013288131732982875,
+    "anchor_3_5_sqrtAs": 0.00002738447456192523,
+    "ratio_calorimetric_Usat_to_anchor": 0.4852432608459978,
+    "ratio_calorimetric_Usat_to_sqrtAs": 0.29114595650759867
+  },
+  "Table2_EBL_updated_prestellar_ratios": {
+    "Usat_photons_calorimetric": 0.000004785528470473207,
+    "BBN_over_Usat": 0.0020658115526836357,
+    "Compton_over_Usat": 0.003155346393437477,
+    "Recomb_over_Usat": 0.0009792021986521865,
+    "Max_abs_sum_over_Usat": 0.0062003601447732995,
+    "stars_plus_agn_over_Usat": 2.6857201815930667
+  }
+}

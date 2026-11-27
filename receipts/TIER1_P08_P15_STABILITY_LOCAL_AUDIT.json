@@ -1,0 +1,174 @@
+{
+  "generated_at": "2026-11-25T23:47:09.626Z",
+  "P08_principal_symbol_and_finite_k_stability": {
+    "analytic_characteristic_speeds": {
+      "delta_U": "c_s^2 = c^2",
+      "coupled_delta_W_VS": "det = (omega^2 - k^2)^2 = 0 => c_s^2 = c^2 (both scalar/longitudinal auxiliary modes)",
+      "tensor_h_TT": "c_T^2 = c^2"
+    },
+    "finite_k_evolution": [
+      {
+        "k_Mpc": 0.0001,
+        "k_over_H0": 0.44,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4227.8,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.626,
+        "max_abs_Delta_mu_z0to3": 1.52,
+        "max_abs_Delta_Sigma_z0to3": 1.07
+      },
+      {
+        "k_Mpc": 0.0003,
+        "k_over_H0": 1.33,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4178.9,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.474,
+        "max_abs_Delta_mu_z0to3": 1.97,
+        "max_abs_Delta_Sigma_z0to3": 1.22
+      },
+      {
+        "k_Mpc": 0.001,
+        "k_over_H0": 4.44,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4107.6,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.134,
+        "max_abs_Delta_mu_z0to3": 0.527,
+        "max_abs_Delta_Sigma_z0to3": 0.329
+      },
+      {
+        "k_Mpc": 0.003,
+        "k_over_H0": 13.32,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4116.1,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.00798,
+        "max_abs_Delta_mu_z0to3": 0.0197,
+        "max_abs_Delta_Sigma_z0to3": 0.0138
+      },
+      {
+        "k_Mpc": 0.01,
+        "k_over_H0": 44.41,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4119.4,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.000439,
+        "max_abs_Delta_mu_z0to3": 0.00203,
+        "max_abs_Delta_Sigma_z0to3": 0.00123
+      },
+      {
+        "k_Mpc": 0.03,
+        "k_over_H0": 133.22,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4116.9,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.000193,
+        "max_abs_Delta_mu_z0to3": 0.000951,
+        "max_abs_Delta_Sigma_z0to3": 0.000572
+      },
+      {
+        "k_Mpc": 0.05,
+        "k_over_H0": 222.03,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4115.4,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.000524,
+        "max_abs_Delta_mu_z0to3": 0.00183,
+        "max_abs_Delta_Sigma_z0to3": 0.00118
+      },
+      {
+        "k_Mpc": 0.1,
+        "k_over_H0": 444.07,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4113.2,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.000499,
+        "max_abs_Delta_mu_z0to3": 0.00165,
+        "max_abs_Delta_Sigma_z0to3": 0.00107
+      },
+      {
+        "k_Mpc": 0.2,
+        "k_over_H0": 888.14,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4111,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.000635,
+        "max_abs_Delta_mu_z0to3": 0.00185,
+        "max_abs_Delta_Sigma_z0to3": 0.00123
+      },
+      {
+        "k_Mpc": 0.5,
+        "k_over_H0": 2220.35,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4108.9,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.00031,
+        "max_abs_Delta_mu_z0to3": 0.00096,
+        "max_abs_Delta_Sigma_z0to3": 0.000635
+      },
+      {
+        "k_Mpc": 1,
+        "k_over_H0": 4440.69,
+        "stable_finite": true,
+        "growth_ratio_a1_over_a1e4": 4108,
+        "max_abs_dRhoDE_over_dRhoM_z0to3": 0.000268,
+        "max_abs_Delta_mu_z0to3": 0.00081,
+        "max_abs_Delta_Sigma_z0to3": 0.000537
+      }
+    ],
+    "all_modes_stable": true,
+    "max_horizon_scale_Delta_mu": 1.97,
+    "max_subhorizon_k_ge_0p05_Delta_mu": 0.00185
+  },
+  "P15_time_dependent_local_and_binary_matching": {
+    "M_RT_over_H0": 1.769,
+    "delta_M_0": -0.3295,
+    "systems": [
+      {
+        "system": "Earth-Moon (LLR)",
+        "r_m": 384400000,
+        "MRTr_squared": 2.46e-35,
+        "local_Gdot_over_G_H0": 1.62e-35,
+        "rolling_H0_over_omega": 8.22e-13,
+        "binary_emit_amp_shift": 2.71e-13,
+        "experimental_bound": "LLR |G_dot/G|/H0 < 2.2e-3"
+      },
+      {
+        "system": "Solar System (1 AU / Cassini)",
+        "r_m": 149600000000,
+        "MRTr_squared": 3.73e-30,
+        "local_Gdot_over_G_H0": 2.46e-30,
+        "rolling_H0_over_omega": 1.1e-11,
+        "binary_emit_amp_shift": 3.62e-12,
+        "experimental_bound": "Cassini |gamma-1| < 2.3e-5"
+      },
+      {
+        "system": "Hulse-Taylor Binary (PSR B1913+16)",
+        "r_m": 1950000000,
+        "MRTr_squared": 6.33e-34,
+        "local_Gdot_over_G_H0": 4.17e-34,
+        "rolling_H0_over_omega": 4.86e-15,
+        "binary_emit_amp_shift": 1.6e-15,
+        "experimental_bound": "|dPdot/Pdot| < 1e-3"
+      },
+      {
+        "system": "LVK BBH Merger (f_GW = 100 Hz)",
+        "r_m": 300000,
+        "MRTr_squared": 1.5e-41,
+        "local_Gdot_over_G_H0": 9.88e-42,
+        "rolling_H0_over_omega": 3.48e-21,
+        "binary_emit_amp_shift": 1.15e-21,
+        "experimental_bound": "GWTC-4.0 amp ~ 10%"
+      },
+      {
+        "system": "LISA MBHB Merger (f_GW = 1 mHz)",
+        "r_m": 30000000000,
+        "MRTr_squared": 1.5e-31,
+        "local_Gdot_over_G_H0": 9.88e-32,
+        "rolling_H0_over_omega": 3.48e-16,
+        "binary_emit_amp_shift": 1.15e-16,
+        "experimental_bound": "LISA amp ~ 1%"
+      },
+      {
+        "system": "Milky Way Disk (10 kpc)",
+        "r_m": 308600000000000000000,
+        "MRTr_squared": 1.59e-11,
+        "local_Gdot_over_G_H0": 1.05e-11,
+        "rolling_H0_over_omega": 0.00253,
+        "binary_emit_amp_shift": 0.000833,
+        "experimental_bound": "Galactic dynamics ~ 1%"
+      }
+    ]
+  }
+}

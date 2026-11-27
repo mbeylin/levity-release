@@ -1,0 +1,322 @@
+{
+  "generated_at": "2026-11-25T04:07:47.803Z",
+  "part3a_nonoverlap_3block_equal_param_baselines": {
+    "LCDM": {
+      "dk": 0,
+      "chi2_3": 1650.7303995184982,
+      "dchi2_3": 0,
+      "H0": 68.46314260717736,
+      "wm": 0.1410922013360894,
+      "wb": 0.022517865737391524
+    },
+    "wCDM": {
+      "dk": 1,
+      "chi2_3": 1648.904576759204,
+      "dchi2_3": -1.8258227592941694,
+      "H0": 67.84503567932506,
+      "w0": -0.9697433305876639
+    },
+    "Thawing_1param": {
+      "dk": 1,
+      "chi2_3": 1646.0420902651172,
+      "dchi2_3": -4.688309253381021,
+      "H0": 67.44330903139138,
+      "w0": -0.9237945299817465,
+      "wa": -0.12040464262884054
+    },
+    "Mirage_1param": {
+      "dk": 1,
+      "chi2_3": 1639.9741957386411,
+      "dchi2_3": -10.75620377985706,
+      "H0": 67.61549760924395,
+      "w0": -0.8199142882201048,
+      "wa": -0.6591137051144164
+    },
+    "CPL": {
+      "dk": 2,
+      "chi2_3": 1639.9098180354158,
+      "dchi2_3": -10.820581483082378,
+      "H0": 67.5218226794359,
+      "w0": -0.8205403145068126,
+      "wa": -0.6317343077754929
+    },
+    "Minimal_RT": {
+      "dk": 0,
+      "chi2_3": 1659.8341952243914,
+      "dchi2_3": 9.103795705893162,
+      "H0": 69.3756995039009,
+      "w0": -1.041454776244689,
+      "Xi1": 0.9431324588219803
+    },
+    "Levity_QB_Stars_RsInf": {
+      "dk": 1,
+      "chi2_3": 1639.923920349199,
+      "dchi2_3": -10.80647916929911,
+      "H0": 67.76832429763459,
+      "w0": -0.9056985813533321,
+      "Xi1": 0.8684837242535537,
+      "m2": 17.26820967128376,
+      "Usat": 0.5763474842180256,
+      "wm": 0.14292931791803465,
+      "wb": 0.022380113054897195
+    },
+    "Levity_QB_StarsPlusAGN8_RsInf": {
+      "dk": 1,
+      "chi2_3": 1639.9506154059093,
+      "dchi2_3": -10.779784112588914,
+      "H0": 67.76755730007076,
+      "w0": -0.9054909024572866,
+      "Xi1": 0.8682480533887464,
+      "m2": 17.301657293099275,
+      "Usat": 0.612307389166427,
+      "wm": 0.1429499519107782,
+      "wb": 0.02237851615360889
+    },
+    "Levity_QB_Rs100Mpc": {
+      "dk": 1,
+      "chi2_3": 1639.9499829310225,
+      "dchi2_3": -10.780416587475656,
+      "H0": 67.76762551070958,
+      "w0": -0.9055426995672015,
+      "Xi1": 0.8682566598225551,
+      "m2": 17.30090608020074,
+      "Usat": 0.6117781784645445,
+      "wm": 0.14294959890373526,
+      "wb": 0.02237861160090562
+    },
+    "Levity_QB_Rs50Mpc": {
+      "dk": 1,
+      "chi2_3": 1639.9474914009445,
+      "dchi2_3": -10.782908117553688,
+      "H0": 67.7687546786875,
+      "w0": -0.9057590359390824,
+      "Xi1": 0.8682854995298994,
+      "m2": 17.298118834992472,
+      "Usat": 0.6097451688168557,
+      "wm": 0.1429461202528619,
+      "wb": 0.022378832235075363
+    },
+    "Levity_QB_Rs30Mpc": {
+      "dk": 1,
+      "chi2_3": 1639.9424623977468,
+      "dchi2_3": -10.787937120751394,
+      "H0": 67.77022489950502,
+      "w0": -0.9061769641335302,
+      "Xi1": 0.8683494955616615,
+      "m2": 17.2927574511278,
+      "Usat": 0.6053509735906106,
+      "wm": 0.14293846569101143,
+      "wb": 0.022379359689342983
+    },
+    "Levity_QB_Rs10Mpc": {
+      "dk": 1,
+      "chi2_3": 1639.9169277148333,
+      "dchi2_3": -10.813471803664925,
+      "H0": 67.77776954594931,
+      "w0": -0.9084552502121737,
+      "Xi1": 0.8687386660566674,
+      "m2": 17.25864025832417,
+      "Usat": 0.5788206324607984,
+      "wm": 0.14289659272927346,
+      "wb": 0.022382690658536965
+    },
+    "Levity_Clock_a2": {
+      "dk": 1,
+      "chi2_3": 1639.5505209910361,
+      "dchi2_3": -11.179878527462051,
+      "H0": 67.63592668267043,
+      "w0": -0.8676753475401163,
+      "Xi1": 0.8790859227479703,
+      "m2": 16.306225875511608,
+      "Usat": 0.017067655361262635,
+      "wm": 0.14247339338673348,
+      "wb": 0.022415248544260552
+    },
+    "Levity_QB_Monotone": {
+      "dk": 1,
+      "chi2_3": 1905.0796127284061,
+      "dchi2_3": 254.34921320990793,
+      "H0": 73.12904245518655,
+      "w0": -0.9884179358472273,
+      "Xi1": 0.8535313347859432,
+      "m2": 5.000000000095098,
+      "Usat": 0.07027571381233423,
+      "wm": 0.13417129014104037,
+      "wb": 0.02224098385801554
+    }
+  },
+  "part3b_nonparametric_chi_reconstruction": {
+    "knots_ln_x": [
+      -4,
+      -1.5,
+      0,
+      1,
+      2.5
+    ],
+    "free_nonparametric_spline": {
+      "dchi2_3": -11.108,
+      "node_values": [
+        0,
+        0.665,
+        1,
+        0.76,
+        0.239
+      ],
+      "is_rising_then_falling_bell": true
+    },
+    "forced_monotone_spline": {
+      "dchi2_3": -4.638,
+      "node_values": [
+        0,
+        0.997,
+        1,
+        1,
+        1.025
+      ]
+    },
+    "turnover_preference_dchi2": 6.47,
+    "canonical_p1mp_at_knots": [
+      0,
+      0.606,
+      1,
+      0.786,
+      0.281
+    ]
+  },
+  "part3c_carrier_discrimination_and_ISW_SNR": {
+    "QB_vs_Clock_a2_with_SFRD_tilt_marginalization": [
+      {
+        "sfrd_tilt_prior_sigma": 0,
+        "StageIV_BAO_CMB": {
+          "D2": 2.622,
+          "sqrtD2": 1.62
+        },
+        "StageIV_BAO_CMB_ET0p5pct": {
+          "D2": 14.397,
+          "sqrtD2": 3.79
+        },
+        "StageV_BAO_CMB": {
+          "D2": 8.915,
+          "sqrtD2": 2.99
+        },
+        "StageV_BAO_CMB_ET0p5pct": {
+          "D2": 21.704,
+          "sqrtD2": 4.66
+        }
+      },
+      {
+        "sfrd_tilt_prior_sigma": 0.05,
+        "StageIV_BAO_CMB": {
+          "D2": 2.608,
+          "sqrtD2": 1.61
+        },
+        "StageIV_BAO_CMB_ET0p5pct": {
+          "D2": 14.237,
+          "sqrtD2": 3.77
+        },
+        "StageV_BAO_CMB": {
+          "D2": 8.75,
+          "sqrtD2": 2.96
+        },
+        "StageV_BAO_CMB_ET0p5pct": {
+          "D2": 21.204,
+          "sqrtD2": 4.6
+        }
+      },
+      {
+        "sfrd_tilt_prior_sigma": 0.1,
+        "StageIV_BAO_CMB": {
+          "D2": 2.566,
+          "sqrtD2": 1.6
+        },
+        "StageIV_BAO_CMB_ET0p5pct": {
+          "D2": 13.783,
+          "sqrtD2": 3.71
+        },
+        "StageV_BAO_CMB": {
+          "D2": 8.312,
+          "sqrtD2": 2.88
+        },
+        "StageV_BAO_CMB_ET0p5pct": {
+          "D2": 19.916,
+          "sqrtD2": 4.46
+        }
+      },
+      {
+        "sfrd_tilt_prior_sigma": 0.25,
+        "StageIV_BAO_CMB": {
+          "D2": 2.328,
+          "sqrtD2": 1.53
+        },
+        "StageIV_BAO_CMB_ET0p5pct": {
+          "D2": 11.477,
+          "sqrtD2": 3.39
+        },
+        "StageV_BAO_CMB": {
+          "D2": 6.585,
+          "sqrtD2": 2.57
+        },
+        "StageV_BAO_CMB_ET0p5pct": {
+          "D2": 15.264,
+          "sqrtD2": 3.91
+        }
+      },
+      {
+        "sfrd_tilt_prior_sigma": "unconstrained (inf)",
+        "StageIV_BAO_CMB": {
+          "D2": 1.026,
+          "sqrtD2": 1.01
+        },
+        "StageIV_BAO_CMB_ET0p5pct": {
+          "D2": 4.136,
+          "sqrtD2": 2.03
+        },
+        "StageV_BAO_CMB": {
+          "D2": 3.784,
+          "sqrtD2": 1.95
+        },
+        "StageV_BAO_CMB_ET0p5pct": {
+          "D2": 8.935,
+          "sqrtD2": 2.99
+        }
+      }
+    ],
+    "exact_CV_limited_ISW_SNR": {
+      "quadrupole_Dl2_bTot2_muK2": 387.53,
+      "quadrupole_Dl2_bTot0_muK2": 360.44,
+      "quadrupole_Dl2_LCDM_muK2": 376.58,
+      "ideal_fsky1_Tg_SNR_bTot2_vs_bTot0": 0.083,
+      "realistic_fsky0p65_Tg_SNR_bTot2_vs_bTot0": 0.067,
+      "ideal_fsky1_Tg_SNR_bTot2_vs_LCDM": 0.188,
+      "ideal_fsky1_TT_SNR_bTot2_vs_bTot0": 0.0629,
+      "verdict": "Even for an ideal f_sky=1 noiseless tracer, ISW cross-correlations separate b_tot=2 from b_tot=0 at only ~0.18 sigma (completely cosmic-variance limited), proving ISW cannot discriminate carriers; carrier separation rests on high-z Stage-IV/V BAO + ET standard sirens."
+    }
+  },
+  "part3d_2000_mock_look_elsewhere_pvalue": {
+    "n_mocks": 2000,
+    "compressed_SN_validation": {
+      "full_1820SN_dchi2_QB": -10.78,
+      "compressed_12bin_dchi2_QB": -10.874,
+      "full_1820SN_dchi2_Clock": -11.18,
+      "compressed_12bin_dchi2_Clock": -11.26
+    },
+    "observed_nonoverlap_dchi2_QB": 10.78,
+    "observed_nonoverlap_dchi2_best1p": 11.18,
+    "local_1dof_p_value": 0.0025,
+    "local_1dof_sigma": 3.02,
+    "global_look_elsewhere_9family_p_value": 0.004,
+    "global_look_elsewhere_9family_sigma": 2.88,
+    "mock_percentiles_global_best1p_50_90_95_99": [
+      1.5,
+      4.84,
+      6.31,
+      9.11
+    ],
+    "mock_percentiles_CPL_50_90_95_99": [
+      1.44,
+      4.8,
+      6.32,
+      8.93
+    ]
+  }
+}

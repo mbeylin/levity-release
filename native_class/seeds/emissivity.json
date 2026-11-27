@@ -1,0 +1,21 @@
+{
+  "source": "Shen et al. 2020 Table 4, fit B, eqs 14 and 16",
+  "doi": "10.1093/mnras/staa1381",
+  "redshift_data": [
+    0,
+    7
+  ],
+  "high_z": "fit B extrapolation",
+  "Lbol_erg_s": [
+    1e+42,
+    1e+48
+  ],
+  "agn_energy_over_stars": 0.08,
+  "stellar_emission_efficiency": 0.002,
+  "stellar_units": "solar masses of rest-energy per yr per comoving Mpc^3",
+  "AGN_shape_scale": 3.521914622783821e-47,
+  "clock": "survey reference h=.7, Omega_m=.3",
+  "initial_redshift": 10000,
+  "stellar_peak_z": 1.7631918690159252,
+  "agn_peak_z": 1.686605370023545
+}

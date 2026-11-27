@@ -1,0 +1,264 @@
+{
+  "generated_at": "2026-11-25T23:47:40.241Z",
+  "P01_channel_resolved_baryonic_heat": [
+    {
+      "name": "Baseline_Prompt_EM_plus_AGN",
+      "desc": "Baseline prompt stellar EM + 8% AGN",
+      "dchi2": -10.03,
+      "H0": 67.63,
+      "w0": -0.908,
+      "Xi_1": 0.8683,
+      "Udot_HU0": 0.471
+    },
+    {
+      "name": "Delayed_SSP_EM_plus_AGN_BranchE",
+      "desc": "Branch E: Chabrier-SSP delayed stellar photons + 8% AGN (EM-only)",
+      "dchi2": -8.67,
+      "H0": 67.55,
+      "w0": -0.878,
+      "Xi_1": 0.8635,
+      "Udot_HU0": 0.685
+    },
+    {
+      "name": "Total_Heat_SSP_EM_plus_CC_Nu_1to1_BranchT",
+      "desc": "Branch T (1:1 CC-nu/EM): Delayed stellar photons + 3% nuclear nu + prompt CC-SN neutrinos (E_nu/E_gamma = 1.0) + 8% AGN",
+      "dchi2": -9.75,
+      "H0": 67.59,
+      "w0": -0.896,
+      "Xi_1": 0.8666,
+      "Udot_HU0": 0.564
+    },
+    {
+      "name": "Total_Heat_SSP_EM_plus_CC_Nu_2to1_BranchT",
+      "desc": "Branch T (2:1 CC-nu/EM): Delayed stellar photons + 3% nuclear nu + prompt CC-SN neutrinos (E_nu/E_gamma = 2.0) + 8% AGN",
+      "dchi2": -9.9,
+      "H0": 67.61,
+      "w0": -0.9,
+      "Xi_1": 0.8673,
+      "Udot_HU0": 0.53
+    },
+    {
+      "name": "Pure_Prompt_CC_Neutrinos_Only",
+      "desc": "Prompt core-collapse neutrinos alone (tracks SFRD directly)",
+      "dchi2": -10.06,
+      "H0": 67.63,
+      "w0": -0.908,
+      "Xi_1": 0.8685,
+      "Udot_HU0": 0.47
+    }
+  ],
+  "P02_global_rescaling_invariance": [
+    {
+      "A": 0.001,
+      "dChi2": 1.0231815394945443e-11,
+      "dXi1": 6.783462680459706e-14
+    },
+    {
+      "A": 1,
+      "dChi2": 0,
+      "dXi1": 0
+    },
+    {
+      "A": 1000,
+      "dChi2": 4.547473508864641e-13,
+      "dXi1": 2.1871393585115584e-13
+    }
+  ],
+  "P05_bianchi1_domain_audit": [
+    {
+      "seed": 1e-10,
+      "zero_forcing": {
+        "seed": 1e-10,
+        "mode": "zero_forcing",
+        "evSigH": {
+          "t_Gyr": 96.43,
+          "a": 27.48
+        },
+        "evHgeom0": {
+          "t_Gyr": 96.43,
+          "a": 27.48
+        },
+        "evTurn": {
+          "t_Gyr": 99.45,
+          "a": 28.42,
+          "sigma_H0": 1.962
+        },
+        "maxFriedmannRes": 5.97e-9
+      },
+      "remnant_original_Hgeom": {
+        "seed": 1e-10,
+        "mode": "remnant_original_Hgeom",
+        "evSigH": null,
+        "evHgeom0": null,
+        "evTurn": null,
+        "maxFriedmannRes": 2.92e-11
+      },
+      "remnant_Hsafe": {
+        "seed": 1e-10,
+        "mode": "remnant_Hsafe",
+        "evSigH": {
+          "t_Gyr": 96.57,
+          "a": 27.48
+        },
+        "evHgeom0": {
+          "t_Gyr": 96.57,
+          "a": 27.48
+        },
+        "evTurn": {
+          "t_Gyr": 99.59,
+          "a": 28.43,
+          "sigma_H0": 1.959
+        },
+        "maxFriedmannRes": 5.85e-9
+      },
+      "remnant_Hkin": {
+        "seed": 1e-10,
+        "mode": "remnant_Hkin",
+        "evSigH": {
+          "t_Gyr": 96.57,
+          "a": 27.48
+        },
+        "evHgeom0": {
+          "t_Gyr": 96.57,
+          "a": 27.48
+        },
+        "evTurn": {
+          "t_Gyr": 99.59,
+          "a": 28.43,
+          "sigma_H0": 1.959
+        },
+        "maxFriedmannRes": 5.85e-9
+      }
+    },
+    {
+      "seed": 0.000001,
+      "zero_forcing": {
+        "seed": 0.000001,
+        "mode": "zero_forcing",
+        "evSigH": {
+          "t_Gyr": 82.14,
+          "a": 21.82
+        },
+        "evHgeom0": {
+          "t_Gyr": 82.14,
+          "a": 21.82
+        },
+        "evTurn": {
+          "t_Gyr": 85.58,
+          "a": 22.85,
+          "sigma_H0": 1.954
+        },
+        "maxFriedmannRes": 3.1e-9
+      },
+      "remnant_original_Hgeom": {
+        "seed": 0.000001,
+        "mode": "remnant_original_Hgeom",
+        "evSigH": null,
+        "evHgeom0": null,
+        "evTurn": null,
+        "maxFriedmannRes": 1.6e-11
+      },
+      "remnant_Hsafe": {
+        "seed": 0.000001,
+        "mode": "remnant_Hsafe",
+        "evSigH": {
+          "t_Gyr": 82.25,
+          "a": 21.83
+        },
+        "evHgeom0": {
+          "t_Gyr": 82.26,
+          "a": 21.83
+        },
+        "evTurn": {
+          "t_Gyr": 85.7,
+          "a": 22.86,
+          "sigma_H0": 1.951
+        },
+        "maxFriedmannRes": 3e-9
+      },
+      "remnant_Hkin": {
+        "seed": 0.000001,
+        "mode": "remnant_Hkin",
+        "evSigH": {
+          "t_Gyr": 82.25,
+          "a": 21.83
+        },
+        "evHgeom0": {
+          "t_Gyr": 82.26,
+          "a": 21.83
+        },
+        "evTurn": {
+          "t_Gyr": 85.7,
+          "a": 22.86,
+          "sigma_H0": 1.951
+        },
+        "maxFriedmannRes": 3e-9
+      }
+    },
+    {
+      "seed": 0.001,
+      "zero_forcing": {
+        "seed": 0.001,
+        "mode": "zero_forcing",
+        "evSigH": {
+          "t_Gyr": 68,
+          "a": 16.42
+        },
+        "evHgeom0": {
+          "t_Gyr": 68,
+          "a": 16.42
+        },
+        "evTurn": {
+          "t_Gyr": 72.02,
+          "a": 17.52,
+          "sigma_H0": 1.938
+        },
+        "maxFriedmannRes": 1.51e-9
+      },
+      "remnant_original_Hgeom": {
+        "seed": 0.001,
+        "mode": "remnant_original_Hgeom",
+        "evSigH": null,
+        "evHgeom0": null,
+        "evTurn": null,
+        "maxFriedmannRes": 6.76e-12
+      },
+      "remnant_Hsafe": {
+        "seed": 0.001,
+        "mode": "remnant_Hsafe",
+        "evSigH": {
+          "t_Gyr": 68.09,
+          "a": 16.42
+        },
+        "evHgeom0": {
+          "t_Gyr": 68.09,
+          "a": 16.42
+        },
+        "evTurn": {
+          "t_Gyr": 72.12,
+          "a": 17.53,
+          "sigma_H0": 1.934
+        },
+        "maxFriedmannRes": 1.5e-9
+      },
+      "remnant_Hkin": {
+        "seed": 0.001,
+        "mode": "remnant_Hkin",
+        "evSigH": {
+          "t_Gyr": 68.09,
+          "a": 16.42
+        },
+        "evHgeom0": {
+          "t_Gyr": 68.09,
+          "a": 16.42
+        },
+        "evTurn": {
+          "t_Gyr": 72.12,
+          "a": 17.53,
+          "sigma_H0": 1.934
+        },
+        "maxFriedmannRes": 1.5e-9
+      }
+    }
+  ]
+}

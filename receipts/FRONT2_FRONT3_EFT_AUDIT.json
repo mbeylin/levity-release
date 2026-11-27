@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-11-25T23:47:09.224Z",
+  "base_c6_0": {
+    "c6": 0,
+    "kPow": 2,
+    "past": {
+      "H0": 0.6753635113334266,
+      "w0": -0.9057965986326619,
+      "Xi1": 0.8676550814183326,
+      "F0_H0": 2.3369909245222007,
+      "lamEff0": 0
+    },
+    "future": {
+      "status": "H2_turnaround",
+      "t_turn_Gyr": 72.11923623866066,
+      "min_F_over_H": -1253.0088951012701,
+      "final_F_over_H": -1253.0088951012701,
+      "analytic_Fstar_over_H": null,
+      "analytic_uStar": null,
+      "final_S0_over_H": -1884.013342651905,
+      "final_sig_over_H": 297.5727215643813,
+      "final_wDE": 0.20824229900214422,
+      "max_Raychaudhuri_err": 0.019963319191185873
+    },
+    "kp_sequestering_residual_over_rhoCrit0": 0.00007614517823940132
+  },
+  "dim6_eft_regulator": [
+    {
+      "c6": 1,
+      "kPow": 2,
+      "past": {
+        "H0": 0.6753905378584143,
+        "w0": -0.9060754094089748,
+        "Xi1": 0.8676576287569364,
+        "F0_H0": 2.337048320329901,
+        "lamEff0": 0.002384747939788148
+      },
+      "future": {
+        "status": "reached_300Gyr",
+        "t_turn_Gyr": null,
+        "min_F_over_H": 0.4491509987483387,
+        "final_F_over_H": 0.44915099874838965,
+        "analytic_Fstar_over_H": 0.4491509987484186,
+        "analytic_uStar": 3.8262735018773726,
+        "final_S0_over_H": -3.8262735018774157,
+        "final_sig_over_H": 6.540645899482591e-8,
+        "final_wDE": -1.0000000000000087,
+        "max_Raychaudhuri_err": 0.0004850481304575426
+      },
+      "kp_sequestering_residual_over_rhoCrit0": 6.82282938272075e-24
+    },
+    {
+      "c6": 2,
+      "kPow": 2,
+      "past": {
+        "H0": 0.675417550310306,
+        "w0": -0.9063538750382754,
+        "Xi1": 0.8676601754289123,
+        "F0_H0": 2.337105688789196,
+        "lamEff0": 0.004767845182402908
+      },
+      "future": {
+        "status": "reached_300Gyr",
+        "t_turn_Gyr": null,
+        "min_F_over_H": 0.7793569650770764,
+        "final_F_over_H": 0.7793569650770881,
+        "analytic_Fstar_over_H": 0.77935696507708,
+        "analytic_uStar": 3.3309645523843803,
+        "final_S0_over_H": -3.330964552384368,
+        "final_sig_over_H": 2.2923359684216796e-10,
+        "final_wDE": -1.0000000000000002,
+        "max_Raychaudhuri_err": 0.0006291973312386192
+      },
+      "kp_sequestering_residual_over_rhoCrit0": 5.668775775300137e-24
+    },
+    {
+      "c6": 5,
+      "kPow": 2,
+      "past": {
+        "H0": 0.6754985033516039,
+        "w0": -0.9071872062430427,
+        "Xi1": 0.8676678114492473,
+        "F0_H0": 2.337277630323843,
+        "lamEff0": 0.011907250929316708
+      },
+      "future": {
+        "status": "reached_300Gyr",
+        "t_turn_Gyr": null,
+        "min_F_over_H": 1.1491534377325905,
+        "final_F_over_H": 1.1511965187802862,
+        "analytic_Fstar_over_H": 1.151196518780293,
+        "analytic_uStar": 2.7732052218295604,
+        "final_S0_over_H": -2.7732052218295706,
+        "final_sig_over_H": 3.5287219169826517e-13,
+        "final_wDE": -1.0000000000000004,
+        "max_Raychaudhuri_err": 0.0005739122707378684
+      },
+      "kp_sequestering_residual_over_rhoCrit0": 4.595035402883038e-24
+    },
+    {
+      "c6": 10,
+      "kPow": 2,
+      "past": {
+        "H0": 0.675633144782004,
+        "w0": -0.9085692370202038,
+        "Xi1": 0.8676805248561266,
+        "F0_H0": 2.337563654882306,
+        "lamEff0": 0.023773416032820897
+      },
+      "future": {
+        "status": "reached_300Gyr",
+        "t_turn_Gyr": null,
+        "min_F_over_H": 1.3831206454917855,
+        "final_F_over_H": 1.3905230880003423,
+        "analytic_Fstar_over_H": 1.390523088000349,
+        "analytic_uStar": 2.4142153679994767,
+        "final_S0_over_H": -2.414215367999487,
+        "final_sig_over_H": 5.101209703583322e-15,
+        "final_wDE": -1,
+        "max_Raychaudhuri_err": 0.00027977317385857937
+      },
+      "kp_sequestering_residual_over_rhoCrit0": 4.004954972926637e-24
+    },
+    {
+      "c6": 20,
+      "kPow": 2,
+      "past": {
+        "H0": 0.6759013820361959,
+        "w0": -0.9113078247271035,
+        "Xi1": 0.8677059020049174,
+        "F0_H0": 2.3381336725184583,
+        "lamEff0": 0.047383389518857184
+      },
+      "future": {
+        "status": "reached_300Gyr",
+        "t_turn_Gyr": null,
+        "min_F_over_H": 1.5853919723170717,
+        "final_F_over_H": 1.598868967646589,
+        "analytic_Fstar_over_H": 1.5988689676465975,
+        "analytic_uStar": 2.101696548530104,
+        "final_S0_over_H": -2.1016965485301164,
+        "final_sig_over_H": 1.2153432106711925e-16,
+        "final_wDE": -1.0000000000000002,
+        "max_Raychaudhuri_err": 0.000049657916831473475
+      },
+      "kp_sequestering_residual_over_rhoCrit0": 3.5415497851890034e-24
+    }
+  ]
+}

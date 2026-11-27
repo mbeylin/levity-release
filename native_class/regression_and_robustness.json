@@ -1,0 +1,2086 @@
+{
+  "gauge": {
+    "Levity_QB_Live": {
+      "cases": 9144,
+      "maxima": {
+        "dr": 1.6919644503858956e-16,
+        "dp": 2.4521338199543665e-16,
+        "mom": 2.020409099514513e-16,
+        "shear": 5.2116954399492957e-17,
+        "upp": 1.8745860585281696e-16,
+        "vpp": 3.173885686642522e-16,
+        "spp": 2.247165810391852e-16
+      },
+      "passed": true
+    }
+  },
+  "hamiltonian": {
+    "passed": false,
+    "rows": [
+      {
+        "k_h_Mpc": 0.001,
+        "max_abs_H": 2.918186684320146e-10,
+        "z_worst": 991.3816594604062,
+        "momentum_0i": 5.797476429119465e-17,
+        "energy": 5.150662585561774e-16,
+        "momentum_div": 1.930861695041419e-16
+      },
+      {
+        "k_h_Mpc": 0.05,
+        "max_abs_H": 4.461288774126724e-10,
+        "z_worst": 996.481150787165,
+        "momentum_0i": 9.560857997340415e-17,
+        "energy": 5.558341318359518e-13,
+        "momentum_div": 3.528934775811593e-16
+      },
+      {
+        "k_h_Mpc": 0.2,
+        "max_abs_H": 4.1026243217319306e-10,
+        "z_worst": 999.4651203215633,
+        "momentum_0i": 9.561329309881031e-17,
+        "energy": 7.431625271748163e-12,
+        "momentum_div": 4.128563228963464e-16
+      }
+    ],
+    "tol": 1e-11,
+    "bins": 64,
+    "bias": 1.5,
+    "table_sha": "ddfcf0f1a3ed70f329326dc8b2e1a1857b135291924287c2571a920d6c55ce3b",
+    "exe_sha": "b7788bc82ade749142a14f3631833a947ac88550c110cedbdbe2f5f7b8b4642a",
+    "momentum_check": "algebraic 0i against recorded ODE derivative; independent momentum-divergence residual reported alongside",
+    "normalization": "Hamiltonian absolute, sum of pre-cancellation magnitudes"
+  },
+  "refined_hamiltonian": {
+    "passed": false,
+    "rows": [
+      {
+        "k_h_Mpc": 0.001,
+        "max_abs_H": 2.9182589890123666e-10,
+        "z_worst": 991.3816629618374,
+        "momentum_0i": 5.827790469471246e-17,
+        "energy": 6.19828798564914e-16,
+        "momentum_div": 1.9042473579463848e-16
+      },
+      {
+        "k_h_Mpc": 0.05,
+        "max_abs_H": 4.4613078601135814e-10,
+        "z_worst": 996.4811453076037,
+        "momentum_0i": 9.560857997913412e-17,
+        "energy": 6.545222542310102e-13,
+        "momentum_div": 3.5636399724808433e-16
+      },
+      {
+        "k_h_Mpc": 0.2,
+        "max_abs_H": 4.102701659711292e-10,
+        "z_worst": 999.4651189458431,
+        "momentum_0i": 9.561965162443225e-17,
+        "energy": 1.3896195075924862e-11,
+        "momentum_div": 4.220694333786277e-16
+      }
+    ],
+    "tol": 4e-12,
+    "bins": 64,
+    "bias": 1.5,
+    "table_sha": "ddfcf0f1a3ed70f329326dc8b2e1a1857b135291924287c2571a920d6c55ce3b",
+    "exe_sha": "b7788bc82ade749142a14f3631833a947ac88550c110cedbdbe2f5f7b8b4642a",
+    "momentum_check": "algebraic 0i against recorded ODE derivative; independent momentum-divergence residual reported alongside",
+    "normalization": "Hamiltonian absolute, sum of pre-cancellation magnitudes"
+  },
+  "source_off": {
+    "0.0006734379539624477": {
+      "excess": {
+        "max": 1.1814891025875593e-11,
+        "z": 0.0
+      },
+      "RT": {
+        "max": 2.930487680937914e-10,
+        "z": 1000.0
+      },
+      "GR": {
+        "max": 2.9304927896161633e-10,
+        "z": 1000.0
+      },
+      "nodes": 650
+    },
+    "0.033671897698122386": {
+      "excess": {
+        "max": 2.2144693395466196e-11,
+        "z": 0.00027326209491507214
+      },
+      "RT": {
+        "max": 4.466611314808512e-10,
+        "z": 1000.0
+      },
+      "GR": {
+        "max": 4.4665697353252483e-10,
+        "z": 1000.0
+      },
+      "nodes": 24499
+    },
+    "0.13468759079248954": {
+      "excess": {
+        "max": 2.1437117377507876e-11,
+        "z": 0.0002732620949217335
+      },
+      "RT": {
+        "max": 4.103650435819168e-10,
+        "z": 1000.0
+      },
+      "GR": {
+        "max": 4.1036804768134264e-10,
+        "z": 1000.0
+      },
+      "nodes": 98262
+    }
+  },
+  "B6": {
+    "Levity_QB_Live": {
+      "H0": 67.34379539624477,
+      "Omega_m": 0.3143977456329137,
+      "w_DE_0": -0.9027462359656878,
+      "w_DE_0_5": -0.9903095057722592,
+      "w_DE_1": -1.2226791881534984,
+      "z_half": 1.1065240458726713,
+      "z_accel": 0.7364063197226507,
+      "a_crit": 3.95045366891037,
+      "delta_M_0": -0.3358782017287512,
+      "Xi_0": 0.8469434835173149,
+      "n": 2.7990859049758825,
+      "GW_EM_z0.1": 0.970340234166689,
+      "GW_EM_z0.3": 0.9285111644581385,
+      "GW_EM_z0.5": 0.9014387159397413,
+      "GW_EM_z0.7": 0.8834157442994967,
+      "GW_EM_z1": 0.8667795194396167,
+      "GW_EM_z1.5": 0.8539657410006596,
+      "GW_EM_z2": 0.8494389896566744,
+      "GW_EM_z3": 0.8473252263063622,
+      "H0_native": 67.34379539625117,
+      "H_history_relative": 1.014743844507393e-12,
+      "background": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_v6_publication/gates/Levity_QB_Live/native_background/run__background.dat",
+      "pedestal_sensitivity": {
+        "initial_U_over_Usat": 0.00072,
+        "H0_km_s_Mpc": 67.36829935099081,
+        "U_today": 3.8277312414568614e-05,
+        "delta_H0": 0.024503954746037948
+      }
+    },
+    "Minimal_RT": {
+      "H0": 68.00000000001512,
+      "Omega_m": 0.3083591044860494,
+      "w_DE_0": -1.0415010239141909,
+      "w_DE_0_5": -1.048551418262967,
+      "w_DE_1": -1.051768238122244,
+      "z_half": null,
+      "z_accel": 0.6503312869339353,
+      "a_crit": 7.659160371277735,
+      "delta_M_0": -0.1488493031827096,
+      "Xi_0": 0.9352854365432198,
+      "n": 2.5829201988405566,
+      "GW_EM_z0.1": 0.9870201923120173,
+      "GW_EM_z0.3": 0.9694667412194001,
+      "GW_EM_z0.5": 0.95875591049243,
+      "GW_EM_z0.7": 0.951948594252759,
+      "GW_EM_z1": 0.9458018641673446,
+      "GW_EM_z1.5": 0.9407609730956366,
+      "GW_EM_z2": 0.9384605663394542,
+      "GW_EM_z3": 0.9366126143415167,
+      "H0_native": 68.00000000001697,
+      "H_history_relative": 2.0374812947920873e-12,
+      "background": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_v6_publication/gates/Minimal_RT/native_background/run__background.dat",
+      "m_over_H0": 0.6777459743934298
+    }
+  },
+  "B6_reference_cosmology": {
+    "H0": 67.53999999999994,
+    "Omega_m": 0.31300000000000067,
+    "w_DE_0": -1.0416098136226415,
+    "w_DE_0_5": -1.0485812460200046,
+    "w_DE_1": -1.0517733918541492,
+    "z_half": null,
+    "z_accel": 0.6389266815008787,
+    "a_crit": 7.719546001254677,
+    "delta_M_0": -0.14696044589029267,
+    "Xi_0": 0.9362976282037817,
+    "n": 2.588294413955052,
+    "GW_EM_z0.1": 0.9871896824224369,
+    "GW_EM_z0.3": 0.9698847302714293,
+    "GW_EM_z0.5": 0.959340598249543,
+    "GW_EM_z0.7": 0.9526471331730261,
+    "GW_EM_z1": 0.9466096778922336,
+    "GW_EM_z1.5": 0.9416637648526164,
+    "GW_EM_z2": 0.9394084966256755,
+    "GW_EM_z3": 0.9375976718477669,
+    "m_over_H0": 0.6753595728926184,
+    "reference_inputs": {
+      "h": 0.6754,
+      "Omega_m": 0.313,
+      "omega_nu_rel_corrected": 0.0006445723121853214
+    },
+    "physical": {
+      "wb": 0.022203592283988743,
+      "wc": 0.11993153048382596,
+      "logA": 3.0395628281500824,
+      "ns": 0.9627251187508918,
+      "tau": 0.05305853312802261,
+      "m2": 0.20806174324903473
+    },
+    "CLASS_future": {
+      "a_crit_CLASS": 7.719546001190311,
+      "independent_future_Radau": 7.719546001254677,
+      "bracket": [
+        7.7179151558501236,
+        7.719692476102517
+      ],
+      "H0_native": 67.53999999999992,
+      "abs_difference": 6.436540189724838e-11,
+      "F_today": 2.7060791082194147,
+      "F_at_10": -0.9676269348616504,
+      "passed": true,
+      "grid_points": 10001,
+      "table_sha": "0fe56c6f723b464115fdfccd6fc6685c4aa2036be816a298a00364d7e3c9e2f3",
+      "binary_sha": "4be3be650b3ded0e04327ea6d692130ced5dd4f45d6005d9a1ce475e6c754563"
+    },
+    "screening_values": {
+      "m_over_H0": 0.6752499185576029,
+      "w_DE_0": -1.0416024238540542,
+      "Xi_z100": 0.9363565480931002,
+      "a_crit_future": 7.7252516583655595
+    }
+  },
+  "B5_native_CAMB_spectra_smoke": {
+    "models": {
+      "LCDM": {
+        "P_at_z07_k01": {
+          "('delta_nonu', 'delta_nonu')": 5058.6389578240405,
+          "('Weyl', 'delta_nonu')": -0.0002010111693856925,
+          "('Weyl', 'Weyl')": 7.987422831363729e-12
+        },
+        "pp_normalization_ratio": 1.0000000000000002,
+        "TT_D30": 1052.6960601159603,
+        "rdrag": 147.73790223713937,
+        "Neff": 3.044,
+        "YHe": 0.2452685319782053
+      },
+      "Levity_QB_Live": {
+        "P_at_z07_k01": {
+          "('delta_nonu', 'delta_nonu')": 5258.815278283632,
+          "('Weyl', 'delta_nonu')": -0.00021178916112418164,
+          "('Weyl', 'Weyl')": 8.529420174865401e-12
+        },
+        "pp_normalization_ratio": 1.0000000000000002,
+        "TT_D30": 1056.573285731747,
+        "rdrag": 147.36266703287947,
+        "Neff": 3.044,
+        "YHe": 0.24520592384255313
+      }
+    },
+    "dataset": "technical spectra and unit checks, unscored",
+    "camb_version": "1.6.5"
+  },
+  "B5_background_at_seed": {
+    "camb_version": "1.6.5",
+    "finite_w_rows": 65536,
+    "first_scale_factor": 0.00010000405459883649,
+    "first_w": -9488.436855017506,
+    "max_relative_H": 1.044609092781812e-06,
+    "z_worst": 3.869758945736631,
+    "baryon_temperature": "CAMB standard",
+    "status": "fixed-input background comparison"
+  },
+  "B6_independent": {
+    "code": "CLASS nonlocal v2.4.5, model 2 (RT field equations)",
+    "binary_sha": "756e098b42073e91777080fc2f6fbe95fe1f8e09dd28cadc90043fda4f9b10dc",
+    "gamma": 0.05103770474107,
+    "m_over_H0": 0.6777457802669302,
+    "w0": -1.0415011289187892,
+    "Xi_infinity": 0.9352854756205132,
+    "matched_omega_and_h": true,
+    "early_start_z": 100000000000000.0
+  },
+  "B6_native_future": {
+    "a_crit_CLASS": 7.659160371214053,
+    "independent_future_Radau": 7.659160371277735,
+    "bracket": [
+      7.657729123418224,
+      7.659492583728878
+    ],
+    "H0_native": 68.0000000000151,
+    "abs_difference": 6.368150451407928e-11,
+    "F_today": 2.7023013936345808,
+    "F_at_10": -1.0023300166126732,
+    "passed": true,
+    "grid_points": 10001,
+    "table_sha": "f03bf8426eb2440de1fd32346701349abf9f2d89a9bffe43b5e3f2a969d87544",
+    "binary_sha": "4be3be650b3ded0e04327ea6d692130ced5dd4f45d6005d9a1ce475e6c754563"
+  },
+  "B4": null,
+  "B5": {
+    "status": "Queued unmodified CAMB tabulated-w PPF with matched LCDM comparison."
+  },
+  "B9": {
+    "status": "missing local likelihood wrappers",
+    "DES_Y3_data": "/Users/markbeylin/LTA_GITHUB/LTA/btg_s_native_v1/.native_cache/des_y3.fits",
+    "KiDS_data": "/Users/markbeylin/LTA_GITHUB/LTA/btg_s_native_v1/.native_cache/KiDS_Legacy_cosmic_shear_data_release",
+    "missing": [
+      "DES Y3 shear 2-point scale cuts + nuisance likelihood pipeline",
+      "KiDS-Legacy band-power theory/windows + likelihood pipeline"
+    ],
+    "private_cache_contains_only_release_data": true,
+    "cosmosis_installed": false
+  },
+  "fitted_pedestal": {
+    "primary": "5b465481c1fa36486120ce75f60c7efd5be6e4e517a1cb4ec725ce8ddd1dcee9",
+    "trial": "1fab6e59df045bf5a7aecc299d001f9ba329dacd2f6562ce49d756f518854f78",
+    "delta_Q6": 0.11697691072144423,
+    "blocks": {
+      "CamSpec_PR4": 0.08221347221115138,
+      "lowTT": 0.009687032422846187,
+      "ThreeXTwoACTPlanck": 0.014079705765780659,
+      "lowEE": 0.0,
+      "DESI": 0.0379385192437347,
+      "SN": -0.026941818922068705
+    },
+    "H0": 67.40568723877018,
+    "delta_H0": 0.025299469641623773,
+    "initial_U_over_Usat": 0.00072
+  },
+  "fitted_modes": {
+    "passed": false,
+    "rows": [
+      {
+        "k_h_Mpc": 0.001,
+        "max_abs_H": 6.411192506813787e-11,
+        "z_worst": 990.632028304221,
+        "momentum_0i": 5.776395989336771e-17,
+        "energy": 5.086085284939911e-16,
+        "momentum_div": 2.7060913937639444e-16
+      },
+      {
+        "k_h_Mpc": 0.05,
+        "max_abs_H": 1.1166729662298034e-10,
+        "z_worst": 997.2854113033968,
+        "momentum_0i": 9.551544536134197e-17,
+        "energy": 8.38041758344496e-13,
+        "momentum_div": 4.150037208021669e-16
+      },
+      {
+        "k_h_Mpc": 0.2,
+        "max_abs_H": 1.369288671609242e-10,
+        "z_worst": 999.1109180356302,
+        "momentum_0i": 9.551702396015001e-17,
+        "energy": 3.1686718873131888e-12,
+        "momentum_div": 4.101199326712521e-16
+      }
+    ],
+    "tol": 1e-11,
+    "bins": 192,
+    "bias": 1.5,
+    "table_sha": "78afd1a4b45f5c515da13e2443682342df293c110a0b39ccb9afb6ff27d8fbb1",
+    "exe_sha": "98b15bfd106fcbee35c569a9656f8ac7679dea70ed722af9e91878996f17a3a4",
+    "momentum_check": "algebraic 0i against recorded ODE derivative; independent momentum-divergence residual reported alongside",
+    "normalization": "Hamiltonian absolute, sum of pre-cancellation magnitudes",
+    "production_equations": "inherited CLASS",
+    "quadrature": "192-node Gauss-Legendre [0,60]"
+  },
+  "bias": {
+    "0": {
+      "S8": 0.8309908333506035,
+      "rd": 147.43661688325852,
+      "H0": 67.38038776912856,
+      "N": 11875,
+      "counts": {
+        "CamSpec_PR4": 9915,
+        "lowTT": 28,
+        "lowEE": 28,
+        "ThreeXTwoACTPlanck": 71,
+        "DESI": 13,
+        "SN": 1820
+      },
+      "profile": {
+        "CamSpec_PR4": 10541.971235727871,
+        "lowTT": 23.773894956939728,
+        "ThreeXTwoACTPlanck": 72.26274680347402,
+        "lowEE": 395.7805518785448,
+        "DESI": 9.101184787661996,
+        "SN": 1631.1702915742658
+      },
+      "fixed_cmb": {
+        "blocks": {
+          "profile": {
+            "CamSpec_PR4": 11057.95311254386,
+            "lowTT": 23.88047023678689,
+            "ThreeXTwoACTPlanck": 72.26274680347402,
+            "lowEE": 395.8069948669294,
+            "DESI": 9.101184787661996,
+            "SN": 1631.1702915742658
+          }
+        },
+        "nuisance": {
+          "A_planck": 1.0001005535557617,
+          "use_fg_residual_model": 0,
+          "cal0": 1,
+          "cal2": 1,
+          "amp_100": 0,
+          "amp_143": 10,
+          "amp_217": 20,
+          "amp_143x217": 10,
+          "n_100": 1,
+          "n_143": 1,
+          "n_217": 1,
+          "n_143x217": 1,
+          "calTE": 1,
+          "calEE": 1
+        },
+        "prior_Q": 0.0,
+        "data_Q": 11477.640577647577
+      },
+      "profiled_cmb": {
+        "blocks": {
+          "CamSpec_PR4": 10541.650942246866,
+          "lowTT": 23.773894956939728,
+          "lowEE": 395.7805518785448
+        },
+        "prior_Q": 0.32029348100452576,
+        "data_Q": 10961.20538908235,
+        "nuisance": {
+          "use_fg_residual_model": 0,
+          "cal0": 1,
+          "cal2": 1,
+          "amp_100": 0,
+          "n_100": 1,
+          "A_planck": 1.0007914028606137,
+          "calTE": 0.9963714901921279,
+          "calEE": 0.9970264215379401,
+          "amp_143": 17.923807649151144,
+          "amp_217": 11.764021413417225,
+          "amp_143x217": 8.683523689932906,
+          "n_143": 1.0271221998551536,
+          "n_217": 1.491867155937455,
+          "n_143x217": 1.6517815951209633
+        },
+        "restart_spread": 5.093170329928398e-11,
+        "direct_error": 3.2632669899612665e-09,
+        "defaults": {
+          "A_planck": {
+            "prior": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.0025
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.002
+            },
+            "proposal": 0.0005,
+            "latex": "y_\\mathrm{cal}",
+            "renames": "calPlanck"
+          },
+          "use_fg_residual_model": 0,
+          "cal0": 1,
+          "cal2": 1,
+          "amp_100": 0,
+          "amp_143": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 50
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 10,
+              "scale": 1
+            },
+            "latex": "A^{\\rm power}_{143}",
+            "proposal": 1
+          },
+          "amp_217": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 50
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 20,
+              "scale": 1
+            },
+            "latex": "A^{\\rm power}_{217}",
+            "proposal": 1
+          },
+          "amp_143x217": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 50
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 10,
+              "scale": 1
+            },
+            "latex": "A^{\\rm power}_{143\\times217}",
+            "proposal": 1
+          },
+          "n_100": 1,
+          "n_143": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 5
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.2
+            },
+            "latex": "\\gamma^{\\rm power}_{143}",
+            "proposal": 0.2
+          },
+          "n_217": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 5
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.2
+            },
+            "latex": "\\gamma^{\\rm power}_{217}",
+            "proposal": 0.2
+          },
+          "n_143x217": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 5
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.2
+            },
+            "latex": "\\gamma^{\\rm power}_{143\\times217}",
+            "proposal": 0.2
+          },
+          "calTE": {
+            "prior": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.01
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.01
+            },
+            "proposal": 0.01,
+            "latex": "c_{TE}"
+          },
+          "calEE": {
+            "prior": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.01
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.01
+            },
+            "proposal": 0.01,
+            "latex": "c_{EE}"
+          }
+        }
+      },
+      "survey_profile": {
+        "q": 72.26274680347402,
+        "params": {
+          "b_Blue_ACT": 1.551603624058442,
+          "log10SN_Blue_ACT": -7.186152784523789,
+          "s_Blue_ACT": 0.45384191358571335,
+          "Blue_ACT_pca_0": -0.19762637991748433,
+          "Blue_ACT_pca_1": -0.15949583356501032,
+          "Blue_ACT_pca_2": -0.014395355955158506,
+          "Blue_ACT_shift_cleft_cb2": 0.9951158909635403,
+          "Blue_ACT_shift_cleft_cbs": 0.20281246360392904,
+          "b_Green_ACT": 2.3184692892503787,
+          "log10SN_Green_ACT": -6.798812461290568,
+          "s_Green_ACT": 0.6688381166322528,
+          "Green_ACT_pca_0": -0.05958331801030789,
+          "Green_ACT_pca_1": -0.012271254525441755,
+          "Green_ACT_pca_2": -0.06745421018427789,
+          "Green_ACT_pca_3": 0.04125558561259143,
+          "Green_ACT_pca_4": -0.09194758781768336,
+          "Green_ACT_shift_cleft_cb2": 0.27084414980965077,
+          "Green_ACT_shift_cleft_cbs": 0.28604790161462995,
+          "b_Blue_Planck": 1.5129355803756976,
+          "log10SN_Blue_Planck": -7.135851807400414,
+          "s_Blue_Planck": 0.4544887126817995,
+          "Blue_Planck_pca_0": -0.3503932529388811,
+          "Blue_Planck_pca_1": -0.15338808032840234,
+          "Blue_Planck_pca_2": -0.025671326420219756,
+          "Blue_Planck_shift_cleft_cb2": 1.0445022670098447,
+          "Blue_Planck_shift_cleft_cbs": 0.25949207078572994,
+          "b_Green_Planck": 2.277840259958457,
+          "log10SN_Green_Planck": -6.81003448801024,
+          "s_Green_Planck": 0.6622030906474955,
+          "Green_Planck_pca_0": 0.14652347739411448,
+          "Green_Planck_pca_1": -0.08764920429893464,
+          "Green_Planck_pca_2": -0.07863041546587793,
+          "Green_Planck_pca_3": -0.015296869637041285,
+          "Green_Planck_pca_4": -0.07841316069597604,
+          "Green_Planck_shift_cleft_cb2": 0.20525960277768046,
+          "Green_Planck_shift_cleft_cbs": 0.3252788373641772
+        },
+        "restart_spread": 5.783712708762323e-08,
+        "template_validation_sigma": 7.92118631744453e-12,
+        "data_Q": 56.55538276969716,
+        "prior_Q": 15.707364033776855
+      },
+      "drag_z": 1059.4794479396876,
+      "DESI_predictions": [
+        7.926359495253266,
+        13.271008709105072,
+        22.242320177465523,
+        17.387629470691834,
+        19.82140418441139,
+        21.62440782576502,
+        17.411030561547893,
+        27.6992040345513,
+        14.134650085021683,
+        29.90902122423523,
+        13.000922324653096,
+        8.756987013002778,
+        38.94527707389159
+      ],
+      "objective_version": "v6_native_q6_1",
+      "center_nuisance": null,
+      "final": false,
+      "cmb_code_sha": "a249f433ecff8efee965a3c0aa48527e9999173d9fb4de955d7e2486eeb7ab5b",
+      "model": "Levity_QB_Live_bias0",
+      "physical": {
+        "wb": 0.02220948911638518,
+        "wc": 0.1194462774840096,
+        "logA": 3.037556686257176,
+        "ns": 0.9630248924707819,
+        "tau": 0.05244924657999443,
+        "m2": 17.660732219802163,
+        "sat": 1.3395630546763794e-05
+      },
+      "level": "locked",
+      "grid_sha": "46aabab615a93137fba7b6a60e74e06e8322532fb4b2a7864e167bd3522adf38",
+      "implementation": "e4078f3ab345772a2557e51e294c380c6980538caea8701d893b20b0b6f2065a",
+      "history_version": "a9bdd02360ada658abd701381efe564eed9ddd02848740a8c9aec05ba65a7937",
+      "families_sha": "5501eacb3ef514ec136c1110f00de14880092de6fbc678d619a3c340074dbcba",
+      "background_kernel": "f14fac63455daf901dcae46d00d70491e9b1bca22c3177a12284f33e8e671599",
+      "radiation": "f4018d4c743f8aac24ed9d7bc9d0888c817fef92fb18a4c3c72f6872e6af1adc",
+      "source": "044d34a6a621f02cabd02adbb170283a701ad4b1175b54ef9d17ed8d9bf793ca",
+      "cosmology": {
+        "h": 0.6738038776913231,
+        "omega_b": 0.02220948911638518,
+        "omega_cdm": 0.1194462774840096,
+        "A_s": 2.0854227516082443e-09,
+        "n_s": 0.9630248924707819,
+        "tau_reio": 0.05244924657999443
+      },
+      "config": {
+        "h": 0.6738038776913231,
+        "omega_b": 0.02220948911638518,
+        "omega_cdm": 0.1194462774840096,
+        "N_ur": "0",
+        "N_ncdm": "1",
+        "deg_ncdm": "3",
+        "m_ncdm": "0.02",
+        "T_ncdm": 0.7163687246184776,
+        "T_cmb": "2.7255",
+        "A_s": 2.0854227516082443e-09,
+        "n_s": 0.9630248924707819,
+        "tau_reio": 0.05244924657999443,
+        "hubble_evolution": "no",
+        "gauge": "synchronous",
+        "background_Nloga": 96000,
+        "a_ini_over_a_today_default": "1e-09",
+        "output": "tCl,pCl,lCl,mPk,dTk",
+        "l_max_scalars": "3000",
+        "lensing": "yes",
+        "write background": "yes",
+        "headers": "yes",
+        "write warnings": "yes",
+        "overwrite_root": "yes",
+        "l_logstep": 1.0001,
+        "l_linstep": "12",
+        "k_step_super": "0.001",
+        "k_step_sub": 0.01,
+        "q_linstep": 0.049,
+        "q_logstep_spline": "85.0",
+        "q_logstep_trapzd": "10.0",
+        "tol_perturbations_integration": 2e-07,
+        "perturbations_sampling_stepsize": 0.01,
+        "perturbations_integration_stepsize": "0.125",
+        "tol_background_integration": 1e-12,
+        "non linear": "halofit",
+        "P_k_max_1/Mpc": "10.2",
+        "recombination": "HyRec",
+        "write thermodynamics": "yes",
+        "k_per_decade_for_pk": 270,
+        "z_pk": "0.00000,0.08000,0.16000,0.24000,0.32000,0.38000,0.40000,0.48000,0.51000,0.56000,0.61000,0.64000,0.69800,0.72000,0.80000,0.85000,0.88000,0.96000,1.04000,1.12000,1.20000,1.28000,1.36000,1.44000,1.48000,1.52000,1.60000,1.68000,1.76000,1.84000,1.92000,2.00000,2.08000,2.16000,2.24000,2.32000,2.33000,2.40000,2.48000,2.56000,2.64000,2.72000,2.80000,2.88000,2.96000,3.04000,3.12000,3.20000",
+        "early_late_isw_redshift": 50,
+        "thermodynamics_verbose": "1",
+        "temperature_contributions": "tsw,eisw,lisw,dop,pol",
+        "transfer_neglect_late_source": 400.5,
+        "tol_thermo_integration": 3e-09,
+        "YHe": "BBN",
+        "Omega_Lambda": 0
+      },
+      "binary_sha": "e4078f3ab345772a2557e51e294c380c6980538caea8701d893b20b0b6f2065a",
+      "key": "52a6245ada47af4b16690f7178686fc3dab4ef6203d2f9e994a26a5cd0668aec",
+      "history": {
+        "params": {
+          "WM": 0.14165576660039478,
+          "WB": 0.02220948911638518,
+          "m2": 17.660732219802163,
+          "U_sat": 1.3395630546763794e-05,
+          "alpha": 1.0,
+          "gamma": 1.0,
+          "M_mem2": 0
+        },
+        "model": "Levity_QB_Live",
+        "h": 0.6738038776913231,
+        "U_today": 3.799511749213988e-05,
+        "initial_N": -9.210440366976517,
+        "initial_U": 0.0,
+        "Omega_DE": 0.6865154149618592,
+        "table_sha": "78afd1a4b45f5c515da13e2443682342df293c110a0b39ccb9afb6ff27d8fbb1"
+      }
+    },
+    "2": {
+      "S8": 0.830986735023538,
+      "rd": 147.43661688325852,
+      "H0": 67.38038776912856,
+      "N": 11875,
+      "counts": {
+        "CamSpec_PR4": 9915,
+        "lowTT": 28,
+        "lowEE": 28,
+        "ThreeXTwoACTPlanck": 71,
+        "DESI": 13,
+        "SN": 1820
+      },
+      "profile": {
+        "CamSpec_PR4": 10541.975455756774,
+        "lowTT": 23.87533403650542,
+        "ThreeXTwoACTPlanck": 72.275231440841,
+        "lowEE": 395.7813413385971,
+        "DESI": 9.101184787661996,
+        "SN": 1631.1702915742658
+      },
+      "fixed_cmb": {
+        "blocks": {
+          "profile": {
+            "CamSpec_PR4": 11057.952503238697,
+            "lowTT": 23.986743397896703,
+            "ThreeXTwoACTPlanck": 72.275231440841,
+            "lowEE": 395.80955308581434,
+            "DESI": 9.101184787661996,
+            "SN": 1631.1702915742658
+          }
+        },
+        "nuisance": {
+          "A_planck": 1.0001005535557617,
+          "use_fg_residual_model": 0,
+          "cal0": 1,
+          "cal2": 1,
+          "amp_100": 0,
+          "amp_143": 10,
+          "amp_217": 20,
+          "amp_143x217": 10,
+          "n_100": 1,
+          "n_143": 1,
+          "n_217": 1,
+          "n_143x217": 1,
+          "calTE": 1,
+          "calEE": 1
+        },
+        "prior_Q": 0.0,
+        "data_Q": 11477.748799722407
+      },
+      "profiled_cmb": {
+        "blocks": {
+          "CamSpec_PR4": 10541.64646566338,
+          "lowTT": 23.87533403650542,
+          "lowEE": 395.7813413385971
+        },
+        "prior_Q": 0.32899009339490126,
+        "data_Q": 10961.303141038483,
+        "nuisance": {
+          "use_fg_residual_model": 0,
+          "cal0": 1,
+          "cal2": 1,
+          "amp_100": 0,
+          "n_100": 1,
+          "A_planck": 1.000813904885477,
+          "calTE": 0.9963618793421868,
+          "calEE": 0.9969893474433221,
+          "amp_143": 17.952629255418696,
+          "amp_217": 11.792264585104176,
+          "amp_143x217": 8.71195914049328,
+          "n_143": 1.024738272149275,
+          "n_217": 1.4860435648740178,
+          "n_143x217": 1.6432768571411787
+        },
+        "restart_spread": 1.8189894035458565e-12,
+        "direct_error": 2.9958755476400256e-09,
+        "defaults": {
+          "A_planck": {
+            "prior": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.0025
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.002
+            },
+            "proposal": 0.0005,
+            "latex": "y_\\mathrm{cal}",
+            "renames": "calPlanck"
+          },
+          "use_fg_residual_model": 0,
+          "cal0": 1,
+          "cal2": 1,
+          "amp_100": 0,
+          "amp_143": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 50
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 10,
+              "scale": 1
+            },
+            "latex": "A^{\\rm power}_{143}",
+            "proposal": 1
+          },
+          "amp_217": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 50
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 20,
+              "scale": 1
+            },
+            "latex": "A^{\\rm power}_{217}",
+            "proposal": 1
+          },
+          "amp_143x217": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 50
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 10,
+              "scale": 1
+            },
+            "latex": "A^{\\rm power}_{143\\times217}",
+            "proposal": 1
+          },
+          "n_100": 1,
+          "n_143": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 5
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.2
+            },
+            "latex": "\\gamma^{\\rm power}_{143}",
+            "proposal": 0.2
+          },
+          "n_217": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 5
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.2
+            },
+            "latex": "\\gamma^{\\rm power}_{217}",
+            "proposal": 0.2
+          },
+          "n_143x217": {
+            "prior": {
+              "dist": "uniform",
+              "min": 0,
+              "max": 5
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.2
+            },
+            "latex": "\\gamma^{\\rm power}_{143\\times217}",
+            "proposal": 0.2
+          },
+          "calTE": {
+            "prior": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.01
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.01
+            },
+            "proposal": 0.01,
+            "latex": "c_{TE}"
+          },
+          "calEE": {
+            "prior": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.01
+            },
+            "ref": {
+              "dist": "norm",
+              "loc": 1,
+              "scale": 0.01
+            },
+            "proposal": 0.01,
+            "latex": "c_{EE}"
+          }
+        },
+        "polish": {
+          "trigger": "ABNORMAL: ",
+          "ftol": 1e-14,
+          "gtol": 1e-09,
+          "attempts": [
+            {
+              "independent_start": "official"
+            },
+            {
+              "interval": null,
+              "start": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.850789796275,
+              "nfev": 26
+            },
+            {
+              "interval": [
+                1.000513904885477,
+                1.000513904885477
+              ],
+              "start": [
+                0.2569524427384895,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.97099030727,
+              "nfev": 20
+            },
+            {
+              "interval": [
+                1.001113904885477,
+                1.001113904885477
+              ],
+              "start": [
+                0.5569524427384565,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.96429722661,
+              "nfev": 20
+            },
+            {
+              "interval": [
+                1.000813904885477,
+                1.000813904885477
+              ],
+              "start": [
+                0.406952442738473,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.850789796275,
+              "nfev": 3
+            },
+            {
+              "interval": [
+                1.0006142781454295,
+                1.0006142781454295
+              ],
+              "start": [
+                0.30713907271473495,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.903528173772,
+              "nfev": 21
+            },
+            {
+              "interval": [
+                1.0011050794042482,
+                1.0011050794042482
+              ],
+              "start": [
+                0.5525397021240996,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.957812489401,
+              "nfev": 20
+            },
+            {
+              "interval": [
+                1.000407564439449,
+                1.000407564439449
+              ],
+              "start": [
+                0.20378221972450206,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.07341042545,
+              "nfev": 20
+            },
+            {
+              "interval": [
+                1.0012852696861563,
+                1.0012852696861563
+              ],
+              "start": [
+                0.6426348430781381,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.12611677802,
+              "nfev": 22
+            },
+            {
+              "interval": [
+                1.0003464896978587,
+                1.0003464896978587
+              ],
+              "start": [
+                0.17324484892933256,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.146945142991,
+              "nfev": 21
+            },
+            {
+              "interval": [
+                1.0003129673745361,
+                1.0003129673745361
+              ],
+              "start": [
+                0.15648368726806083,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.191941598472,
+              "nfev": 21
+            },
+            {
+              "interval": [
+                1.001525769405901,
+                1.001525769405901
+              ],
+              "start": [
+                0.7628847029504948,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.462859277692,
+              "nfev": 22
+            },
+            {
+              "interval": [
+                1.0016584200861647,
+                1.0016584200861647
+              ],
+              "start": [
+                0.8292100430823401,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.69974901929,
+              "nfev": 22
+            },
+            {
+              "interval": [
+                0.9998279921441212,
+                0.9998279921441212
+              ],
+              "start": [
+                -0.08600392793939315,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10567.226436986239,
+              "nfev": 21
+            },
+            {
+              "interval": [
+                0.9997937564596794,
+                0.9997937564596794
+              ],
+              "start": [
+                -0.10312177016030821,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10567.327615696053,
+              "nfev": 21
+            },
+            {
+              "interval": [
+                1.0018747372071226,
+                1.0018747372071226
+              ],
+              "start": [
+                0.937368603561306,
+                -0.36381208521183667,
+                -0.3010652076017178,
+                7.952629198379454,
+                -8.207735396496025,
+                -1.2880407591160488,
+                0.12369137377579323,
+                2.430217850398486,
+                3.216384295862279
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10567.15800070816,
+              "nfev": 23
+            },
+            {
+              "independent_start": "displaced"
+            },
+            {
+              "interval": null,
+              "start": [
+                0.16334942823462884,
+                -0.6392947725066868,
+                -0.3901884534096498,
+                -0.4558381696293897,
+                0.5715382091695121,
+                -0.13014042057678046,
+                -0.11884321215302131,
+                -0.16254344967773887,
+                0.261560219020521
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.850789796279,
+              "nfev": 27
+            },
+            {
+              "interval": [
+                1.0005139054635739,
+                1.0005139054635739
+              ],
+              "start": [
+                0.25695273178694134,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.970989837753,
+              "nfev": 20
+            },
+            {
+              "interval": [
+                1.0011139054635738,
+                1.0011139054635738
+              ],
+              "start": [
+                0.5569527317869083,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.964297657427,
+              "nfev": 20
+            },
+            {
+              "interval": [
+                1.0008139054635738,
+                1.0008139054635738
+              ],
+              "start": [
+                0.4069527317869248,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.850789796277,
+              "nfev": 3
+            },
+            {
+              "interval": [
+                1.0006142781454295,
+                1.0006142781454295
+              ],
+              "start": [
+                0.30713907271473495,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.903528173772,
+              "nfev": 21
+            },
+            {
+              "interval": [
+                1.0011050794042482,
+                1.0011050794042482
+              ],
+              "start": [
+                0.5525397021240996,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10565.957812489401,
+              "nfev": 20
+            },
+            {
+              "interval": [
+                1.000407564439449,
+                1.000407564439449
+              ],
+              "start": [
+                0.20378221972450206,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.073410425452,
+              "nfev": 20
+            },
+            {
+              "interval": [
+                1.0012852696861563,
+                1.0012852696861563
+              ],
+              "start": [
+                0.6426348430781381,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.126116778018,
+              "nfev": 22
+            },
+            {
+              "interval": [
+                1.0003464896978587,
+                1.0003464896978587
+              ],
+              "start": [
+                0.17324484892933256,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.14694514299,
+              "nfev": 21
+            },
+            {
+              "interval": [
+                1.0003129673745361,
+                1.0003129673745361
+              ],
+              "start": [
+                0.15648368726806083,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.19194159847,
+              "nfev": 21
+            },
+            {
+              "interval": [
+                1.001525769405901,
+                1.001525769405901
+              ],
+              "start": [
+                0.7628847029504948,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.462859277693,
+              "nfev": 22
+            },
+            {
+              "interval": [
+                1.0016584200861647,
+                1.0016584200861647
+              ],
+              "start": [
+                0.8292100430823401,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10566.69974901929,
+              "nfev": 22
+            },
+            {
+              "interval": [
+                0.9998279921441212,
+                0.9998279921441212
+              ],
+              "start": [
+                -0.08600392793939315,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10567.226436986239,
+              "nfev": 21
+            },
+            {
+              "interval": [
+                0.9997937564596794,
+                0.9997937564596794
+              ],
+              "start": [
+                -0.10312177016030821,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10567.327615696053,
+              "nfev": 21
+            },
+            {
+              "interval": [
+                1.0018747372071226,
+                1.0018747372071226
+              ],
+              "start": [
+                0.937368603561306,
+                -0.36381199683881715,
+                -0.3010651278835146,
+                7.952630038997819,
+                -8.207735160924132,
+                -1.2880400944943682,
+                0.1236914529868096,
+                2.430216739025601,
+                3.2163835423191625
+              ],
+              "method": "L-BFGS-B",
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "Q": 10567.158000708157,
+              "nfev": 23
+            }
+          ],
+          "objectives": [
+            10961.632131134873,
+            10961.632131134875
+          ],
+          "nuisances": [
+            {
+              "use_fg_residual_model": 0,
+              "cal0": 1,
+              "cal2": 1,
+              "amp_100": 0,
+              "n_100": 1,
+              "A_planck": 1.000813904885477,
+              "calTE": 0.9963618793421868,
+              "calEE": 0.9969893474433221,
+              "amp_143": 17.952629255418696,
+              "amp_217": 11.792264585104176,
+              "amp_143x217": 8.71195914049328,
+              "n_143": 1.024738272149275,
+              "n_217": 1.4860435648740178,
+              "n_143x217": 1.6432768571411787
+            },
+            {
+              "use_fg_residual_model": 0,
+              "cal0": 1,
+              "cal2": 1,
+              "amp_100": 0,
+              "n_100": 1,
+              "A_planck": 1.0008139054635738,
+              "calTE": 0.9963618800324783,
+              "calEE": 0.9969893475342732,
+              "amp_143": 17.952630104549392,
+              "amp_217": 11.792264949826807,
+              "amp_143x217": 8.711959738754317,
+              "n_143": 1.0247382813911448,
+              "n_217": 1.4860433537949267,
+              "n_143x217": 1.6432767067335314
+            }
+          ],
+          "direct_errors": [
+            2.9958755476400256e-09,
+            3.0195224098861217e-09
+          ],
+          "direct_spread": 2.1779966719037702e-11
+        }
+      },
+      "survey_profile": {
+        "q": 72.275231440841,
+        "params": {
+          "b_Blue_ACT": 1.5516098271616896,
+          "log10SN_Blue_ACT": -7.186164833510055,
+          "s_Blue_ACT": 0.4538427497819211,
+          "Blue_ACT_pca_0": -0.1976748575686001,
+          "Blue_ACT_pca_1": -0.15949623224953466,
+          "Blue_ACT_pca_2": -0.01438200090190861,
+          "Blue_ACT_shift_cleft_cb2": 0.9951041181123874,
+          "Blue_ACT_shift_cleft_cbs": 0.2028302072455914,
+          "b_Green_ACT": 2.318495811677553,
+          "log10SN_Green_ACT": -6.798843408501984,
+          "s_Green_ACT": 0.6688398992589518,
+          "Green_ACT_pca_0": -0.05953387654750844,
+          "Green_ACT_pca_1": -0.012300434916659386,
+          "Green_ACT_pca_2": -0.06744315319764649,
+          "Green_ACT_pca_3": 0.041264649761932726,
+          "Green_ACT_pca_4": -0.09195539659416896,
+          "Green_ACT_shift_cleft_cb2": 0.2707793374135308,
+          "Green_ACT_shift_cleft_cbs": 0.2860720004793743,
+          "b_Blue_Planck": 1.512938552871553,
+          "log10SN_Blue_Planck": -7.135884170411826,
+          "s_Blue_Planck": 0.45448897307761266,
+          "Blue_Planck_pca_0": -0.35038426057962035,
+          "Blue_Planck_pca_1": -0.15338889432584268,
+          "Blue_Planck_pca_2": -0.025664525405610553,
+          "Blue_Planck_shift_cleft_cb2": 1.044538087163125,
+          "Blue_Planck_shift_cleft_cbs": 0.25949874748079466,
+          "b_Green_Planck": 2.277877347770869,
+          "log10SN_Green_Planck": -6.810067127775109,
+          "s_Green_Planck": 0.6622178354671687,
+          "Green_Planck_pca_0": 0.14650765629934825,
+          "Green_Planck_pca_1": -0.08758403604139844,
+          "Green_Planck_pca_2": -0.07862429714412811,
+          "Green_Planck_pca_3": -0.015262516636963666,
+          "Green_Planck_pca_4": -0.07842303595184105,
+          "Green_Planck_shift_cleft_cb2": 0.20523156692051708,
+          "Green_Planck_shift_cleft_cbs": 0.3252753637896656
+        },
+        "restart_spread": 2.1525266902244766e-08,
+        "template_validation_sigma": 9.195784081493227e-12,
+        "data_Q": 56.567288687830725,
+        "prior_Q": 15.707942753010272
+      },
+      "drag_z": 1059.4794479396876,
+      "DESI_predictions": [
+        7.926359495253266,
+        13.271008709105072,
+        22.242320177465523,
+        17.387629470691834,
+        19.82140418441139,
+        21.62440782576502,
+        17.411030561547893,
+        27.6992040345513,
+        14.134650085021683,
+        29.90902122423523,
+        13.000922324653096,
+        8.756987013002778,
+        38.94527707389159
+      ],
+      "objective_version": "v6_native_q6_1",
+      "center_nuisance": null,
+      "final": false,
+      "cmb_code_sha": "a249f433ecff8efee965a3c0aa48527e9999173d9fb4de955d7e2486eeb7ab5b",
+      "model": "Levity_QB_Live_bias2",
+      "physical": {
+        "wb": 0.02220948911638518,
+        "wc": 0.1194462774840096,
+        "logA": 3.037556686257176,
+        "ns": 0.9630248924707819,
+        "tau": 0.05244924657999443,
+        "m2": 17.660732219802163,
+        "sat": 1.3395630546763794e-05
+      },
+      "level": "locked",
+      "grid_sha": "46aabab615a93137fba7b6a60e74e06e8322532fb4b2a7864e167bd3522adf38",
+      "implementation": "e4078f3ab345772a2557e51e294c380c6980538caea8701d893b20b0b6f2065a",
+      "history_version": "a9bdd02360ada658abd701381efe564eed9ddd02848740a8c9aec05ba65a7937",
+      "families_sha": "5501eacb3ef514ec136c1110f00de14880092de6fbc678d619a3c340074dbcba",
+      "background_kernel": "f14fac63455daf901dcae46d00d70491e9b1bca22c3177a12284f33e8e671599",
+      "radiation": "f4018d4c743f8aac24ed9d7bc9d0888c817fef92fb18a4c3c72f6872e6af1adc",
+      "source": "044d34a6a621f02cabd02adbb170283a701ad4b1175b54ef9d17ed8d9bf793ca",
+      "cosmology": {
+        "h": 0.6738038776913231,
+        "omega_b": 0.02220948911638518,
+        "omega_cdm": 0.1194462774840096,
+        "A_s": 2.0854227516082443e-09,
+        "n_s": 0.9630248924707819,
+        "tau_reio": 0.05244924657999443
+      },
+      "config": {
+        "h": 0.6738038776913231,
+        "omega_b": 0.02220948911638518,
+        "omega_cdm": 0.1194462774840096,
+        "N_ur": "0",
+        "N_ncdm": "1",
+        "deg_ncdm": "3",
+        "m_ncdm": "0.02",
+        "T_ncdm": 0.7163687246184776,
+        "T_cmb": "2.7255",
+        "A_s": 2.0854227516082443e-09,
+        "n_s": 0.9630248924707819,
+        "tau_reio": 0.05244924657999443,
+        "hubble_evolution": "no",
+        "gauge": "synchronous",
+        "background_Nloga": 96000,
+        "a_ini_over_a_today_default": "1e-09",
+        "output": "tCl,pCl,lCl,mPk,dTk",
+        "l_max_scalars": "3000",
+        "lensing": "yes",
+        "write background": "yes",
+        "headers": "yes",
+        "write warnings": "yes",
+        "overwrite_root": "yes",
+        "l_logstep": 1.0001,
+        "l_linstep": "12",
+        "k_step_super": "0.001",
+        "k_step_sub": 0.01,
+        "q_linstep": 0.049,
+        "q_logstep_spline": "85.0",
+        "q_logstep_trapzd": "10.0",
+        "tol_perturbations_integration": 2e-07,
+        "perturbations_sampling_stepsize": 0.01,
+        "perturbations_integration_stepsize": "0.125",
+        "tol_background_integration": 1e-12,
+        "non linear": "halofit",
+        "P_k_max_1/Mpc": "10.2",
+        "recombination": "HyRec",
+        "write thermodynamics": "yes",
+        "k_per_decade_for_pk": 270,
+        "z_pk": "0.00000,0.08000,0.16000,0.24000,0.32000,0.38000,0.40000,0.48000,0.51000,0.56000,0.61000,0.64000,0.69800,0.72000,0.80000,0.85000,0.88000,0.96000,1.04000,1.12000,1.20000,1.28000,1.36000,1.44000,1.48000,1.52000,1.60000,1.68000,1.76000,1.84000,1.92000,2.00000,2.08000,2.16000,2.24000,2.32000,2.33000,2.40000,2.48000,2.56000,2.64000,2.72000,2.80000,2.88000,2.96000,3.04000,3.12000,3.20000",
+        "early_late_isw_redshift": 50,
+        "thermodynamics_verbose": "1",
+        "temperature_contributions": "tsw,eisw,lisw,dop,pol",
+        "transfer_neglect_late_source": 400.5,
+        "tol_thermo_integration": 3e-09,
+        "YHe": "BBN",
+        "Omega_Lambda": 0
+      },
+      "binary_sha": "e4078f3ab345772a2557e51e294c380c6980538caea8701d893b20b0b6f2065a",
+      "key": "4fde64a50f2a0898de8b52647e3af7efde83c99681d55dffd09d97203be0a989",
+      "history": {
+        "params": {
+          "WM": 0.14165576660039478,
+          "WB": 0.02220948911638518,
+          "m2": 17.660732219802163,
+          "U_sat": 1.3395630546763794e-05,
+          "alpha": 1.0,
+          "gamma": 1.0,
+          "M_mem2": 0
+        },
+        "model": "Levity_QB_Live",
+        "h": 0.6738038776913231,
+        "U_today": 3.799511749213988e-05,
+        "initial_N": -9.210440366976517,
+        "initial_U": 0.0,
+        "Omega_DE": 0.6865154149618592,
+        "table_sha": "78afd1a4b45f5c515da13e2443682342df293c110a0b39ccb9afb6ff27d8fbb1"
+      }
+    }
+  },
+  "absolute_constraint_audit": {
+    "variants": {
+      "primary64_tol11": {
+        "binary": "b7788bc82ade749142a14f3631833a947ac88550c110cedbdbe2f5f7b8b4642a",
+        "passed": false,
+        "max_abs_C00": 4.461288774126724e-10,
+        "max_abs_energy": 7.431625271748163e-12,
+        "max_abs_momentum_div": 4.128563228963464e-16,
+        "rows": [
+          {
+            "k_h_Mpc": 0.001,
+            "max_abs_H": 2.918186684320146e-10,
+            "z_worst": 991.3816594604062,
+            "momentum_0i": 5.797476429119465e-17,
+            "energy": 5.150662585561774e-16,
+            "momentum_div": 1.930861695041419e-16
+          },
+          {
+            "k_h_Mpc": 0.05,
+            "max_abs_H": 4.461288774126724e-10,
+            "z_worst": 996.481150787165,
+            "momentum_0i": 9.560857997340415e-17,
+            "energy": 5.558341318359518e-13,
+            "momentum_div": 3.528934775811593e-16
+          },
+          {
+            "k_h_Mpc": 0.2,
+            "max_abs_H": 4.1026243217319306e-10,
+            "z_worst": 999.4651203215633,
+            "momentum_0i": 9.561329309881031e-17,
+            "energy": 7.431625271748163e-12,
+            "momentum_div": 4.128563228963464e-16
+          }
+        ]
+      },
+      "primary_dense": {
+        "binary": "b7788bc82ade749142a14f3631833a947ac88550c110cedbdbe2f5f7b8b4642a",
+        "passed": false,
+        "max_abs_C00": 4.4613078601135814e-10,
+        "max_abs_energy": 1.3896195075924862e-11,
+        "max_abs_momentum_div": 4.220694333786277e-16,
+        "rows": [
+          {
+            "k_h_Mpc": 0.001,
+            "max_abs_H": 2.9182589890123666e-10,
+            "z_worst": 991.3816629618374,
+            "momentum_0i": 5.827790469471246e-17,
+            "energy": 6.19828798564914e-16,
+            "momentum_div": 1.9042473579463848e-16
+          },
+          {
+            "k_h_Mpc": 0.05,
+            "max_abs_H": 4.4613078601135814e-10,
+            "z_worst": 996.4811453076037,
+            "momentum_0i": 9.560857997913412e-17,
+            "energy": 6.545222542310102e-13,
+            "momentum_div": 3.5636399724808433e-16
+          },
+          {
+            "k_h_Mpc": 0.2,
+            "max_abs_H": 4.102701659711292e-10,
+            "z_worst": 999.4651189458431,
+            "momentum_0i": 9.561965162443225e-17,
+            "energy": 1.3896195075924862e-11,
+            "momentum_div": 4.220694333786277e-16
+          }
+        ]
+      },
+      "early64": {
+        "binary": "b7788bc82ade749142a14f3631833a947ac88550c110cedbdbe2f5f7b8b4642a",
+        "passed": false,
+        "max_abs_C00": 4.4617744028109735e-10,
+        "max_abs_energy": 1.8851545863358545e-12,
+        "max_abs_momentum_div": 4.230251380473576e-16,
+        "rows": [
+          {
+            "k_h_Mpc": 0.001,
+            "max_abs_H": 3.066591198947206e-10,
+            "z_worst": 991.3816574284907,
+            "momentum_0i": 5.82779053525096e-17,
+            "energy": 5.621298667917641e-16,
+            "momentum_div": 2.160209585266762e-16
+          },
+          {
+            "k_h_Mpc": 0.05,
+            "max_abs_H": 4.4617744028109735e-10,
+            "z_worst": 996.4811554366937,
+            "momentum_0i": 9.56225906020025e-17,
+            "energy": 2.7467428135430314e-13,
+            "momentum_div": 3.81274891641e-16
+          },
+          {
+            "k_h_Mpc": 0.2,
+            "max_abs_H": 4.103326951791034e-10,
+            "z_worst": 999.4651215245082,
+            "momentum_0i": 9.561418309694289e-17,
+            "energy": 1.8851545863358545e-12,
+            "momentum_div": 4.230251380473576e-16
+          }
+        ]
+      },
+      "primary_stable128": {
+        "binary": "3eb2dc5f18d995714d5aee9d91c996536116fa20ae3501974c176c70a00b224e",
+        "passed": false,
+        "max_abs_C00": 1.5284965937766772e-10,
+        "max_abs_energy": 2.441552890605269e-12,
+        "max_abs_momentum_div": 4.142317586314829e-16,
+        "rows": [
+          {
+            "k_h_Mpc": 0.001,
+            "max_abs_H": 7.08417257321859e-11,
+            "z_worst": 991.3816597566445,
+            "momentum_0i": 5.827790506881233e-17,
+            "energy": 5.096447609795757e-16,
+            "momentum_div": 2.230177680890041e-16
+          },
+          {
+            "k_h_Mpc": 0.05,
+            "max_abs_H": 1.2894815509873107e-10,
+            "z_worst": 996.4811459838584,
+            "momentum_0i": 9.551783330149393e-17,
+            "energy": 5.12626168868527e-13,
+            "momentum_div": 3.725388478799415e-16
+          },
+          {
+            "k_h_Mpc": 0.2,
+            "max_abs_H": 1.5284965937766772e-10,
+            "z_worst": 999.4651171342441,
+            "momentum_0i": 9.561748706308071e-17,
+            "energy": 2.441552890605269e-12,
+            "momentum_div": 4.142317586314829e-16
+          }
+        ]
+      },
+      "primary_legendre128": {
+        "binary": "3e75bd60f926fb8450ad3e2c3637e11772fa46f122cd7af561fdb57d9a92ade2",
+        "passed": false,
+        "max_abs_C00": 1.3783149863353254e-10,
+        "max_abs_energy": 9.39361352284266e-12,
+        "max_abs_momentum_div": 4.0558065625088787e-16,
+        "rows": [
+          {
+            "k_h_Mpc": 0.001,
+            "max_abs_H": 6.424787234141006e-11,
+            "z_worst": 991.38165425441,
+            "momentum_0i": 5.815704126869832e-17,
+            "energy": 6.333879690467129e-16,
+            "momentum_div": 2.3138276970741797e-16
+          },
+          {
+            "k_h_Mpc": 0.05,
+            "max_abs_H": 1.1194800097292611e-10,
+            "z_worst": 996.4811486969755,
+            "momentum_0i": 9.559464390757406e-17,
+            "energy": 2.930163186274966e-13,
+            "momentum_div": 3.7507864190184274e-16
+          },
+          {
+            "k_h_Mpc": 0.2,
+            "max_abs_H": 1.3783149863353254e-10,
+            "z_worst": 999.4651172643142,
+            "momentum_0i": 9.560522614663033e-17,
+            "energy": 9.39361352284266e-12,
+            "momentum_div": 4.0558065625088787e-16
+          }
+        ]
+      },
+      "native192": {
+        "binary": "98b15bfd106fcbee35c569a9656f8ac7679dea70ed722af9e91878996f17a3a4",
+        "passed": false,
+        "max_abs_C00": 1.3653786289769574e-10,
+        "max_abs_energy": 1.3827058693822266e-12,
+        "max_abs_momentum_div": 3.976207623576749e-16,
+        "rows": [
+          {
+            "k_h_Mpc": 0.001,
+            "max_abs_H": 6.403575356616788e-11,
+            "z_worst": 991.3816621161992,
+            "momentum_0i": 5.827790481085703e-17,
+            "energy": 5.939851256873568e-16,
+            "momentum_div": 2.287249784311294e-16
+          },
+          {
+            "k_h_Mpc": 0.05,
+            "max_abs_H": 1.1136595564310035e-10,
+            "z_worst": 996.4811403210177,
+            "momentum_0i": 9.560856766281069e-17,
+            "energy": 9.259386719034821e-13,
+            "momentum_div": 3.589252905682083e-16
+          },
+          {
+            "k_h_Mpc": 0.2,
+            "max_abs_H": 1.3653786289769574e-10,
+            "z_worst": 999.4651151573429,
+            "momentum_0i": 9.561764240605593e-17,
+            "energy": 1.3827058693822266e-12,
+            "momentum_div": 3.976207623576749e-16
+          }
+        ]
+      },
+      "pressure_work192": {
+        "binary": "56659875230ce490bd49339d855c4539247de550dd9107aba0bafca76722bc18",
+        "passed": true,
+        "max_abs_C00": 2.4363397304522264e-11,
+        "max_abs_energy": 2.189522360349545e-12,
+        "max_abs_momentum_div": 3.9650621793708904e-16,
+        "rows": [
+          {
+            "k_h_Mpc": 0.001,
+            "max_abs_H": 1.3877145441880985e-11,
+            "z_worst": 991.3816621161992,
+            "momentum_0i": 5.827790481085708e-17,
+            "energy": 7.865593738915454e-16,
+            "momentum_div": 1.9015263854226365e-16
+          },
+          {
+            "k_h_Mpc": 0.05,
+            "max_abs_H": 2.0875525762988264e-11,
+            "z_worst": 0.0,
+            "momentum_0i": 9.560584736392182e-17,
+            "energy": 5.688613134096756e-13,
+            "momentum_div": 3.628900502594331e-16
+          },
+          {
+            "k_h_Mpc": 0.2,
+            "max_abs_H": 2.4363397304522264e-11,
+            "z_worst": 9.717897305305812e-05,
+            "momentum_0i": 9.562171641501979e-17,
+            "energy": 2.189522360349545e-12,
+            "momentum_div": 3.9650621793708904e-16
+          }
+        ]
+      },
+      "off_matched_k": {
+        "binary": "b7788bc82ade749142a14f3631833a947ac88550c110cedbdbe2f5f7b8b4642a",
+        "passed": false,
+        "max_abs_C00": 4.4612455379290405e-10,
+        "max_abs_energy": 0.0,
+        "max_abs_momentum_div": 0.0,
+        "rows": [
+          {
+            "k_h_Mpc": 0.001,
+            "max_abs_H": 2.9181949979508004e-10,
+            "z_worst": 991.3816510631644,
+            "momentum_0i": 5.827790605537289e-17,
+            "energy": 0.0,
+            "momentum_div": 0.0
+          },
+          {
+            "k_h_Mpc": 0.05,
+            "max_abs_H": 4.4612455379290405e-10,
+            "z_worst": 996.4811691381278,
+            "momentum_0i": 9.558622528886538e-17,
+            "energy": 0.0,
+            "momentum_div": 0.0
+          },
+          {
+            "k_h_Mpc": 0.2,
+            "max_abs_H": 4.102654110410586e-10,
+            "z_worst": 999.4651250545261,
+            "momentum_0i": 9.561404657732174e-17,
+            "energy": 0.0,
+            "momentum_div": 0.0
+          }
+        ]
+      }
+    },
+    "production_pressure_equation": "CLASS dust continuity with baryon perturbation pressure retained in metric stress",
+    "pressure_work192": "diagnostic variant adding -3 H delta_p_b/rho_b to baryon continuity",
+    "matched_source_off_max_excess_64": 2.2144693395466196e-11,
+    "absolute_threshold": 1e-10,
+    "production_pass": false
+  }
+}

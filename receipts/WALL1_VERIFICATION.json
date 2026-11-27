@@ -1,0 +1,54 @@
+{
+  "triad_max_residual": 0.000019898322608791208,
+  "max_H2_minus_4p1mp": 0.10899559358928118,
+  "part2_projector_vs_fluid": {
+    "TransverseProjector": {
+      "om": 0.14252,
+      "ob": 0.02241,
+      "amp": 4.06742,
+      "dchi2": -10.569,
+      "cmb": 0.29,
+      "bao": 8.85,
+      "sn": 1630.39,
+      "H0": 67.69,
+      "w0": -0.9199,
+      "Xi1": 0.8744,
+      "p0": 0.6898,
+      "z_pk": 1.197
+    },
+    "PureFluid": {
+      "om": 0.14088,
+      "ob": 0.02254,
+      "amp": 0.35813,
+      "dchi2": -4.715,
+      "cmb": 3.49,
+      "bao": 10.47,
+      "sn": 1631.42,
+      "H0": 67.04,
+      "w0": -0.9354,
+      "Xi1": 1,
+      "p0": 0.686,
+      "z_pk": 1.172
+    }
+  },
+  "fifth_force_violation_ratio_z0": 1.1357,
+  "future_evolution": {
+    "gsl_violations": 0,
+    "max_Hdot_over_H2": -0.20002,
+    "a_worst_gsl": 2.89,
+    "a_accel_start": 0.5894,
+    "a_accel_end": 46.0923
+  },
+  "amplitude_ratios": {
+    "M_RT2_H100": 1.35581,
+    "M_RT2_over_H02": 2.955,
+    "z_pk": 1.1925,
+    "M_RT2_over_Hpk2": 0.7466,
+    "M_RT2_over_8piG_rhom_pk": 0.3009,
+    "M_RT2_over_8piG_rhob_pk": 1.9136,
+    "Lseq_past_unw_ratio": 0.2824,
+    "Lseq_past_chi_ratio": 0.2539,
+    "Lseq_all_chi_ratio": 0,
+    "Lseq_past_dpdN_ratio": 0.3936
+  }
+}

@@ -1,0 +1,16 @@
+# Large downloaded third-party posterior chains (fetched via scripts/fetch_gwtc4_v2.sh)
+data/gwtc4_v2/label_result_*.json
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+
+# OS / Python scratch
+.DS_Store
+__pycache__/
+*.pyc
+native_class/engine/
+native_class/points/

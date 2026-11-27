@@ -1,0 +1,86 @@
+{
+  "branch": "Branch_T_total_baryonic_heat",
+  "emissivity": {
+    "branch": "Branch_T_total_baryonic_heat",
+    "description": "Chabrier-SSP delayed stellar photons (K ~ (dt + 10 Myr)^-0.85) + 3% nuclear neutrinos + prompt core-collapse supernova neutrinos (E_nu/E_gamma = 1.0) + 8% Shen et al. (2020) bolometric AGN",
+    "ssp_tau0_gyr": 0.01,
+    "ssp_power": -0.85,
+    "nu_nuclear_over_stars_gamma": 0.03,
+    "nu_cc_over_stars_gamma": 1.0,
+    "agn_over_stars_gamma": 0.08,
+    "global_P02_rescaling_factor": 0.5118483412322276,
+    "total_peak_z": 1.692653382851327,
+    "v6_baseline_peak_z": 1.7538874229144596,
+    "ratio_at_z0_vs_v6": 1.458665187083217,
+    "ratio_at_z2_vs_v6": 0.8823164230196677,
+    "v6_emissivity_sha": "044d34a6a621f02cabd02adbb170283a701ad4b1175b54ef9d17ed8d9bf793ca"
+  },
+  "winner_start": "first",
+  "angular_Q": {
+    "first": 12674.300116752802,
+    "second": 12674.266758558035,
+    "spread": 0.03335819476706092
+  },
+  "locked_Q": {
+    "first": 12674.305289068683,
+    "second": 12674.307115837768,
+    "spread": 0.0018267690848006168,
+    "passed_0p05": true
+  },
+  "Q6_profile": 12674.305289068683,
+  "Q6_marginal": 12723.532163142885,
+  "blocks_profile": {
+    "CamSpec_PR4": 10541.866628204692,
+    "lowTT": 23.917193918098974,
+    "ThreeXTwoACTPlanck": 72.40764843819932,
+    "lowEE": 395.75712406332354,
+    "DESI": 9.628918286169295,
+    "SN": 1630.727776158199
+  },
+  "blocks_marginal": {
+    "CamSpec_PR4": 10541.866628204692,
+    "lowTT": 23.917193918098974,
+    "ThreeXTwoACTPlanck": 121.63452251240122,
+    "lowEE": 395.75712406332354,
+    "DESI": 9.628918286169295,
+    "SN": 1630.727776158199
+  },
+  "delta_Q6_vs_v6_LCDM": -12.415261373955218,
+  "delta_AIC6_vs_v6_LCDM": -10.415261373955218,
+  "delta_BIC6_vs_v6_LCDM": -3.0330707450523757,
+  "delta_Q6_vs_v6_baseline_QB": 0.16117220513660868,
+  "v6_reference_Q6": {
+    "LCDM": 12686.720550442638,
+    "Levity_QB_Live_baseline": 12674.144116863547
+  },
+  "cosmology": {
+    "H0": 67.58844784528505,
+    "S8": 0.8315468502757823,
+    "rd_Mpc": 147.40501056758575,
+    "physical": {
+      "wb": 0.02219991869033557,
+      "wc": 0.11960516036018093,
+      "logA": 3.0364335234952193,
+      "ns": 0.9624403588078617,
+      "tau": 0.05180858869974111,
+      "m2": 17.58465170531439,
+      "sat": 1.2956672896974424e-05
+    }
+  },
+  "predictions": {
+    "Xi": {
+      "z=0.5": 0.9005547797271916,
+      "z=1.0": 0.8652108116604097,
+      "z=1.5": 0.852067008957655,
+      "z=2.0": 0.8474033166756022,
+      "z=3.0": 0.8452099561694608
+    },
+    "Xi_inf": 0.8448070032591892,
+    "delta_M0": -0.3370284810172151,
+    "w0": -0.889860640628606,
+    "w_at_z1": -1.2184399999536357,
+    "z_half": 1.1174062172046528,
+    "Udot_over_HU_0": 0.5767317583028205
+  },
+  "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_v6_branchT/locked_first_0d205a00193a8dae"
+}
