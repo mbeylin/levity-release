@@ -352,7 +352,7 @@ Large-language-model AI systems (Google Gemini, OpenAI ChatGPT, and Anthropic Cl
 
 ### Data and Code Availability
 
-All standalone verification scripts, modified CLASS C perturbation patches (`qb_class_k6causal`, `qb_class_k6pert`, `qb_class`), Python six-block likelihood harnesses, figure generators, public cosmological datasets, and machine-readable JSON audit receipts are released alongside this preprint in the public `levity-release` reproducibility archive at [https://github.com/mbeylin/levity-release](https://github.com/mbeylin/levity-release) (release tag `v2.1-causal-k6`, with full SHA-256 verification manifests in `README.md`, `receipts/RELEASE_VERIFICATION_CHECKS.json`, and `receipts/CLAUDE_V14_VERIFICATION.json`).
+All standalone verification scripts, modified CLASS C perturbation patches (`qb_class_k6causal`, `qb_class_k6pert`, `qb_class`), Python six-block likelihood harnesses, figure generators, public cosmological datasets, and machine-readable JSON audit receipts are released alongside this preprint in the public `levity-release` reproducibility archive at [https://github.com/mbeylin/levity-release](https://github.com/mbeylin/levity-release) (release tag `v2.1-causal-k6`, archived on Zenodo at DOI [10.5281/zenodo.24583865](https://doi.org/10.5281/zenodo.24583865), with full SHA-256 verification manifests in `README.md`, `receipts/RELEASE_VERIFICATION_CHECKS.json`, and `receipts/CLAUDE_V14_VERIFICATION.json`).
 
 ### Table 8. Locked Six-Parameter Best-Fit Tuples for Independent Reproduction
 

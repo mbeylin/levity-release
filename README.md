@@ -1,8 +1,11 @@
 # Cosmic Levity: Late-Time Acceleration From Baryonic Structure Formation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24583865.svg)](https://doi.org/10.5281/zenodo.24583865)
+
 **Author:** Mark Beylin (Independent Researcher)  
 **Date:** November 26, 2026  
 **Repository:** https://github.com/mbeylin/levity-release (tag `v2.1-causal-k6`)  
+**Zenodo DOI:** https://doi.org/10.5281/zenodo.24583865  
 **Preprint PDF:** [`paper/cosmic_levity_paper.pdf`](paper/cosmic_levity_paper.pdf) (REVTeX 4.2, 60 references)  
 **Canonical Markdown:** [`paper/cosmic_levity_paper.md`](paper/cosmic_levity_paper.md)  
 **Supplement (v1 Archive & Validation Gates):** [`paper/COSMIC_LEVITY_SUPPLEMENT.md`](paper/COSMIC_LEVITY_SUPPLEMENT.md)
