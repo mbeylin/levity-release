@@ -2,7 +2,8 @@
 // (answering Claude's Table 7 item cleanly: "average the likelihood over the menu").
 import fs from 'fs';
 
-const dir = '/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_paper2_nullcone';
+import { RECEIPTS_DIR } from '../lib/paths.mjs';
+const dir = RECEIPTS_DIR;
 const scan26 = JSON.parse(fs.readFileSync(`${dir}/K6_TWO_PHASE_SCAN_RESULTS.json`, 'utf8')).results;
 const atom11 = JSON.parse(fs.readFileSync(`${dir}/K6_ATOMIC_COOLING_ROBUSTNESS.json`, 'utf8'));
 const web9   = JSON.parse(fs.readFileSync(`${dir}/K6_BARYON_WEB_DIAGNOSTIC.json`, 'utf8'));

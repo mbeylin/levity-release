@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 External Low-z RSD (f*sigma8), Modified Gravity (mu0, Sigma0), and Cosmic Shear (S8) Audit
@@ -19,8 +20,8 @@ import re
 import numpy as np
 from scipy.interpolate import CubicSpline
 
-BASE = "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_jeans"
-OUT_JSON = "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_paper2_nullcone/EXTERNAL_RSD_MG_S8_AUDIT.json"
+BASE = str(Path(__file__).resolve().parents[2] / "native_class/k6_jeans")
+OUT_JSON = str(Path(__file__).resolve().parents[2] / "receipts/EXTERNAL_RSD_MG_S8_AUDIT.json")
 
 ENDPOINTS = {
     "LCDM_ref": sorted(glob.glob(f"{BASE}/locked_LCDM_ref_*/endpoint.json"))[-1],

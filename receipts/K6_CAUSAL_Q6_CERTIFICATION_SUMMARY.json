@@ -38,7 +38,7 @@
         "tau": 0.05970263516815451,
         "H0": 68.09340566877532
       },
-      "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_causal/locked_LCDM_ref_cf806ed177ff"
+      "native_directory": "archive/btg_levity_p2_k6_causal/locked_LCDM_ref_cf806ed177ff"
     },
     {
       "label": "Branch_T_locked (v6)",
@@ -238,7 +238,7 @@
         "tau": 0.054656419838896846,
         "m2": 16.377205737242274
       },
-      "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_causal/locked_K6_CausalFilter_Walther_first_83ac99026efb"
+      "native_directory": "archive/btg_levity_p2_k6_causal/locked_K6_CausalFilter_Walther_first_83ac99026efb"
     },
     {
       "label": "K6_CausalFilter_T6500",
@@ -275,7 +275,7 @@
         "tau": 0.05538075858282545,
         "m2": 16.546655808990366
       },
-      "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_causal/locked_K6_CausalFilter_T6500_first_f296b5d5ca64"
+      "native_directory": "archive/btg_levity_p2_k6_causal/locked_K6_CausalFilter_T6500_first_f296b5d5ca64"
     },
     {
       "label": "K6_CausalFilter_0p5x",
@@ -312,7 +312,7 @@
         "tau": 0.05594086409800941,
         "m2": 16.458054755045847
       },
-      "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_causal/locked_K6_CausalFilter_0p5x_first_ab60e9a29262"
+      "native_directory": "archive/btg_levity_p2_k6_causal/locked_K6_CausalFilter_0p5x_first_ab60e9a29262"
     },
     {
       "label": "K6_CausalFilter_2p0x",
@@ -349,7 +349,7 @@
         "tau": 0.05385116311754791,
         "m2": 16.40639343170873
       },
-      "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_causal/locked_K6_CausalFilter_2p0x_first_0d87e693ad64"
+      "native_directory": "archive/btg_levity_p2_k6_causal/locked_K6_CausalFilter_2p0x_first_0d87e693ad64"
     },
     {
       "label": "K6_CausalFilter_H2",
@@ -386,7 +386,7 @@
         "tau": 0.055631693783103536,
         "m2": 15.95006998481573
       },
-      "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_causal/locked_K6_CausalFilter_H2_first_329677653cc1"
+      "native_directory": "archive/btg_levity_p2_k6_causal/locked_K6_CausalFilter_H2_first_329677653cc1"
     },
     {
       "label": "K6_CausalFilter_Walther_liveD",
@@ -423,7 +423,7 @@
         "tau": 0.054656419838896846,
         "m2": 16.377205737242274
       },
-      "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_causal/locked_K6_CausalFilter_Walther_liveD_3de887e73481",
+      "native_directory": "archive/btg_levity_p2_k6_causal/locked_K6_CausalFilter_Walther_liveD_3de887e73481",
       "liveD_rel_shift_z0": 6.471209952104387e-05
     },
     {
@@ -461,7 +461,7 @@
         "tau": 0.054656419838896846,
         "m2": 16.377205737242274
       },
-      "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_causal/locked_K6_CausalFilter_Walther_homog_baa9a3458e4e"
+      "native_directory": "archive/btg_levity_p2_k6_causal/locked_K6_CausalFilter_Walther_homog_baa9a3458e4e"
     },
     {
       "label": "K6_CausalFilter_Walther_nodTheta",
@@ -498,7 +498,7 @@
         "tau": 0.054656419838896846,
         "m2": 16.377205737242274
       },
-      "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_causal/locked_K6_CausalFilter_Walther_nodTheta_bd0560de3043"
+      "native_directory": "archive/btg_levity_p2_k6_causal/locked_K6_CausalFilter_Walther_nodTheta_bd0560de3043"
     }
   ]
 }

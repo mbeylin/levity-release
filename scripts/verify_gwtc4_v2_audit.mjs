@@ -25,12 +25,16 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 const BASE = RECEIPTS_DIR;
-const V2DIR = GWTC4_V2_DIR;
+const V2DIR = process.env.GWTC4_V2_DIR || GWTC4_V2_DIR;
 const OUT = path.join(BASE, "GWTC4_V2_REAL_DATA_AUDIT.json");
 
-const XI_CL_Z1 = 0.869;
-const CM_CL = -0.63; // c_M equivalent across O4 redshift band (z~0.3-0.5 -> -0.63 to -0.91; at z=1 -> -0.63)
-const H0_CENTER = 67.63;
+// Current locked k = 6 Causal Filtering-Mass predictions (v2.2):
+//   Xi(z=1) = 0.8729, asymptotic Xi_0 = 0.8419 (n = 2.273), c_M(O4 band z ~ 0.3-0.5) = -0.592
+const XI_CL_Z1 = 0.8729;
+const XI0_CL = 0.8419;
+const N_CL = 2.273;
+const CM_CL = -0.592;
+const H0_CENTER = 67.58;
 const H0_SIG = 1.50;
 
 function sha256File(p) {
@@ -176,6 +180,12 @@ for (const ch of chains) {
     const xi1MedC = weightedQuantile(Xi1, wCond, 0.5);
     const xi1LoC = weightedQuantile(Xi1, wCond, 0.15865);
     const xi1HiC = weightedQuantile(Xi1, wCond, 0.84135);
+    const xi0MedC = weightedQuantile(Xi0, wCond, 0.5);
+    const xi0LoC = weightedQuantile(Xi0, wCond, 0.15865);
+    const xi0HiC = weightedQuantile(Xi0, wCond, 0.84135);
+    const nMedC = weightedQuantile(nArr, wCond, 0.5);
+    const nLoC = weightedQuantile(nArr, wCond, 0.15865);
+    const nHiC = weightedQuantile(nArr, wCond, 0.84135);
     let tailW = 0, totW = 0;
     for (let i = 0; i < N; i++) { totW += wCond[i]; if (Xi1[i] <= XI_CL_Z1) tailW += wCond[i]; }
     const kCL = kde1D(Xi1, wCond, XI_CL_Z1);
@@ -195,7 +205,9 @@ for (const ch of chains) {
       uncond_H0_med: Number(h0Med.toFixed(2)),
       uncond_Xi0_med_68: [Number(xi0Med.toFixed(2)), Number(xi0Lo.toFixed(2)), Number(xi0Hi.toFixed(2))],
       uncond_Xi0_90: [Number(xi0_5.toFixed(2)), Number(xi0_95.toFixed(2))],
-      cond_Xi1_med_68: [Number(xi1MedC.toFixed(3)), Number(xi1LoC.toFixed(3)), Number(xi1HiC.toFixed(3))],
+      cond_Xi0_med_68_sampled_n: [Number(xi0MedC.toFixed(3)), Number(xi0LoC.toFixed(3)), Number(xi0HiC.toFixed(3))],
+      cond_n_med_68: [Number(nMedC.toFixed(2)), Number(nLoC.toFixed(2)), Number(nHiC.toFixed(2))],
+      cond_Xi1_med_68_sampled_n: [Number(xi1MedC.toFixed(3)), Number(xi1LoC.toFixed(3)), Number(xi1HiC.toFixed(3))],
       nEff: Math.round(kCL.nEff),
       prior_bounds: { xiMin, xiMax, nMin, nMax },
       induced_prior_ratio: Number(priorRatio.toFixed(6)),
@@ -204,7 +216,7 @@ for (const ch of chains) {
       R_SD_boot_se: Number(bSD_se.toFixed(2)),
       tail_P_le_CL_pct: Number((100 * tailW / totW).toFixed(1)),
     };
-    console.log(`  ${ch.key.padEnd(24)} N=${N} | uncond H0=${entry.uncond_H0_med} Xi0=${entry.uncond_Xi0_med_68[0]} [${entry.uncond_Xi0_med_68[1]}, ${entry.uncond_Xi0_med_68[2]}] | cond Xi(1)=${entry.cond_Xi1_med_68[0]} [${entry.cond_Xi1_med_68[1]}, ${entry.cond_Xi1_med_68[2]}] (Neff=${entry.nEff}) | pi=${entry.induced_prior_ratio} | R_SD=${entry.R_SD_scalar}±${entry.R_SD_boot_se} | tail=${entry.tail_P_le_CL_pct}%`);
+    console.log(`  ${ch.key.padEnd(24)} N=${N} | uncond H0=${entry.uncond_H0_med} Xi0=${entry.uncond_Xi0_med_68[0]} [${entry.uncond_Xi0_med_68[1]}, ${entry.uncond_Xi0_med_68[2]}] | cond Xi0=${entry.cond_Xi0_med_68_sampled_n[0]} [${entry.cond_Xi0_med_68_sampled_n[1]}, ${entry.cond_Xi0_med_68_sampled_n[2]}] | cond Xi(1)=${entry.cond_Xi1_med_68_sampled_n[0]} [${entry.cond_Xi1_med_68_sampled_n[1]}, ${entry.cond_Xi1_med_68_sampled_n[2]}] (Neff=${entry.nEff}) | R_SD=${entry.R_SD_scalar}±${entry.R_SD_boot_se} | tail=${entry.tail_P_le_CL_pct}%`);
   } else {
     const cM = post.cM || post.c_M || post.cm;
     const cmMed = weightedQuantile(cM, wUncond, 0.5);
@@ -240,8 +252,8 @@ fs.writeFileSync(OUT, JSON.stringify({
   zenodo_doi: "10.5281/zenodo.22284039",
   release_version: "v2 (published ApJL 1007, L17 (2026))",
   H0_anchor: { center: H0_CENTER, sigma: H0_SIG },
-  CL_targets: { Xi_z1: XI_CL_Z1, cM_O4: CM_CL },
-  note: "Scalar conditional compatibility diagnostic at z=1 / c_M across five analyses of the same GWTC-4.0 event catalog (robustness checks, not independent confirmations or a full hierarchical selection-weighted CL curve comparison).",
+  CL_targets: { Xi_z1: XI_CL_Z1, Xi0_asymp: XI0_CL, n_eff: N_CL, cM_O4: CM_CL },
+  note: "Scalar conditional compatibility diagnostic at z=1 (using each chain's sampled n in Xi(1)=Xi0+(1-Xi0)2^{-n}) and c_M across five analyses of the same GWTC-4.0 event catalog (robustness checks, not independent confirmations or a full hierarchical selection-weighted CL curve comparison).",
   chains: results,
 }, null, 2), "utf8");
 console.log(`\nWrote ${OUT}`);

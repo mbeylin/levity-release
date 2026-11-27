@@ -2,13 +2,13 @@
   "generated_at": "2026-11-24T06:42:56.820Z",
   "source_dirs": {
     "V4_Reproj_b1": {
-      "dir": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_v4_hardening/V4_Reproj_b1_lmarebak/full",
+      "dir": "archive/btg_levity_v4_hardening/V4_Reproj_b1_lmarebak/full",
       "H0_km": 67.53634650311369,
       "n_tk": 48,
       "bgFile": "run__background.dat"
     },
     "LCDM": {
-      "dir": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_v4_hardening/LCDM_bst6hyjr/full",
+      "dir": "archive/btg_levity_v4_hardening/LCDM_bst6hyjr/full",
       "H0_km": 68.24115739059947,
       "n_tk": 48,
       "bgFile": "run__background.dat"

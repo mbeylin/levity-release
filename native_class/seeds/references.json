@@ -249,7 +249,7 @@
         }
       }
     },
-    "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_tier2_joint_native/LCDM_p55jo0h0"
+    "native_directory": "archive/btg_tier2_joint_native/LCDM_p55jo0h0"
   },
   "B6_b1": {
     "S8": 0.8380678198791571,
@@ -530,7 +530,7 @@
         }
       }
     },
-    "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_tier2_joint_native/B6_b1_0egiohyg"
+    "native_directory": "archive/btg_tier2_joint_native/B6_b1_0egiohyg"
   },
   "wCDM": {
     "S8": 0.8159097773101808,
@@ -788,7 +788,7 @@
         }
       }
     },
-    "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_tier2_joint_native/wCDM_wocsgpmo"
+    "native_directory": "archive/btg_tier2_joint_native/wCDM_wocsgpmo"
   },
   "CPL": {
     "S8": 0.8161762979921,
@@ -1047,7 +1047,7 @@
         }
       }
     },
-    "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_tier2_joint_native/CPL_sbvu1sgw"
+    "native_directory": "archive/btg_tier2_joint_native/CPL_sbvu1sgw"
   },
   "CPL_displaced": {
     "S8": 0.8331184263120993,
@@ -1306,6 +1306,6 @@
         }
       }
     },
-    "native_directory": "/Users/markbeylin/LTA_GITHUB/LTA/btg_tier2_joint_native/CPL_5ymsg00q"
+    "native_directory": "archive/btg_tier2_joint_native/CPL_5ymsg00q"
   }
 }

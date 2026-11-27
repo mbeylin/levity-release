@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Supernova-Catalog Swaps (DES-Dovekie, Pantheon+, Union3, No-SN),
@@ -14,10 +15,10 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import minimize
 
-sys.path.insert(0, "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_jeans")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "native_class/k6_jeans"))
 from jeans_history import trajectory
 
-ROOT = "/Users/markbeylin/LTA_GITHUB/LTA"
+ROOT = str(Path(__file__).resolve().parents[2] if Path(__file__).resolve().parent.name in ("k6_causal", "k6_jeans") else Path(__file__).resolve().parent.parent)
 BASE = f"{ROOT}/btg_levity_p2_k6_jeans"
 WEYL_BASE = f"{ROOT}/btg_levity_p2_weyl_q6"
 BT_BASE = f"{ROOT}/btg_levity_v6_branchT"

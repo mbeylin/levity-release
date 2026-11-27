@@ -8,12 +8,35 @@ Implements Claude's five-point pre-registration freeze (SIX_BLOCK_K6_JEANS_RUN_P
   5. Exact Paper 1 transverse vector projector (table.bin with a=0, g=-2 => F(u)=u, F_u=1, F_uu=0).
 """
 from functools import lru_cache
+import hashlib
+import json
+from pathlib import Path
 import numpy as np
 from scipy.integrate import cumulative_trapezoid
 from scipy.interpolate import CubicHermiteSpline, CubicSpline, PchipInterpolator
 from scipy.special import erf
-from local import OUT, dump, sha
-from models import MODEL_SPEC
+
+_HERE = Path(__file__).resolve().parent
+_NATIVE_ROOT = _HERE.parent
+_THERMAL_NPZ = _NATIVE_ROOT / 'seeds/thermal.npz'
+
+
+def _dump(path, obj):
+    Path(path).write_text(json.dumps(obj, indent=2, allow_nan=False) + '\n')
+
+
+def _sha(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+try:
+    from models import MODEL_SPEC
+except ImportError:
+    MODEL_SPEC = {}
 
 H100 = 100.0 / 299792.458  # Mpc^-1
 G_SI = 6.67430e-11
@@ -115,7 +138,7 @@ def filtering_mass_spline(a_fine, wm_tot, temp_mode='walther', mass_mult=1.0):
 # --- 3. Thermal Radiation + Massive Neutrino Grid (Identical to Paper 1 & Paper 2 Weyl) ---
 @lru_cache(maxsize=1)
 def thermal_grid():
-    with np.load(OUT / 'seeds/thermal.npz') as f:
+    with np.load(_THERMAL_NPZ) as f:
         N = f['N'].astype(np.float64)
         thermal = f['rho'].astype(np.float64)
         pressure = f['pressure'].astype(np.float64)
@@ -402,13 +425,8 @@ def build_native(folder, model, pars, live_D_spline=None, store_pert_response=Fa
         M_RT2_over_H02=float((p['m2'] / 12.0) / (H[-1] ** 2)),  # Wait: m2_code = 12 * M_RT2_Paper1? Check!
         Omega_DE=float(rho[-1] / (H[-1] ** 2)),
         bianchi_max_res=float(bianchi_res),
-        table_sha=sha(folder / 'table.bin'),
+        table_sha=_sha(folder / 'table.bin'),
     )
-    # Wait: verify exact M_RT^2 / H_0^2 normalization!
-    # Here rho_de = (m2/9)*(F + 2*(Wp - hc*W)/a2) with F = p(1-p) = chi/4,
-    # whereas Paper 1 has rho_NL = M_RT^2 * (chi - dphi/dt) = 4 M_RT^2 * (F - ...),
-    # and Friedmann is 3 H^2 = 8piG rho_m + rho_NL => H^2 = wm/a^3 + (M_RT^2 / 3) * chi = wm/a^3 + (4 M_RT^2 / 3) * F!
-    # Comparing (4/3) M_RT^2 = m2 / 9  =>  M_RT^2 = m2 / 12 !! (Matches Claude web11.py line 138: M2H0 = m2 / (12 * H2[-1])!!)
-    dump(folder / 'history.json', meta)
-    dump(folder / 'primordial.json', dict(A_s=float(np.exp(pars['logA']) * 1e-10), n_s=float(pars['ns']), tau_reio=float(pars['tau'])))
+    _dump(folder / 'history.json', meta)
+    _dump(folder / 'primordial.json', dict(A_s=float(np.exp(pars['logA']) * 1e-10), n_s=float(pars['ns']), tau_reio=float(pars['tau'])))
     return meta

@@ -1,54 +1,148 @@
-"""Build isolated causal perturbation binary pert_engine/qb_class_k6causal (strictly inside btg_levity_p2_k6_causal/).
+"""Build isolated causal perturbation binaries qb_class_k6causal and gr_class directly from mochi_class_public.
 
-Adds pars[3] == 9 implementing the EXACT synchronous-gauge linear perturbation of the
-critically damped covariant Cattaneo wave equation:
-  (-Box_ret + 3*Theta*D + 4*Theta^2) P = 4*Theta^2 p_F,   Theta = 3 H_geom
-with F(P) = P(1 - P) [or Shannon H2(P)/(4 ln 2) when pars[9] == 1]:
-  delta F  = F_P(Pbar) * delta P
-  delta F' = F_PP(Pbar) * Pbar' * delta P + F_P(Pbar) * delta P'
-  delta P'' = -11*h*delta P' - (k^2 + 36*h^2)*delta P - 0.5*hp*Pbar'
-              + 36*h^2*(dpF_ddelta * Delta_m)
-              - (delta_rho_tot / (2*rho_tot)) * (9*h*Pbar' + 72*h^2*(Pbar - pF_bar))
-where table.bin stores:
-  vals[:, 0] = Pbar, vals[:, 1] = Pbar' [Mpc^-1],
-  vals[:, 2] = W_code / H100, vals[:, 3] = Wp_code,
-  vals[:, 4] = rho_de * H100^2, vals[:, 5] = p_de * H100^2,
-  force[:, 0] = dpF / d(delta_m) = nu_F * f_1(nu_F) / 3,
-  force[:, 1] = Pbar - pF_bar.
-Leaves Paper 1 / locked qb_class and btg_levity_p2_k6_jeans completely untouched.
+Works standalone inside the public repository with zero external directory dependencies:
+  MOCHI_CLASS_DIR=/path/to/mochi_class_public python native_class/k6_causal/build_causal_pert_engine.py
+
+Patches upstream mochi_class_public (pinned commit 2b0b16e4601effe416714ad330d2ee8cad289e4c):
+  - source/input.c: allow explicit Omega_Lambda = 0 flat closure when RT_BIND_TABLE is set
+  - source/background.c: inject nonlocal RT background (rho_eff, p_eff, dp_eff/dln a) via table.h
+  - source/perturbations.c: add 6 auxiliary perturbation states + tensor friction (tensor.h)
+    + pars[3] == 9 implementing the exact covariant synchronous-gauge linearization of
+      (-Box_ret + 3*Theta*u_m^mu nabla_mu + 4*Theta^2) P = 4*Theta^2 p_F,
+    including the exact pFbar' Hermite channel in delta(p_F) = b_F * Delta_m + pFbar' * (theta_m / k^2).
 """
+import hashlib
+import json
+import os
 import subprocess
 from pathlib import Path
-import sys
 
-OUT = Path(__file__).resolve().parent
-ROOT = OUT.parent
-sys.path.insert(0, str(ROOT / 'btg_levity_p2_k6_jeans'))
-from local import dump, sha
-
-SRC = ROOT / 'external/mochi_class_public'
-PUB = ROOT / 'btg_levity_v6_publication'
-D = OUT / 'pert_engine'
+HERE = Path(__file__).resolve().parent
+NATIVE = HERE.parent
+REPO = NATIVE.parent
+D = HERE / 'pert_engine'
 D.mkdir(exist_ok=True)
 
-def replace_once(s, a, b):
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def replace_once(s: str, a: str, b: str) -> str:
     assert s.count(a) == 1, f'Needle not unique ({s.count(a)}): {a[:80]}'
     return s.replace(a, b)
 
+
+def find_mochi_src() -> Path:
+    env_dir = os.environ.get('MOCHI_CLASS_DIR')
+    cands = ([Path(env_dir)] if env_dir else []) + [
+        REPO / 'external/mochi_class_public',
+        REPO.parent / 'external/mochi_class_public',
+    ]
+    for c in cands:
+        if (c / 'source/perturbations.c').is_file() and (c / 'build').is_dir():
+            return c.resolve()
+    raise FileNotFoundError(
+        'Could not locate built mochi_class_public checkout. Set MOCHI_CLASS_DIR=/path/to/mochi_class_public '
+        '(see native_class/BUILD_CLASS.md).'
+    )
+
+
+def compile_unit(src_dir: Path, name: str, text: str, cpp: bool = False) -> Path:
+    f = D / f'{name}.c'
+    f.write_text(text)
+    o = D / f'{name}{".opp" if cpp else ".o"}'
+    cc = os.environ.get('CXX', 'clang++') if cpp else os.environ.get('CC', 'clang')
+    inc = [NATIVE, src_dir / 'include', src_dir / 'gravity_smg/include', *(src_dir / 'external').glob('*')]
+    flags = ['-O2', '-DHYREC', '-DHI_CLASS_PATH', f'-D__CLASSDIR__="{src_dir}"', *['-I' + str(x) for x in inc if x.is_dir()]]
+    extra = ['-x', 'c++', '-std=c++11', '-Wno-writable-strings'] if cpp else []
+    subprocess.run([cc, *extra, *flags, '-w', '-c', str(f), '-o', str(o)], check=True)
+    return o
+
+
+def link_exe(src_dir: Path, name: str, mods: dict) -> Path:
+    cxx = os.environ.get('CXX', 'clang++')
+    obj = {f.name: f for f in (src_dir / 'build').iterdir() if f.suffix in ('.o', '.opp')}
+    objects = obj | mods
+    exe = D / name
+    subprocess.run([cxx, *map(str, objects.values()), '-o', str(exe)], check=True)
+    return exe
+
+
 def main():
-    s = (PUB / 'engine/v6_perturbations.c').read_text()
-    needle = '''      if(pars[3]==7)t.upp+=3*a*a*(pw->delta_rho-3*pw->delta_p);
-      return t;'''
-    patch = '''      if(pars[3]==7)t.upp+=3*a*a*(pw->delta_rho-3*pw->delta_p);
+    src_dir = find_mochi_src()
+
+    # 1. Patch input.c
+    s_in = (src_dir / 'source/input.c').read_text()
+    anchor = '  /* ** END OF BUDGET EQUATION ** */'
+    s_in = replace_once(s_in, anchor, '''  if(getenv("RT_BIND_TABLE")){
+      class_test(!flag1 || param1!=0 || pba->Omega0_k!=0,pba->error_message,"RT requires explicit zero Lambda and flat space");
+      pba->Omega0_lambda=0.;pba->Omega0_fld=0.; /* flat closure is supplied by RT */
+    }
+''' + anchor)
+    inp_o = compile_unit(src_dir, 'k6_input', s_in, cpp=False)
+
+    # 2. Patch background.c
+    s_bg = (src_dir / 'source/background.c').read_text()
+    pos = s_bg.index('  if (pba->has_fld == _TRUE_)', s_bg.index('rho_de += pvecback[pba->index_bg_rho_lambda]'))
+    s_bg = '#include "table.h"\n' + s_bg[:pos] + '''  if(getenv("RT_BIND_TABLE")){
+      Track r=track(a);rho_tot+=r.v[4];p_tot+=r.v[5];rho_de+=r.v[4];dp_dloga+=r.pn;
+    }
+''' + s_bg[pos:]
+    bg_o = compile_unit(src_dir, 'k6_background', s_bg, cpp=False)
+
+    # 3. Patch perturbations.c with RT auxiliary variables, tensor friction, and pars[3] == 9 causal Cattaneo PDE
+    s = (src_dir / 'source/perturbations.c').read_text()
+    anchor = '    class_define_index(ppv->index_pt_delta_cdm,pba->has_cdm,index_pt,1); /* cdm density */'
+    s = replace_once(s, anchor, anchor + '\n    if(getenv("RT_BIND_TABLE"))index_pt+=6;')
+    anchor = '''        ppv->y[ppv->index_pt_delta_cdm] =
+          ppw->pv->y[ppw->pv->index_pt_delta_cdm];'''
+    s = replace_once(s, anchor, anchor + '\n        if(getenv("RT_BIND_TABLE"))for(int j=1;j<=6;j++)ppv->y[ppv->index_pt_delta_cdm+j]=ppw->pv->y[ppw->pv->index_pt_delta_cdm+j];')
+
+    rt_state_fn = '''static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw,const double *y,
+        double k,double hp,double alpha,Epoch *epoch,Mode *mode){
+      double *pb=pw->pvecback;double a=pb[ba->index_bg_a],h=a*pb[ba->index_bg_H];Track r=track(a);
+      Epoch b={a,h,h*h+a*pb[ba->index_bg_H_prime],r.v[0],r.v[1],r.v[2],r.v[3],r.w,r.wn,
+           pb[ba->index_bg_rho_b],pars[4],pars[5],response(r.v[0],pars[6],pars[7],pars[8],pars[9],pars[10],pars[3]==3)};
+      const double *v=y+pw->pv->index_pt_delta_cdm+1;
+      Mode m={v[0],v[1]*U100,v[2]/U100,v[3],v[4]/(U100*U100),v[5]/U100};
+      if(epoch)*epoch=b;if(mode)*mode=m;
+      double tb=y[pw->pv->index_pt_theta_b];
+      Tangent t=rt_rhs(b,m,k,y[pw->pv->index_pt_delta_b],tb,hp,alpha,rtbias);
+      if(pars[3]==6){
+        double rho=pb[ba->index_bg_rho_tot],p=pb[ba->index_bg_p_tot];
+        t.upp+=qb_density_term(b,k,tb,pw->delta_rho,rho,p);
+      }
+      if(pars[3]==7)t.upp+=3*a*a*(pw->delta_rho-3*pw->delta_p);
       if(pars[3]==9){
         /* Exact manifestly covariant synchronous-gauge linearization of:
              (-Box_ret + 3*Theta*u_m^mu nabla_mu + 4*Theta^2) P = 4*Theta^2 p_F,
-           where Theta = nabla_mu u_m^mu = (3*h + 0.5*hp + theta_m) / a is the exact
-           matter expansion scalar (with theta_m = (rho_b / rho_m) * theta_b in synchronous gauge).
-           b.U = Pbar, b.Up = Pbar' [Mpc^-1], b.w = dpF/ddelta_m (exact Hermite spline).
-           36*h^2*(Pbar - pF_bar) = -(h * d(Pbar')/dN + 11*h*Pbar') read exactly from coeff spline.
-           pars[9] == 0 => Fisher F(P) = P(1-P); pars[9] == 1 => Shannon F(P) = H2(P)/(4 ln 2).
-           pars[10] == 0 => full covariant delta(Theta); pars[10] == 1 => delta(Theta) disabled diagnostic. */
+           where Theta = nabla_mu u_m^mu = (3*h + 0.5*hp + theta_m) / a and
+             delta(p_F) = b_F * Delta_m + pFbarp * (theta_m / k^2),
+           with pFbarp = d(pF_bar)/dtau [Mpc^-1] read from the appended Hermite channel in table.bin. */
+        static double *pfp_force = NULL;
+        static int pfp_loaded = 0;
+        if(!pfp_loaded){
+          FILE *fp_pfp = fopen(getenv("RT_BIND_TABLE"), "rb");
+          size_t n_hdr = (size_t)pars[0];
+          size_t n_pfp = (2 * n_hdr + 1) * 2;
+          long offset = (long)((11 + n_hdr * 24 + n_pfp) * sizeof(double));
+          if(!fp_pfp || fseek(fp_pfp, offset, SEEK_SET) != 0){
+            fprintf(stderr, "ERROR: table.bin missing appended pFbarp Hermite block for pars[3]==9\\n");
+            abort();
+          }
+          pfp_force = (double*)calloc(n_pfp, sizeof(double));
+          if(!pfp_force || fread(pfp_force, sizeof(double), n_pfp, fp_pfp) != n_pfp){
+            fprintf(stderr, "ERROR: failed to read pFbarp Hermite block from table.bin\\n");
+            abort();
+          }
+          fclose(fp_pfp);
+          pfp_loaded = 1;
+        }
         double Pbar = b.U, Pbarp = b.Up;
         double fp = 0.0, fpp = 0.0;
         if(pars[9] > 0.5){
@@ -67,8 +161,8 @@ def main():
         double dc = y[pw->pv->index_pt_delta_cdm], db = y[pw->pv->index_pt_delta_b];
         double tm = (rm > 0.) ? (rb * tb / rm) : tb;
         double Dm = (rm > 0.) ? (rc*dc + rb*(db + 3.*h*tb/k2)) / rm : (db + 3.*h*tb/k2);
-        /* Exact 36*h^2*(Pbar - pF_bar) from analytic d(Pbar')/dN in Hermite table */
         double bg_lag36 = 0.0;
+        double pFbarp = 0.0;
         double x_tab = (log(a) - pars[1]) / pars[2];
         if(x_tab >= 0.0){
           int n_tab = (int)pars[0];
@@ -77,9 +171,14 @@ def main():
           const double *cc = coeff + it * 24;
           double dPbarp_dN = (3.0*cc[1]*dh + 2.0*cc[7])*dh + cc[13];
           bg_lag36 = -h * (dPbarp_dN + 11.0 * Pbarp);
+          int ip = (int)fmin(floor(x_tab * 2.0), 2 * n_tab - 1);
+          double tp = fmin(1.0, 2.0 * x_tab - ip), dtp = 0.5 * pars[2];
+          const double *sp = pfp_force + ip * 2;
+          double d_p = sp[2] - sp[0], c2_p = 3.0*d_p - dtp*(2.0*sp[1] + sp[3]), c3_p = -2.0*d_p + dtp*(sp[1] + sp[3]);
+          pFbarp = sp[0] + tp*(dtp*sp[1] + tp*(c2_p + tp*c3_p));
         }
         double dTheta_Theta = (pars[10] < 0.5 && h > 0.0) ? ((0.5 * hp + tm) / (3.0 * h)) : 0.0;
-        double dpF = b.w * Dm + Pbarp * (tm / k2);
+        double dpF = b.w * Dm + pFbarp * (tm / k2);
         t.dr = mm * (df + 2.*(m.vp - h*m.v)/a2);
         t.dp = -mm * (df + (2.*h*m.v + 2.*k2*m.s/3. + hp*b.W/3.)/a2);
         t.mom = mm * k2 / a2 * (m.v + m.sp - 2.*h*m.s);
@@ -90,21 +189,52 @@ def main():
         t.vpp = (b.hp + 4.*h*h)*m.v - a2*dfp/2. - k2*(m.v + m.sp - 4.*h*m.s)/2. - (b.Wp - 3.*h*b.W)*hp/2.;
         t.spp = (2.*b.hp + 4.*h*h - 2.*k2)*m.s - m.vp - 4.*h*m.v - a2*df - (hp + 4.*k2*alpha)*b.W/3.;
       }
-      return t;'''
-    s = replace_once(s, needle, patch)
-    src_f = D / 'k6_causal_perturbations.c'
-    src_f.write_text(s)
-    obj_f = D / 'k6_causal_perturbations.opp'
-    inc = [PUB, SRC / 'include', SRC / 'gravity_smg/include', *(SRC / 'external').glob('*')]
-    flags = ['-O2', '-DHYREC', '-DHI_CLASS_PATH', f'-D__CLASSDIR__="{SRC}"', *['-I' + str(x) for x in inc if x.is_dir()]]
-    subprocess.run(['clang++', '-x', 'c++', '-std=c++11', '-Wno-writable-strings', *flags, '-w', '-c', str(src_f), '-o', str(obj_f)], check=True)
-    obj = {f.name: f for f in (SRC / 'build').iterdir() if f.suffix in ('.o', '.opp')}
-    mods = {'input.o': PUB / 'engine/input.o', 'background.o': PUB / 'engine/background.o', 'perturbations.opp': obj_f}
-    objects = obj | mods
-    exe = D / 'qb_class_k6causal'
-    subprocess.run(['clang++', *map(str, objects.values()), '-o', str(exe)], check=True)
-    dump(D / 'qb_class_k6causal.json', dict(binary_sha=sha(exe)))
-    print(f'Built {exe} cleanly! sha={sha(exe)[:16]}', flush=True)
+      return t;
+    }
+
+'''
+    s = replace_once(s, 'int perturbations_einstein(', rt_state_fn + 'int perturbations_einstein(')
+
+    anchor = '        /* first equation involving total density fluctuation (not only _smg) */'
+    s = replace_once(s, anchor, '''        if(getenv("RT_BIND_TABLE")){
+          Tangent t=rt_state(pba,ppw,y,k,0,0,NULL,NULL);
+          ppw->delta_rho+=t.dr;ppw->rho_plus_p_theta+=t.mom;
+        }
+''' + anchor)
+    pos = s.index('        /* eventually, infer radiation streaming approximation for', s.index(anchor))
+    s = s[:pos] + '''        if(getenv("RT_BIND_TABLE"))ppw->delta_p+=rt_state(pba,ppw,y,k,ppw->pvecmetric[ppw->index_mt_h_prime],0,NULL,NULL).dp;
+''' + s[pos:]
+    anchor = '        /* fourth equation involving total shear */'
+    idx = s.index(anchor, s.index('/* Here we are storing deviations'))
+    s = s[:idx] + '''        if(getenv("RT_BIND_TABLE"))ppw->rho_plus_p_shear+=rt_state(pba,ppw,y,k,ppw->pvecmetric[ppw->index_mt_h_prime],ppw->pvecmetric[ppw->index_mt_alpha],NULL,NULL).shear;
+''' + s[idx:]
+    anchor = '        dy[pv->index_pt_delta_cdm] = -metric_continuity; /* cdm density */'
+    s = replace_once(s, anchor, anchor + '''
+        if(getenv("RT_BIND_TABLE")){
+          double *dv=dy+pv->index_pt_delta_cdm+1;Mode m;
+          Tangent t=rt_state(pba,ppw,y,k,pvecmetric[ppw->index_mt_h_prime],pvecmetric[ppw->index_mt_alpha],NULL,&m);
+          dv[0]=m.up;dv[1]=t.upp/U100;dv[2]=m.vp*U100;dv[3]=t.vpp;
+          dv[4]=m.sp*U100*U100;dv[5]=t.spp*U100;
+          if(ppt->get_h_from_trace)dy[pv->index_pt_h_prime_from_trace]=pvecmetric[ppw->index_mt_h_prime_prime];
+        }''')
+    s = replace_once(
+        s,
+        '-2.*a_prime_over_a*y[ppw->pv->index_pt_gwdot]-(k2+2.*pba->K)*y[ppw->pv->index_pt_gw]+ppw->gw_source',
+        'levity_tensor_rhs(a,a_prime_over_a,k2+2.*pba->K,y[ppw->pv->index_pt_gw],y[ppw->pv->index_pt_gwdot],ppw->gw_source,getenv("RT_BIND_TABLE")!=NULL)',
+    )
+    s = '#include "table.h"\n#include "tensor.h"\n' + s
+    pert_o = compile_unit(src_dir, 'k6_causal_perturbations', s, cpp=True)
+
+    exe_causal = link_exe(src_dir, 'qb_class_k6causal', {'input.o': inp_o, 'background.o': bg_o, 'perturbations.opp': pert_o})
+    exe_gr = link_exe(src_dir, 'gr_class', {})
+    meta = dict(
+        qb_class_k6causal_sha256=sha256_file(exe_causal),
+        gr_class_sha256=sha256_file(exe_gr),
+        upstream_commit='2b0b16e4601effe416714ad330d2ee8cad289e4c',
+    )
+    (D / 'qb_class_k6causal.json').write_text(json.dumps(meta, indent=2) + '\n')
+    print(f'Built {exe_causal} (sha={meta["qb_class_k6causal_sha256"][:16]}) and {exe_gr} cleanly!', flush=True)
+
 
 if __name__ == '__main__':
     main()

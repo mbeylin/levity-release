@@ -2,7 +2,7 @@
 from local import *
 import types,shutil
 P2=ROOT/'btg_s_native_v1'
-sys.path[:0]=list(map(str,(P2/'isw_diagnostic',P2/'profile_2d',P2,P2/'prelock_bd',ROOT/'ota_transient_material_v02/order_history_program/com_stellar_unit_v1')))
+sys.path[:0]=list(map(str,(P2/'isw_diagnostic',P2/'profile_2d',P2,P2/'prelock_bd',ROOT/'external_likelihoods/com_stellar_unit_v1')))
 p=P2/'prelock_unwise.py'
 u=types.ModuleType('prelock_unwise');u.__file__=str(p);sys.modules[u.__name__]=u
 line="os.environ.update(MPLCONFIGDIR=str(CACHE/'mpl'),XDG_CACHE_HOME=str(CACHE))"

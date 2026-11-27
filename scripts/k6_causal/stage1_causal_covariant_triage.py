@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Stage 1 Triage: Canonical Zero-Parameter Causal Covariant Wave Equations
@@ -27,12 +28,12 @@ import numpy as np
 from scipy.interpolate import CubicSpline, PchipInterpolator
 from scipy.optimize import minimize
 
-sys.path.insert(0, "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_jeans")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "native_class/k6_jeans"))
 from jeans_history import (
     gbar_and_pdf, jeans_mass_Msun, filtering_mass_spline, classy_sigma_table, lcdm_D0
 )
 
-ROOT = "/Users/markbeylin/LTA_GITHUB/LTA"
+ROOT = str(Path(__file__).resolve().parents[2] if Path(__file__).resolve().parent.name in ("k6_causal", "k6_jeans") else Path(__file__).resolve().parent.parent)
 V1_BASE = f"{ROOT}/btg_nl_zero_lambda_v1"
 OUT_DIR = f"{ROOT}/btg_levity_p2_k6_causal"
 os.makedirs(OUT_DIR, exist_ok=True)

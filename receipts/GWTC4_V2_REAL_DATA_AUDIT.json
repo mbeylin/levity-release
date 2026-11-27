@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-11-25T22:41:41.807Z",
+  "generated_at": "2026-11-27T17:43:56.152Z",
   "zenodo_doi": "10.5281/zenodo.22284039",
   "release_version": "v2 (published ApJL 1007, L17 (2026))",
   "H0_anchor": {
-    "center": 67.63,
+    "center": 67.58,
     "sigma": 1.5
   },
   "CL_targets": {
-    "Xi_z1": 0.869,
-    "cM_O4": -0.63
+    "Xi_z1": 0.8729,
+    "Xi0_asymp": 0.8419,
+    "n_eff": 2.273,
+    "cM_O4": -0.592
   },
-  "note": "Scalar conditional compatibility diagnostic at z=1 / c_M across five analyses of the same GWTC-4.0 event catalog (robustness checks, not independent confirmations or a full hierarchical selection-weighted CL curve comparison).",
+  "note": "Scalar conditional compatibility diagnostic at z=1 (using each chain's sampled n in Xi(1)=Xi0+(1-Xi0)2^{-n}) and c_M across five analyses of the same GWTC-4.0 event catalog (robustness checks, not independent confirmations or a full hierarchical selection-weighted CL curve comparison).",
   "chains": [
     {
       "key": "icarogw_dark_Xi0_v2",
@@ -27,8 +29,18 @@
         0.71,
         2.68
       ],
-      "cond_Xi1_med_68": [
-        1.001,
+      "cond_Xi0_med_68_sampled_n": [
+        1,
+        0.798,
+        1.385
+      ],
+      "cond_n_med_68": [
+        3.8,
+        0.94,
+        7.66
+      ],
+      "cond_Xi1_med_68_sampled_n": [
+        1,
         0.834,
         1.258
       ],
@@ -39,11 +51,11 @@
         "nMin": 0.1,
         "nMax": 10
       },
-      "induced_prior_ratio": 0.849824,
-      "raw_kde_ratio": 0.936,
-      "R_SD_scalar": 1.1,
+      "induced_prior_ratio": 0.853919,
+      "raw_kde_ratio": 0.946,
+      "R_SD_scalar": 1.11,
       "R_SD_boot_se": 0.08,
-      "tail_P_le_CL_pct": 23
+      "tail_P_le_CL_pct": 24.4
     },
     {
       "key": "icarogw_dark_cM_v2",
@@ -65,7 +77,7 @@
       "induced_prior_ratio": 1,
       "R_SD_scalar": 1.11,
       "R_SD_boot_se": 0.06,
-      "tail_P_le_CL_pct": 35.6
+      "tail_P_le_CL_pct": 36.8
     },
     {
       "key": "icarogw_spectral_Xi0_v2",
@@ -82,23 +94,33 @@
         0.69,
         3.36
       ],
-      "cond_Xi1_med_68": [
+      "cond_Xi0_med_68_sampled_n": [
+        1.141,
+        0.836,
+        1.787
+      ],
+      "cond_n_med_68": [
+        3.07,
+        0.87,
+        7.3
+      ],
+      "cond_Xi1_med_68_sampled_n": [
         1.105,
-        0.88,
+        0.879,
         1.448
       ],
-      "nEff": 354,
+      "nEff": 353,
       "prior_bounds": {
         "xiMin": 0.435,
         "xiMax": 10,
         "nMin": 0.1,
         "nMax": 10
       },
-      "induced_prior_ratio": 0.849824,
-      "raw_kde_ratio": 0.724,
-      "R_SD_scalar": 0.85,
+      "induced_prior_ratio": 0.853919,
+      "raw_kde_ratio": 0.736,
+      "R_SD_scalar": 0.86,
       "R_SD_boot_se": 0.05,
-      "tail_P_le_CL_pct": 14.5
+      "tail_P_le_CL_pct": 14.6
     },
     {
       "key": "gwcosmo_dark_Xi0_v2",
@@ -115,23 +137,33 @@
         0.83,
         5.15
       ],
-      "cond_Xi1_med_68": [
+      "cond_Xi0_med_68_sampled_n": [
+        1.217,
+        0.871,
+        2.168
+      ],
+      "cond_n_med_68": [
+        2.97,
+        0.75,
+        7.15
+      ],
+      "cond_Xi1_med_68_sampled_n": [
         1.143,
         0.887,
-        1.678
+        1.672
       ],
-      "nEff": 457,
+      "nEff": 455,
       "prior_bounds": {
         "xiMin": 0.435,
         "xiMax": 10,
         "nMin": 0.1,
         "nMax": 10
       },
-      "induced_prior_ratio": 0.849824,
-      "raw_kde_ratio": 0.807,
-      "R_SD_scalar": 0.95,
+      "induced_prior_ratio": 0.853919,
+      "raw_kde_ratio": 0.816,
+      "R_SD_scalar": 0.96,
       "R_SD_boot_se": 0.03,
-      "tail_P_le_CL_pct": 12.5
+      "tail_P_le_CL_pct": 12.8
     },
     {
       "key": "gwcosmo_dark_cM_v2",
@@ -145,15 +177,15 @@
         4.12
       ],
       "cond_cM_med_68": [
-        0.92,
+        0.91,
         -0.59,
         3.18
       ],
-      "nEff": 423,
+      "nEff": 422,
       "induced_prior_ratio": 1,
-      "R_SD_scalar": 0.85,
-      "R_SD_boot_se": 0.06,
-      "tail_P_le_CL_pct": 15.5
+      "R_SD_scalar": 0.86,
+      "R_SD_boot_se": 0.05,
+      "tail_P_le_CL_pct": 16
     }
   ]
 }

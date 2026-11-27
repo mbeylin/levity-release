@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Quick dedicated warm polish of K6_Jeans_Walther 'first' start (uncontended CPU)
@@ -13,7 +14,7 @@ import time
 import numpy as np
 from scipy.optimize import minimize
 
-sys.path.insert(0, "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_jeans")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "native_class/k6_jeans"))
 os.environ["LEVITY_WORKER"] = "polish_Walther_first"
 
 from local import OUT, read, dump

@@ -1,0 +1,11 @@
+{
+  "model": "K6_CausalFilter_ColdPreReio",
+  "physical": {
+    "wb": 0.02248,
+    "wc": 0.11830,
+    "logA": 3.044,
+    "ns": 0.9649,
+    "tau": 0.055,
+    "m2": 15.49
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "generated_utc": "2026-11-27T19:19:56Z",
+  "release_tag": "v2.2-causal-k6",
+  "binary_sha256": "5bc3eee3245469052fb08792c60402c9808994315ec5aa7d76a97e2ba8638ee1",
+  "locked_baseline_fixed_pFbarp": {
+    "Q6": 12673.199417,
+    "Q6_marg": 12722.532,
+    "Q6_marg_se": 0.0534,
+    "dQ6_vs_LCDM": -13.5212,
+    "H0": 67.5783,
+    "S8": 0.8281,
+    "sigma8": 0.8135,
+    "rd": 147.5064,
+    "Xi1": 0.872861,
+    "w0": -0.89491,
+    "z_pk": 1.0399,
+    "z_re": null,
+    "M_F_min_Msun": 14159206.9,
+    "cosmology": {
+      "h": 0.6757834325651597,
+      "omega_b": 0.02222338801005786,
+      "omega_cdm": 0.11912634229762294,
+      "A_s": 2.094719802316992e-9,
+      "n_s": 0.963352128295606,
+      "tau_reio": 0.054656419838896846
+    },
+    "blocks": {
+      "CamSpec_PR4": 10542.177957072945,
+      "lowTT": 23.85350254292507,
+      "ThreeXTwoACTPlanck": 72.1993425176822,
+      "lowEE": 396.12551188581307,
+      "DESI": 8.756835903543077,
+      "SN": 1630.0862674180705
+    }
+  },
+  "locked_general_gnedin_eq4_fixed_params": {
+    "Q6": 12673.284877,
+    "Q6_marg": 12722.6216,
+    "Q6_marg_se": 0.054,
+    "dQ6_vs_LCDM": -13.4357,
+    "H0": 67.4963,
+    "S8": 0.8285,
+    "sigma8": 0.8129,
+    "rd": 147.5064,
+    "Xi1": 0.873,
+    "w0": -0.8912,
+    "z_pk": 1.045,
+    "z_re": null,
+    "M_F_min_Msun": null,
+    "blocks": {
+      "CamSpec_PR4": 10542.297563501992,
+      "lowTT": 23.841099670373637,
+      "ThreeXTwoACTPlanck": 72.18708848538493,
+      "lowEE": 396.12551188581307,
+      "DESI": 8.710683700679466,
+      "SN": 1630.1229293204988
+    }
+  },
+  "live_source_3block_sn_swaps": {
+    "note": "Zero SN-trained source template; live classy sigma(M_F) and coupled D(a) rebuilt from scratch at every trial point using Planck-2018 (ln10^10As=3.044, ns=0.9649).",
+    "DES_Dovekie": {
+      "dchi2_3": -10.68,
+      "chi2_causal": 1638.81,
+      "chi2_lcdm": 1649.49,
+      "H0": 67.57,
+      "Xi1": 0.8737
+    },
+    "PantheonPlus": {
+      "dchi2_3": -8.78,
+      "chi2_causal": 1411.4,
+      "chi2_lcdm": 1420.18,
+      "H0": 67.57,
+      "Xi1": 0.8737
+    },
+    "Union3": {
+      "dchi2_3": -10.99,
+      "chi2_causal": 31.83,
+      "chi2_lcdm": 42.82,
+      "H0": 67.49,
+      "Xi1": 0.8741
+    },
+    "No_SN": {
+      "dchi2_3": -5.76,
+      "chi2_causal": 8.64,
+      "chi2_lcdm": 14.41,
+      "H0": 67.54,
+      "Xi1": 0.8739
+    }
+  }
+}

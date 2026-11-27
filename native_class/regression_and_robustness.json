@@ -156,7 +156,7 @@
       "GW_EM_z3": 0.8473252263063622,
       "H0_native": 67.34379539625117,
       "H_history_relative": 1.014743844507393e-12,
-      "background": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_v6_publication/gates/Levity_QB_Live/native_background/run__background.dat",
+      "background": "archive/btg_levity_v6_publication/gates/Levity_QB_Live/native_background/run__background.dat",
       "pedestal_sensitivity": {
         "initial_U_over_Usat": 0.00072,
         "H0_km_s_Mpc": 67.36829935099081,
@@ -186,7 +186,7 @@
       "GW_EM_z3": 0.9366126143415167,
       "H0_native": 68.00000000001697,
       "H_history_relative": 2.0374812947920873e-12,
-      "background": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_v6_publication/gates/Minimal_RT/native_background/run__background.dat",
+      "background": "archive/btg_levity_v6_publication/gates/Minimal_RT/native_background/run__background.dat",
       "m_over_H0": 0.6777459743934298
     }
   },
@@ -319,8 +319,8 @@
   },
   "B9": {
     "status": "missing local likelihood wrappers",
-    "DES_Y3_data": "/Users/markbeylin/LTA_GITHUB/LTA/btg_s_native_v1/.native_cache/des_y3.fits",
-    "KiDS_data": "/Users/markbeylin/LTA_GITHUB/LTA/btg_s_native_v1/.native_cache/KiDS_Legacy_cosmic_shear_data_release",
+    "DES_Y3_data": "archive/btg_s_native_v1/.native_cache/des_y3.fits",
+    "KiDS_data": "archive/btg_s_native_v1/.native_cache/KiDS_Legacy_cosmic_shear_data_release",
     "missing": [
       "DES Y3 shear 2-point scale cuts + nuisance likelihood pipeline",
       "KiDS-Legacy band-power theory/windows + likelihood pipeline"

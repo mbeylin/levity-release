@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Generate three publication-ready PRD-style figures (PNG + vector PDF) for
@@ -18,7 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.interpolate import CubicSpline
 
-ROOT = "/Users/markbeylin/LTA_GITHUB/LTA"
+ROOT = str(Path(__file__).resolve().parents[2] if Path(__file__).resolve().parent.name in ("k6_causal", "k6_jeans") else Path(__file__).resolve().parent.parent)
 CAUSAL_DIR = f"{ROOT}/btg_levity_p2_k6_causal"
 JEANS_DIR = f"{ROOT}/btg_levity_p2_k6_jeans"
 P2_DIR = f"{ROOT}/btg_levity_paper2_nullcone"

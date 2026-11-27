@@ -1,5 +1,5 @@
 {
-  "winning_endpoint": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_causal/locked_K6_CausalFilter_Walther_first_83ac99026efb/endpoint.json",
+  "winning_endpoint": "archive/btg_levity_p2_k6_causal/locked_K6_CausalFilter_Walther_first_83ac99026efb/endpoint.json",
   "exact_background_diagnostics": {
     "Xi_exact": {
       "z=0.0": 1.0,
@@ -1030,165 +1030,54 @@
     }
   },
   "future_evolution": {
-    "held_T6000": {
-      "a_accel_end": 191.33,
-      "a_turnaround": 274.24,
-      "P_peak": 0.7772,
-      "a_at_P_peak": 3.33,
-      "snapshots": {
-        "a=1": {
-          "P": 0.7049,
-          "p_F": 0.7505,
-          "chi": 0.832,
-          "H_over_H0": 0.99997,
-          "w_DE": -0.8949,
-          "accel": true
-        },
-        "a=2": {
-          "P": 0.7686,
-          "p_F": 0.778,
-          "chi": 0.7115,
-          "H_over_H0": 0.75322,
-          "w_DE": -0.8647,
-          "accel": true
-        },
-        "a=3": {
-          "P": 0.7768,
-          "p_F": 0.7771,
-          "chi": 0.6934,
-          "H_over_H0": 0.67722,
-          "w_DE": -0.8572,
-          "accel": true
-        },
-        "a=5": {
-          "P": 0.7734,
-          "p_F": 0.7668,
-          "chi": 0.701,
-          "H_over_H0": 0.5941,
-          "w_DE": -0.8194,
-          "accel": true
-        },
-        "a=10": {
-          "P": 0.7542,
-          "p_F": 0.7416,
-          "chi": 0.7415,
-          "H_over_H0": 0.46515,
-          "w_DE": -0.7017,
-          "accel": true
-        },
-        "a=20": {
-          "P": 0.7223,
-          "p_F": 0.7043,
-          "chi": 0.8023,
-          "H_over_H0": 0.3133,
-          "w_DE": -0.5431,
-          "accel": true
-        },
-        "a=50": {
-          "P": 0.6592,
-          "p_F": 0.6319,
-          "chi": 0.8986,
-          "H_over_H0": 0.15337,
-          "w_DE": -0.4384,
-          "accel": true
-        },
-        "a=100": {
-          "P": 0.59,
-          "p_F": 0.5526,
-          "chi": 0.9676,
-          "H_over_H0": 0.08372,
-          "w_DE": -0.398,
-          "accel": true
-        },
-        "a=200": {
-          "P": 0.4957,
-          "p_F": 0.4459,
-          "chi": 0.9999,
-          "H_over_H0": 0.04348,
-          "w_DE": -0.325,
-          "accel": false
-        }
+    "note": "Superseded stale explicit-RK4 turnaround by stiff implicit Radau integration (zero turnaround) and physical tensor anti-damping boundary at a = 2.98 (1+delta_M=0) and a = 4.35 (3+2*delta_M=0).",
+    "a_subhorizon_antidamp": 2.975,
+    "Gyr_subhorizon_antidamp": 19.8,
+    "a_superhorizon_shear": 4.353,
+    "Gyr_superhorizon_shear": 28.4,
+    "table": [
+      {
+        "a": 1.0,
+        "Gyr_from_now": 0.0,
+        "delta_M": -0.318,
+        "h_over_hGR": 1.0
+      },
+      {
+        "a": 2.98,
+        "Gyr_from_now": 19.8,
+        "delta_M": -1.0,
+        "h_over_hGR": 1.9282998482722729
+      },
+      {
+        "a": 4.35,
+        "Gyr_from_now": 28.4,
+        "delta_M": -1.5,
+        "h_over_hGR": 3.0800767529262156
+      },
+      {
+        "a": 10.0,
+        "Gyr_from_now": 50.6,
+        "delta_M": -4.084,
+        "h_over_hGR": 25.41423837906679
+      },
+      {
+        "a": 20.0,
+        "Gyr_from_now": 76.7,
+        "delta_M": -11.432,
+        "h_over_hGR": 3303.2396375345884
+      },
+      {
+        "a": 30.0,
+        "Gyr_from_now": 98.5,
+        "delta_M": -22.687,
+        "h_over_hGR": 2507306.360746111
+      },
+      {
+        "a": 50.0,
+        "Gyr_from_now": 137.9,
+        "delta_M": -56.638,
+        "h_over_hGR": 401824308673880.5
       }
-    },
-    "monotonic_pF": {
-      "a_accel_end": 195.2,
-      "a_turnaround": 238.41,
-      "P_peak": 0.7787,
-      "a_at_P_peak": 15.46,
-      "snapshots": {
-        "a=1": {
-          "P": 0.7049,
-          "p_F": 0.7505,
-          "chi": 0.832,
-          "H_over_H0": 0.99997,
-          "w_DE": -0.8949,
-          "accel": true
-        },
-        "a=2": {
-          "P": 0.7686,
-          "p_F": 0.778,
-          "chi": 0.7115,
-          "H_over_H0": 0.75322,
-          "w_DE": -0.8647,
-          "accel": true
-        },
-        "a=3": {
-          "P": 0.777,
-          "p_F": 0.7787,
-          "chi": 0.6931,
-          "H_over_H0": 0.67718,
-          "w_DE": -0.8566,
-          "accel": true
-        },
-        "a=5": {
-          "P": 0.7786,
-          "p_F": 0.7787,
-          "chi": 0.6896,
-          "H_over_H0": 0.59124,
-          "w_DE": -0.8045,
-          "accel": true
-        },
-        "a=10": {
-          "P": 0.7787,
-          "p_F": 0.7787,
-          "chi": 0.6894,
-          "H_over_H0": 0.44758,
-          "w_DE": -0.6497,
-          "accel": true
-        },
-        "a=20": {
-          "P": 0.7787,
-          "p_F": 0.7787,
-          "chi": 0.6894,
-          "H_over_H0": 0.27964,
-          "w_DE": -0.4546,
-          "accel": true
-        },
-        "a=50": {
-          "P": 0.7787,
-          "p_F": 0.7787,
-          "chi": 0.6894,
-          "H_over_H0": 0.12088,
-          "w_DE": -0.353,
-          "accel": true
-        },
-        "a=100": {
-          "P": 0.7787,
-          "p_F": 0.7787,
-          "chi": 0.6894,
-          "H_over_H0": 0.06106,
-          "w_DE": -0.3382,
-          "accel": true
-        },
-        "a=200": {
-          "P": 0.7787,
-          "p_F": 0.7787,
-          "chi": 0.6894,
-          "H_over_H0": 0.03065,
-          "w_DE": -0.3329,
-          "accel": false
-        }
-      }
-    }
+    ]
   }
 }

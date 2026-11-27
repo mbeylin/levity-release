@@ -26,6 +26,16 @@ MODEL_SPEC = {
         'c1': 9.0, 'c2': 36.0, 'causal_pert': True,
         'desc': 'Kernel alternative: Binary Shannon entropy H2(P)/(4 ln 2) + exact causal Cattaneo',
     },
+    'K6_CausalFilter_ColdPreReio': {
+        'mass_mode': 'filtering', 'temp_mode': 'cold_prereio', 'mass_mult': 1.0, 'kernel': 'fisher',
+        'c1': 9.0, 'c2': 36.0, 'causal_pert': True,
+        'desc': 'Pre-reionization cold neutral IGM (adiabatic T, mu=1.22 above dynamic z_re(tau), converged M>=1e3 Msun, kmax=300/500)',
+    },
+    'K6_CausalFilter_ColdPreReio_vbc': {
+        'mass_mode': 'filtering', 'temp_mode': 'cold_prereio_vbc', 'mass_mult': 1.0, 'kernel': 'fisher',
+        'c1': 9.0, 'c2': 36.0, 'causal_pert': True,
+        'desc': 'Pre-reionization cold neutral IGM + Tseliakhovich-Hirata (2010) baryon-DM streaming velocity v_bc(z)',
+    },
 }
 
 MODELS = list(MODEL_SPEC.keys())

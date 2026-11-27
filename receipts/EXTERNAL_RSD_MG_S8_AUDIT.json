@@ -1,7 +1,7 @@
 {
   "models_summary": {
     "LCDM_ref": {
-      "endpoint_path": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_jeans/locked_LCDM_ref_80fcd25edd43/endpoint.json",
+      "endpoint_path": "archive/btg_levity_p2_k6_jeans/locked_LCDM_ref_80fcd25edd43/endpoint.json",
       "Q6_profile": 12686.7206,
       "Q6_marginal": 12736.1218,
       "H0": 68.09340566878804,
@@ -12,7 +12,7 @@
       "fs8_z0": 0.416973
     },
     "K6_Jeans_Walther_Homog": {
-      "endpoint_path": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_jeans/locked_K6_Jeans_Walther_second_1353f75b78ce/endpoint.json",
+      "endpoint_path": "archive/btg_levity_p2_k6_jeans/locked_K6_Jeans_Walther_second_1353f75b78ce/endpoint.json",
       "Q6_profile": 12673.4866,
       "Q6_marginal": 12722.8473,
       "H0": 67.58273211272437,
@@ -23,7 +23,7 @@
       "fs8_z0": 0.423232
     },
     "K6_Jeans_Walther_Local_dQ": {
-      "endpoint_path": "/Users/markbeylin/LTA_GITHUB/LTA/btg_levity_p2_k6_jeans/locked_K6_Jeans_Walther_localdQ_opt_d6a9df3d5482/endpoint.json",
+      "endpoint_path": "archive/btg_levity_p2_k6_jeans/locked_K6_Jeans_Walther_localdQ_opt_d6a9df3d5482/endpoint.json",
       "Q6_profile": 12674.3608,
       "Q6_marginal": 12723.7948,
       "H0": 67.59240647680149,

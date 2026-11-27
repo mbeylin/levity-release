@@ -218,170 +218,65 @@
         "DESI": 8.6886,
         "SN": 1630.0957
       }
+    },
+    "General_GnedinEq4_fixed_params_LOCKED_v22": {
+      "Q6_locked": 12673.2849,
+      "Q6_marginal_locked": 12722.6216,
+      "dQ6_vs_EdS_locked": 0.0855,
+      "dQ6_vs_LCDM_locked": -13.4357,
+      "H0": 67.496,
+      "Xi1": 0.873,
+      "w0": -0.8912
     }
   },
   "check4_future_tensor_friction": {
-    "held_T6000": {
-      "a_accel_end": 191.33,
-      "a_tensor_friction_zero": 4.35,
-      "a_turnaround": 274.24,
-      "snapshots": {
-        "a=1": {
-          "H_over_H0": 0.99997,
-          "w_DE": -0.8949,
-          "delta_M": -0.3183,
-          "F_tensor_over_H": 2.3633,
-          "accel": true
-        },
-        "a=2": {
-          "H_over_H0": 0.75322,
-          "w_DE": -0.8647,
-          "delta_M": -0.6661,
-          "F_tensor_over_H": 1.6678,
-          "accel": true
-        },
-        "a=3": {
-          "H_over_H0": 0.67722,
-          "w_DE": -0.8572,
-          "delta_M": -1.0059,
-          "F_tensor_over_H": 0.9882,
-          "accel": true
-        },
-        "a=5": {
-          "H_over_H0": 0.5941,
-          "w_DE": -0.8194,
-          "delta_M": -1.747,
-          "F_tensor_over_H": -0.494,
-          "accel": true
-        },
-        "a=10": {
-          "H_over_H0": 0.46515,
-          "w_DE": -0.7017,
-          "delta_M": -4.0701,
-          "F_tensor_over_H": -5.1401,
-          "accel": true
-        },
-        "a=20": {
-          "H_over_H0": 0.3133,
-          "w_DE": -0.5431,
-          "delta_M": -11.3993,
-          "F_tensor_over_H": -19.7985,
-          "accel": true
-        },
-        "a=50": {
-          "H_over_H0": 0.15337,
-          "w_DE": -0.4384,
-          "delta_M": -56.4282,
-          "F_tensor_over_H": -109.8563,
-          "accel": true
-        },
-        "a=100": {
-          "H_over_H0": 0.08372,
-          "w_DE": -0.398,
-          "delta_M": -205.6823,
-          "F_tensor_over_H": -408.3647,
-          "accel": true
-        },
-        "a=150": {
-          "H_over_H0": 0.05759,
-          "w_DE": -0.3649,
-          "delta_M": -447.257,
-          "F_tensor_over_H": -891.514,
-          "accel": true
-        },
-        "a=200": {
-          "H_over_H0": 0.04348,
-          "w_DE": -0.325,
-          "delta_M": -789.7536,
-          "F_tensor_over_H": -1576.5072,
-          "accel": false
-        },
-        "a=250": {
-          "H_over_H0": 0.03455,
-          "w_DE": -0.1553,
-          "delta_M": -1243.3152,
-          "F_tensor_over_H": -2483.6304,
-          "accel": false
-        }
+    "note": "Updated to stiff implicit Radau integration (zero homogeneous turnaround) and truncated at physical tensor-stability boundaries per v2.2.",
+    "subhorizon_antidamping_1_plus_deltaM_zero": 2.975,
+    "superhorizon_shear_3_plus_2deltaM_zero": 4.353,
+    "table": [
+      {
+        "a": 1.0,
+        "Gyr_from_now": 0.0,
+        "delta_M": -0.318,
+        "h_over_hGR": 1.0
+      },
+      {
+        "a": 2.98,
+        "Gyr_from_now": 19.8,
+        "delta_M": -1.0,
+        "h_over_hGR": 1.9282998482722729
+      },
+      {
+        "a": 4.35,
+        "Gyr_from_now": 28.4,
+        "delta_M": -1.5,
+        "h_over_hGR": 3.0800767529262156
+      },
+      {
+        "a": 10.0,
+        "Gyr_from_now": 50.6,
+        "delta_M": -4.084,
+        "h_over_hGR": 25.41423837906679
+      },
+      {
+        "a": 20.0,
+        "Gyr_from_now": 76.7,
+        "delta_M": -11.432,
+        "h_over_hGR": 3303.2396375345884
+      },
+      {
+        "a": 30.0,
+        "Gyr_from_now": 98.5,
+        "delta_M": -22.687,
+        "h_over_hGR": 2507306.360746111
+      },
+      {
+        "a": 50.0,
+        "Gyr_from_now": 137.9,
+        "delta_M": -56.638,
+        "h_over_hGR": 401824308673880.5
       }
-    },
-    "monotonic_pF": {
-      "a_accel_end": 195.2,
-      "a_tensor_friction_zero": 4.35,
-      "a_turnaround": 238.41,
-      "snapshots": {
-        "a=1": {
-          "H_over_H0": 0.99997,
-          "w_DE": -0.8949,
-          "delta_M": -0.3183,
-          "F_tensor_over_H": 2.3633,
-          "accel": true
-        },
-        "a=2": {
-          "H_over_H0": 0.75322,
-          "w_DE": -0.8647,
-          "delta_M": -0.6661,
-          "F_tensor_over_H": 1.6678,
-          "accel": true
-        },
-        "a=3": {
-          "H_over_H0": 0.67718,
-          "w_DE": -0.8566,
-          "delta_M": -1.0059,
-          "F_tensor_over_H": 0.9882,
-          "accel": true
-        },
-        "a=5": {
-          "H_over_H0": 0.59124,
-          "w_DE": -0.8045,
-          "delta_M": -1.7497,
-          "F_tensor_over_H": -0.4994,
-          "accel": true
-        },
-        "a=10": {
-          "H_over_H0": 0.44758,
-          "w_DE": -0.6497,
-          "delta_M": -4.1693,
-          "F_tensor_over_H": -5.3385,
-          "accel": true
-        },
-        "a=20": {
-          "H_over_H0": 0.27964,
-          "w_DE": -0.4546,
-          "delta_M": -12.492,
-          "F_tensor_over_H": -21.9839,
-          "accel": true
-        },
-        "a=50": {
-          "H_over_H0": 0.12088,
-          "w_DE": -0.353,
-          "delta_M": -69.9673,
-          "F_tensor_over_H": -136.9347,
-          "accel": true
-        },
-        "a=100": {
-          "H_over_H0": 0.06106,
-          "w_DE": -0.3382,
-          "delta_M": -275.8107,
-          "F_tensor_over_H": -548.6215,
-          "accel": true
-        },
-        "a=150": {
-          "H_over_H0": 0.04085,
-          "w_DE": -0.3354,
-          "delta_M": -616.89,
-          "F_tensor_over_H": -1230.78,
-          "accel": true
-        },
-        "a=200": {
-          "H_over_H0": 0.03065,
-          "w_DE": -0.3329,
-          "delta_M": -1096.2195,
-          "F_tensor_over_H": -2189.439,
-          "accel": false
-        }
-      }
-    }
+    ]
   },
   "check5_constants_and_forecasts": {
     "physical_constants": {

@@ -1,0 +1,12 @@
+# Core Python dependencies for reproduce.py quick (background, gauge test, inverse reconstruction,
+# stiff Radau far-future, live-source 3-block SN swaps, and publication figure generation)
+numpy>=1.26,<3.0
+scipy>=1.12,<2.0
+matplotlib>=3.8,<4.0
+classy>=3.3.0
+
+# Optional: required only for full six-block native CLASS CMB + 3x2pt likelihood evaluation
+# (see native_class/BUILD_CLASS.md for public likelihood data download instructions)
+# cobaya>=3.5.0
+# healpy>=1.16.0
+# astropy>=6.0.0

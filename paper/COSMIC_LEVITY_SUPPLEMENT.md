@@ -1,6 +1,7 @@
-# Supplementary Material: Cosmic Levity — Code Verification, Extended Audits, and Historical Development
+# Archived Historical Supplement (v1 / $k = 7$ Development): Code Verification and Extended Audits
 
-**Companion to:** *Cosmic Levity: Nonlocal Gravitational Relaxation Without Dark Energy*  
+> **Archival Notice:** This supplement documents the historical $k = 7$ radiative-baryon-heat (`Branch T`) development audits and Node.js verification scripts archived in `scripts/verify_*.mjs`. For the current six-parameter ($k = 6$) fully causal covariant Cosmic Levity paper (*Cosmic Levity: Late-Time Acceleration From Baryonic Structure Formation*, `v2.2-causal-k6`), see [`../README.md`](../README.md), [`../reproduce.py`](../reproduce.py), [`../native_class/BUILD_CLASS.md`](../native_class/BUILD_CLASS.md), and the `v2.2` audit receipts in `../receipts/`.
+
 **Author:** Mark Beylin (November 2026)
 
 ---
