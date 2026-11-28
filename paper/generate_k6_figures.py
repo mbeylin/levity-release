@@ -1,4 +1,3 @@
-from pathlib import Path
 #!/usr/bin/env python3
 """
 Generate three publication-ready PRD-style figures (PNG + vector PDF) for
@@ -19,11 +18,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.interpolate import CubicSpline
 
-ROOT = str(Path(__file__).resolve().parents[2] if Path(__file__).resolve().parent.name in ("k6_causal", "k6_jeans") else Path(__file__).resolve().parent.parent)
-CAUSAL_DIR = f"{ROOT}/btg_levity_p2_k6_causal"
-JEANS_DIR = f"{ROOT}/btg_levity_p2_k6_jeans"
-P2_DIR = f"{ROOT}/btg_levity_paper2_nullcone"
-OUT_DIR = f"{ROOT}/btg_nl_zero_lambda_v1/figures"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CAUSAL_DIR = os.path.join(REPO, "native_class", "k6_causal")
+JEANS_DIR = os.path.join(REPO, "native_class", "k6_jeans")
+P2_DIR = os.path.join(REPO, "receipts")
+OUT_DIR = os.path.join(REPO, "paper", "figures")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 plt.rcParams.update({
@@ -252,33 +251,35 @@ ax1.set_ylabel(r"Linear Growth Rate $f\sigma_8(z)$")
 ax1.grid(alpha=0.25)
 ax1.legend(loc="lower right", fontsize=7.3, frameon=True, framealpha=0.95)
 
-# Right panel: Scale-dependent Boltzmann |mu(k, z) - 1| and |Sigma(k, z) - 1| (matter-normalized Delta_m)
-v14 = json.load(open(f"{CAUSAL_DIR}/CLAUDE_V14_VERIFICATION.json"))
-mg = v14["check2_table6_normalization"]["grid"]
+# Right panel: TRUE ABSOLUTE Boltzmann |mu_abs(k, z) - 1| and |Sigma_abs(k, z) - 1| (cdm+b+ncdm, validated 1.000000 on GR)
+v22_mg = json.load(open(f"{CAUSAL_DIR}/V22_GAUGE_AND_MG_AUDIT.json"))
+mg = v22_mg["test2_absolute_mu_sigma_and_qs"]["grid"]
 k_vals = np.array([r["k_Mpc_inv"] for r in mg["z=0.0"]])
-mu0_m1 = np.array([abs(r["mu_Delta_m"] - 1.0) for r in mg["z=0.0"]])
-sig0_m1 = np.array([max(1e-7, abs(r["Sigma_Delta_m"] - 1.0)) for r in mg["z=0.0"]])
-mu05_m1 = np.array([abs(r["mu_Delta_m"] - 1.0) for r in mg["z=0.5"]])
-mu20_m1 = np.array([abs(r["mu_Delta_m"] - 1.0) for r in mg["z=2.0"]])
+mu0_abs = np.array([abs(r["mu_abs_causal"] - 1.0) for r in mg["z=0.0"]])
+sig0_abs = np.array([max(1e-6, abs(r["Sigma_abs_causal"] - 1.0)) for r in mg["z=0.0"]])
+mu0_hom = np.array([max(1e-6, abs(r["mu_abs_homog"] - 1.0)) for r in mg["z=0.0"]])
+mu05_rat = np.array([abs(r["mu_ratio_causal_over_homog"] - 1.0) for r in mg["z=0.5"]])
+mu20_rat = np.array([abs(r["mu_ratio_causal_over_homog"] - 1.0) for r in mg["z=2.0"]])
 
-ax2.loglog(k_vals, mu0_m1, "o-", color=C_NAVY, lw=2.3, ms=5.5, label=r"$|\mu(k, z=0) - 1|$ (matter $\Delta_m$)")
-ax2.loglog(k_vals[:3], sig0_m1[:3], "s--", color=C_TEAL, lw=2.0, ms=5.0, label=r"$|\Sigma(k, z=0) - 1|$ ($<10^{-6}$ for $k\geq 0.05$)")
-ax2.loglog(k_vals, mu05_m1, "^-.", color=C_INDIGO, lw=1.8, ms=5.0, label=r"$|\mu(k, z=0.5) - 1|$")
-ax2.loglog(k_vals, mu20_m1, "d:", color=C_ORANGE, lw=1.7, ms=5.0, label=r"$|\mu(k, z=2.0) - 1|$ (sign-flipped)")
+ax2.loglog(k_vals, mu0_abs, "o-", color=C_NAVY, lw=2.3, ms=5.5, label=r"$|\mu_{\rm abs}(k, 0) - 1|$ (full causal)")
+ax2.loglog(k_vals, sig0_abs, "s--", color=C_TEAL, lw=2.0, ms=5.0, label=r"$|\Sigma_{\rm abs}(k, 0) - 1|$ (RT metric aux.)")
+ax2.loglog(k_vals, mu0_hom, "v:", color="#64748b", lw=1.5, ms=4.5, label=r"$|\mu_{\rm abs}^{\rm homog}(k, 0) - 1|$ ($\delta P \equiv 0$)")
+ax2.loglog(k_vals, mu05_rat, "^-.", color=C_INDIGO, lw=1.7, ms=4.8, label=r"$|\mu/\mu_{\rm hom} - 1|$ ($z = 0.5$)")
+ax2.loglog(k_vals, mu20_rat, "d:", color=C_ORANGE, lw=1.6, ms=4.8, label=r"$|\mu/\mu_{\rm hom} - 1|$ ($z = 2.0$, sign-flip)")
 
 k_ref = np.logspace(-2.0, -0.65, 50)
-ax2.loglog(k_ref, mu0_m1[4] * (0.1 / k_ref) ** 2, color="#94a3b8", lw=1.1, ls="--", label=r"Causal $(6\mathcal{H}/k)^2 \propto k^{-2}$")
+ax2.loglog(k_ref, mu0_abs[4] * (0.1 / k_ref) ** 2, color="#94a3b8", lw=1.1, ls="--", label=r"Causal $(6\mathcal{H}/k)^2 \propto k^{-2}$")
 ax2.axhline(0.533, color=C_CRIMSON, lw=1.5, ls="-.", alpha=0.85, label=r"Instantaneous local ($|\mu(0)-1|=0.533$)")
 ax2.axvspan(0.05, 0.25, color="#e2e8f0", alpha=0.45, zorder=0)
-ax2.text(0.115, 2.5e-2, "Galaxy RSD &\nLensing scales\n($|\\mu-1|=6.6\\times 10^{-5}$\n$\\Sigma=1.00000$)", ha="center", va="center",
-         fontsize=7.6, color="#1e293b", bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cbd5e1", alpha=0.92))
+ax2.text(0.115, 2.8e-2, "Galaxy RSD &\nLensing scales\n($|\\mu_{\\rm abs}-1|=6.2\\times 10^{-5}$\n$|\\Sigma_{\\rm abs}-1|=3\\times 10^{-6}$)", ha="center", va="center",
+         fontsize=7.4, color="#1e293b", bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cbd5e1", alpha=0.92))
 
 ax2.set_xlim(8e-4, 0.25)
 ax2.set_ylim(1e-6, 1.2)
 ax2.set_xlabel(r"Comoving Wavenumber $k\ [\mathrm{Mpc}^{-1}]$")
-ax2.set_ylabel(r"Scale-Dependent Deviation $|\mu - 1|,\ |\Sigma - 1|$")
+ax2.set_ylabel(r"Absolute Deviation $|\mu_{\rm abs} - 1|,\ |\Sigma_{\rm abs} - 1|$")
 ax2.grid(True, which="both", alpha=0.22)
-ax2.legend(loc="lower left", fontsize=7.4, frameon=True, framealpha=0.94)
+ax2.legend(loc="lower left", fontsize=7.0, frameon=True, framealpha=0.94)
 
 for ext_fmt in ("png", "pdf"):
     fig.savefig(f"{OUT_DIR}/fig_k6_3_rsd_and_closures.{ext_fmt}", bbox_inches="tight")
@@ -381,82 +382,92 @@ for ext_fmt in ("png", "pdf"):
 plt.close(fig)
 
 # ===========================================================================
-# FIGURE 5 (Auditor Diagnostic): Filtering-Mass Brackets & Far-Future Evolution + Tensor Friction
+# FIGURE 5 (v2.3): Filtering-Mass Brackets & Future Tensor Stabilization (Bare RT vs. QuadCap_RT)
 # ===========================================================================
-fig = plt.figure(figsize=(11.5, 4.75), constrained_layout=True)
-gs = fig.add_gridspec(2, 2, width_ratios=[1.0, 1.12], height_ratios=[1.15, 0.85])
+QUADCAP_DIR = f"{ROOT}/btg_levity_p2_quadcap"
+ep_qc, bg_qc = load_bg_npz(QUADCAP_DIR, "locked_K6_QuadCap_Walther_second_*")
+C_EMERALD = "#059669"
+
+fig = plt.figure(figsize=(11.6, 5.0), constrained_layout=True)
+gs = fig.add_gridspec(2, 2, width_ratios=[1.0, 1.15], height_ratios=[1.05, 1.0])
 ax1 = fig.add_subplot(gs[:, 0])
 ax2 = fig.add_subplot(gs[0, 1])
 ax3 = fig.add_subplot(gs[1, 1], sharex=ax2)
 
-# Left panel: Six-block Delta Q_6 across the three tested filtering-mass brackets (0.5x, 1.0x, 2.0x)
+# Left panel: Six-block Delta Q_6 across the three tested filtering-mass brackets + variants + QuadCap_RT
 m_mults = np.array([0.5, 1.0, 2.0])
-q_mults = np.array([-12.7364, -13.5211, -11.8593])
+q_mults = np.array([-12.7364, -13.5212, -11.8593])
 u_log2 = np.log2(m_mults)
 poly = np.polyfit(u_log2, q_mults, 2)
 u_sm = np.linspace(-1.25, 1.25, 150)
 m_sm = 2.0 ** u_sm
 ax1.plot(m_sm, np.polyval(poly, u_sm), color=C_NAVY, lw=2.0, ls="--", alpha=0.8, label=r"Quadratic guide through 3 tested brackets")
-ax1.scatter(m_mults, q_mults, color=C_NAVY, s=60, zorder=6, label=r"Tested brackets ($0.5\times, 1.0\times, 2.0\times M_F$)")
-ax1.scatter([1.0], [-13.4831], color=C_ORANGE, marker="D", s=60, zorder=7, label=r"Constant $T_0 \equiv 6500\,\mathrm{K}$ ($\Delta = +0.038$)")
-ax1.scatter([1.0], [-12.6782], color=C_TEAL, marker="s", s=50, zorder=6, label=r"Shannon entropy kernel ($\Delta = +0.843$)")
+ax1.scatter(m_mults, q_mults, color=C_NAVY, s=60, zorder=6, label=r"Bare RT brackets ($0.5\times, 1.0\times, 2.0\times M_F$)")
+ax1.scatter([1.0], [-13.4831], color=C_ORANGE, marker="D", s=54, zorder=7, label=r"Constant $T_0 \equiv 6500\,\mathrm{K}$ ($\Delta = +0.038$)")
+ax1.scatter([1.0], [-12.6782], color=C_TEAL, marker="s", s=48, zorder=6, label=r"Shannon entropy kernel ($\Delta = +0.843$)")
+ax1.scatter([1.0], [-11.5787], color=C_EMERALD, marker="*", s=135, zorder=8, edgecolors="#064e3b", linewidths=0.7,
+            label=r"$\mathrm{QuadCap\_RT}$ ($|\delta_{M,\rm cap}|=1$, $\Delta Q_6=-11.58$)")
+ax1.scatter([1.0], [-12.1160], color=C_INDIGO, marker="^", s=58, zorder=7,
+            label=r"$\mathrm{QuadCap\_RT}$ ($|\delta_{M,\rm cap}|=1.2$, $\Delta Q_6=-12.12$)")
 ax1.axvline(1.0, color=C_SLATE, lw=1.0, ls="--", alpha=0.7)
-ax1.axhline(-13.5211 + 1.0, color="#94a3b8", lw=0.9, ls=":", label=r"$\Delta Q_6 = +1.0$ above $1.0\times M_F$ baseline")
+ax1.axhline(-13.5212 + 1.0, color="#94a3b8", lw=0.9, ls=":", label=r"$\Delta Q_6 = +1.0$ above $1.0\times M_F$ baseline")
 ax1.set_xscale("log")
 ax1.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 ax1.set_xticks([0.5, 1.0, 2.0])
 ax1.set_xticklabels([r"$0.5\times\,M_F$", r"$1.0\times\,M_F$" "\n(baseline)", r"$2.0\times\,M_F$"])
 ax1.set_xlim(0.42, 2.40)
-ax1.set_ylim(-14.05, -11.20)
+ax1.set_ylim(-14.10, -9.85)
 ax1.set_xlabel(r"Baryon Filtering-Mass Multiplier $M/M_F$")
 ax1.set_ylabel(r"Locked Six-Block $\Delta Q_6$ vs. Flat $\Lambda$CDM")
 ax1.grid(True, which="both", alpha=0.22)
-ax1.legend(loc="upper center", fontsize=7.6, frameon=True, framealpha=0.94)
+ax1.legend(loc="upper center", fontsize=7.3, frameon=True, framealpha=0.94)
 
-# Right panels: Stiff implicit (Radau) far-future homogeneous evolution + tensor-friction diagnostic (a = 1 .. 500)
+# Right panels: Stiff implicit (Radau) far-future evolution: Bare RT vs. QuadCap_RT (cap = 1.0, persisting floor)
 from scipy.integrate import solve_ivp
 sys.path.append(JEANS_DIR)
 from jeans_history import gbar_and_pdf, classy_sigma_table
 
-pars_w = ep_cw["physical"]
-sig_sp, wm_tot = classy_sigma_table(pars_w["wb"], pars_w["wc"], pars_w["logA"], pars_w["ns"], ep_cw["H0"] / 100.0, locked_precision=False)
-m2_w = pars_w["m2"]
-lnM_g = np.linspace(math.log(1e5), math.log(1e16), 2000)
-MF_0 = float(math.exp(np.interp(-bg_cw["s"][-1], -np.exp(sig_sp(lnM_g)), lnM_g)))
-D_today = float(bg_cw["D"][-1])
-H0_bg = float(bg_cw["H"][-1])
 
-
-def run_future_radau(mono, a_max=500.0):
+def run_future_radau_model(ep_m, bg_m, inv_cap=0.0, mono=True, a_max=20.0):
+    pars_m = ep_m["physical"]
+    sig_sp_m, wm_tot_m = classy_sigma_table(pars_m["wb"], pars_m["wc"], pars_m["logA"], pars_m["ns"], ep_m["H0"] / 100.0, locked_precision=False)
+    m2_m = pars_m["m2"]
+    lnM_g = np.linspace(math.log(1e5), math.log(1e16), 2000)
+    MF_0_m = float(math.exp(np.interp(-bg_m["s"][-1], -np.exp(sig_sp_m(lnM_g)), lnM_g)))
+    D_today_m = float(bg_m["D"][-1])
+    H0_bg_m = float(bg_m["H"][-1])
     y0 = np.array([
-        float(bg_cw["W"][-1]),
-        float(bg_cw["Wp"][-1] - bg_cw["hc"][-1] * bg_cw["W"][-1]),
-        float(bg_cw["P_causal"][-1]),
-        float(bg_cw["Up"][-1] / bg_cw["hc"][-1]),
-        D_today,
-        float(bg_cw["Dp"][-1]),
+        float(bg_m["W"][-1]),
+        float(bg_m["Wp"][-1] - bg_m["hc"][-1] * bg_m["W"][-1]),
+        float(bg_m["P_causal"][-1]),
+        float(bg_m["Up"][-1] / bg_m["hc"][-1]),
+        D_today_m,
+        float(bg_m["Dp"][-1]),
     ], dtype=float)
-    p_peak_val = 0.7786512
-    a_peak_turn = 2.3272
+    p_max_seen = [float(bg_m["p_filter"][-1])]
 
     def rhs(N, vec):
         Xv, Yv, Pv, Ppv, Dv, Dpv = vec
         av = math.exp(N)
-        lnM = max(math.log(1e5), min(math.log(1e16), math.log(MF_0 * (av ** 1.5))))
-        sig_a = math.exp(float(sig_sp(lnM))) * (Dv / D_today)
+        lnM = max(math.log(1e5), min(math.log(1e16), math.log(MF_0_m * (av ** 1.5))))
+        sig_a = math.exp(float(sig_sp_m(lnM))) * (Dv / D_today_m)
         ps, _ = gbar_and_pdf(1.0 / max(sig_a, 1e-12))
-        if mono and av >= a_peak_turn:
-            ps = max(ps, p_peak_val)
+        if mono:
+            if ps > p_max_seen[0]:
+                p_max_seen[0] = ps
+            ps = p_max_seen[0]
         Fv = Pv * (1.0 - Pv)
-        rde = (m2_w / 9.0) * (Fv + 2.0 * Yv)
-        H2 = max(1e-30, wm_tot / (av ** 3) + rde)
+        rde = (m2_m / 9.0) * (Fv + 2.0 * Yv)
+        H2 = max(1e-30, wm_tot_m / (av ** 3) + rde)
         Hv = math.sqrt(H2)
-        pde = -(m2_w / 9.0) * (Fv + 2.0 * Hv * Xv)
-        epsH = -1.5 * (wm_tot / (av ** 3) + rde + pde) / H2
+        dM = (m2_m / 3.0) * Xv / Hv
+        phi = -dM * inv_cap
+        pde = -(m2_m / 9.0) * (Fv + 2.0 * Hv * (1.0 - phi) * Xv)
+        epsH = -1.5 * (wm_tot_m / (av ** 3) + rde + pde) / H2
         dFN = (1.0 - 2.0 * Pv) * Ppv
-        Oma = (wm_tot / (av ** 3)) / H2
+        Oma = (wm_tot_m / (av ** 3)) / H2
         return np.array([
-            Yv / Hv, 3.0 * Hv * Xv - 3.0 * Yv - 0.5 * dFN,
+            Yv / Hv, 3.0 * (1.0 - phi) * Hv * Xv - 3.0 * Yv - 0.5 * dFN,
             Ppv, -(12.0 + epsH) * Ppv - 36.0 * (Pv - ps),
             Dpv, -(2.0 + epsH) * Dpv + 1.5 * Oma * Dv,
         ], dtype=float)
@@ -466,61 +477,123 @@ def run_future_radau(mono, a_max=500.0):
     a_out = np.exp(sol.t)
     Xv, Yv, Pv = sol.y[0], sol.y[1], sol.y[2]
     Fv = Pv * (1.0 - Pv)
-    rde = (m2_w / 9.0) * (Fv + 2.0 * Yv)
-    Hv = np.sqrt(wm_tot / (a_out ** 3) + rde)
-    pde = -(m2_w / 9.0) * (Fv + 2.0 * Hv * Xv)
+    rde = (m2_m / 9.0) * (Fv + 2.0 * Yv)
+    Hv = np.sqrt(wm_tot_m / (a_out ** 3) + rde)
+    dM_out = (m2_m / 3.0) * Xv / Hv
+    phi_out = -dM_out * inv_cap
+    pde = -(m2_m / 9.0) * (Fv + 2.0 * Hv * (1.0 - phi_out) * Xv)
     w_out = pde / rde
-    fric_out = 3.0 + 2.0 * (m2_w / 3.0) * Xv / Hv
-    return a_out, Hv / H0_bg, w_out, fric_out
+    return a_out, Hv / H0_bg_m, w_out, dM_out
 
 
-a_h, H_h, w_h, f_h = run_future_radau(False, 500.0)
-a_m, H_m, w_m, f_m = run_future_radau(True, 500.0)
+a_rt, H_rt, w_rt, dM_rt = run_future_radau_model(ep_cw, bg_cw, inv_cap=0.0, mono=True, a_max=20.0)
+a_qc, H_qc, w_qc, dM_qc = run_future_radau_model(ep_qc, bg_qc, inv_cap=1.0, mono=True, a_max=20.0)
 
-# Top-right: H(a)/H0 and w_eff(a) (stiff Radau: no turnaround!)
-ax2.semilogx(a_h, H_h, color=C_NAVY, lw=2.2, label=r"$H(a)/H_0$ (held $T_0$)")
-ax2.semilogx(a_m, H_m, color=C_NAVY, lw=1.6, ls="--", label=r"$H(a)/H_0$ (monotonic $p_F$)")
-ax2.axvline(197.0, color=C_CRIMSON, lw=1.0, ls="-.", alpha=0.75)
-ax2.axvline(4.35, color=C_ORANGE, lw=1.0, ls=":", alpha=0.8)
-ax2.set_xlim(1.0, 500.0)
-ax2.set_ylim(0.0, 1.08)
-ax2.set_ylabel(r"$H(a)/H_0$", color=C_NAVY)
-ax2.tick_params(axis="y", labelcolor=C_NAVY)
+# Top-right: Future H(a)/H0 and w_eff(a) for Bare RT vs. QuadCap_RT (cap=1.0, persisting floor)
+ax2.semilogx(a_rt, H_rt, color=C_SLATE, lw=1.9, ls="--", label=r"Bare RT $H(a)/H_0$ (EFT valid $a \lesssim 3$)")
+ax2.semilogx(a_qc, H_qc, color=C_EMERALD, lw=2.3, label=r"$\mathrm{QuadCap\_RT}$ $H(a)/H_0$ ($\to 0.806$ dS)")
+ax2.axvline(2.98, color=C_CRIMSON, lw=1.1, ls="-.", alpha=0.8)
+ax2.axvspan(2.98, 20.0, color="#fee2e2", alpha=0.22, zorder=0)
+ax2.set_xlim(1.0, 20.0)
+ax2.set_ylim(0.10, 1.08)
+ax2.set_ylabel(r"$H(a)/H_0$", color="#0f172a")
 plt.setp(ax2.get_xticklabels(), visible=False)
 ax2.grid(True, which="both", alpha=0.22)
 
 ax2b = ax2.twinx()
-ax2b.semilogx(a_h, w_h, color=C_TEAL, lw=2.0, label=r"$w_{\rm eff}(a)$ (held $T_0$)")
-ax2b.semilogx(a_m, w_m, color=C_TEAL, lw=1.4, ls=":", label=r"$w_{\rm eff}(a)$ (mono. $p_F \to -1/3$)")
-ax2b.axhline(-1.0 / 3.0, color=C_CRIMSON, lw=0.85, ls=":", alpha=0.7)
-ax2b.set_ylim(-1.05, 0.05)
-ax2b.set_ylabel(r"$w_{\rm eff}(a)$", color=C_TEAL)
-ax2b.tick_params(axis="y", labelcolor=C_TEAL)
-ax2.annotate("Held $T_0$ accel. ends\n" + r"$a=197$ ($P=\frac{1}{2}$, no turnaround)", xy=(197.0, 0.045), xytext=(23.0, 0.33),
-             fontsize=7.1, color=C_CRIMSON,
-             bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="none", alpha=0.88),
-             arrowprops=dict(arrowstyle="->", color=C_CRIMSON, lw=0.9))
+ax2b.semilogx(a_qc, w_qc, color=C_NAVY, lw=1.7, ls=":", label=r"$\mathrm{QuadCap\_RT}$ $w_{\rm eff}(a)$")
+ax2b.set_ylim(-1.08, -0.78)
+ax2b.set_ylabel(r"$w_{\rm eff}(a)$", color=C_NAVY)
+ax2b.tick_params(axis="y", labelcolor=C_NAVY)
+ax2.text(1.85, 0.25, "Bare RT anti-damping\n($a > 2.98$); stabilized\nby $\\mathrm{QuadCap\\_RT}$", ha="center", va="center",
+         fontsize=7.0, color=C_CRIMSON, bbox=dict(boxstyle="round,pad=0.24", fc="white", ec="#fecaca", alpha=0.94))
 
 l1, lb1 = ax2.get_legend_handles_labels()
 l2, lb2 = ax2b.get_legend_handles_labels()
-ax2.legend(l1 + l2, lb1 + lb2, loc="upper center", bbox_to_anchor=(0.47, 0.99), fontsize=6.9, frameon=True, framealpha=0.94, ncol=2)
+ax2.legend(l1 + l2, lb1 + lb2, loc="upper right", fontsize=6.9, frameon=True, framealpha=0.94)
 
-# Bottom-right: Tensor-friction diagnostic F_tensor / H = 3 + 2 * delta_M(a)
-ax3.semilogx(a_h, f_h, color=C_ORANGE, lw=2.2, label=r"$F_{\rm tensor}/H = 3 + 2\delta_M$ (held $T_0$)")
-ax3.semilogx(a_m, f_m, color=C_INDIGO, lw=1.6, ls="--", label=r"Monotonic $p_F$")
+# Bottom-right: Tensor/shear friction factors — Bare RT crossings vs. QuadCap_RT global positivity!
+ax3.semilogx(a_rt, 1.0 + dM_rt, color=C_CRIMSON, lw=1.8, ls="--", label=r"Bare RT: $1+\delta_M$ ($=0$ at $a=2.98$)")
+ax3.semilogx(a_rt, 3.0 + 2.0 * dM_rt, color=C_ORANGE, lw=1.7, ls=":", label=r"Bare RT: $3+2\delta_M$ ($=0$ at $a=4.35$)")
+ax3.semilogx(a_qc, 1.0 + dM_qc, color=C_EMERALD, lw=2.3, label=r"$\mathrm{QuadCap\_RT}$: $1+\delta_M > 0$ ($\to 0^+$)")
+ax3.semilogx(a_qc, 3.0 + 2.0 * dM_qc, color=C_NAVY, lw=2.2, label=r"$\mathrm{QuadCap\_RT}$: $3+2\delta_M > +1.00$")
 ax3.axhline(0.0, color="#0f172a", lw=1.0, ls="-")
-ax3.axvline(4.35, color=C_ORANGE, lw=1.0, ls=":", alpha=0.85)
-ax3.axhspan(-12.0, 0.0, color="#fee2e2", alpha=0.45, zorder=0)
-ax3.set_ylim(-10.0, 3.2)
+ax3.axhline(1.0, color=C_NAVY, lw=0.8, ls="--", alpha=0.45)
+ax3.axvline(2.98, color=C_CRIMSON, lw=1.0, ls="-.", alpha=0.75)
+ax3.axvline(4.35, color=C_ORANGE, lw=0.9, ls=":", alpha=0.75)
+ax3.axhspan(-5.5, 0.0, color="#fee2e2", alpha=0.35, zorder=0)
+ax3.set_xlim(1.0, 20.0)
+ax3.set_ylim(-3.5, 2.8)
 ax3.set_xlabel("Future Scale Factor $a = 1/(1+z)$")
-ax3.set_ylabel(r"$F_{\rm tensor}/H$")
+ax3.set_ylabel(r"Tensor / Shear Friction")
 ax3.grid(True, which="both", alpha=0.22)
-ax3.annotate(r"$3+2\delta_M=0$ at $a=4.35$" "\n(negative tensor friction)", xy=(4.35, 0.0), xytext=(11.0, 0.7),
-             fontsize=7.6, color=C_ORANGE, arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.9))
-ax3.legend(loc="lower left", fontsize=7.3, frameon=True, framealpha=0.94)
+ax3.legend(loc="lower left", fontsize=6.8, frameon=True, framealpha=0.94, ncol=1)
 
 for ext_fmt in ("png", "pdf"):
     fig.savefig(f"{OUT_DIR}/fig_k6_5_scale_and_future.{ext_fmt}", bbox_inches="tight")
 plt.close(fig)
 
-print("Generated all 5 clean PRD-labeled causal k=6 publication figures (PNG + PDF) in", OUT_DIR)
+# ===========================================================================
+# FIGURE 6 (v2.2): Inverse Source Reconstruction p_{F,req}(z) & Baryon-Specific z_re - Xi(1)
+# ===========================================================================
+inv_v22 = json.load(open(f"{CAUSAL_DIR}/V22_INVERSE_AND_TIMING.json"))
+cl15 = json.load(open(f"{CAUSAL_DIR}/V22_CLAUDE_V15_ADDITIONS.json"))
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.45), constrained_layout=True)
+
+# Left panel: Expansion-reconstructed p_{F,req}(z) (1sigma & 2sigma bands) vs independent baryonic p_F(z)
+inv_d = inv_v22["expansion_data_inversion"]
+z_inv = np.array(inv_d["z_eval"])
+q50 = np.array(inv_d["pF_req_q50"])
+q16 = np.array(inv_d["pF_req_q16"]); q84 = np.array(inv_d["pF_req_q84"])
+q025 = np.array(inv_d["pF_req_q025"]); q975 = np.array(inv_d["pF_req_q975"])
+pF_bar = np.array(inv_v22["baryon_walther_comparison"]["pF_baryon"])
+
+ax1.fill_between(z_inv, q025, q975, color=C_INDIGO, alpha=0.14, label=r"Expansion-reconstructed $p_{F,\rm req}(z)$ ($2\sigma$)")
+ax1.fill_between(z_inv, q16, q84, color=C_INDIGO, alpha=0.30, label=r"Expansion-reconstructed $p_{F,\rm req}(z)$ ($1\sigma$)")
+ax1.plot(z_inv, q50, color=C_INDIGO, lw=2.0, ls="--", label=r"Inverse median ($w_0 w_a$CDM, no baryon input)")
+ax1.plot(z_inv, pF_bar, color=C_NAVY, lw=2.5, label=r"Independent baryonic $p_F(z)$ (Walther baseline)")
+ax1.axhline(0.9203, color=C_SLATE, lw=1.1, ls=":", label=r"Lee–Shandarin ceiling $P(\lambda_1>0)=0.920$")
+ax1.axhline(0.5, color="#cbd5e1", lw=0.9, ls="--")
+ax1.set_xlim(0.0, 4.0)
+ax1.set_ylim(0.0, 1.02)
+ax1.set_xlabel("Redshift $z$")
+ax1.set_ylabel(r"Ordering Source Fraction $p_F(z)$")
+ax1.grid(alpha=0.25)
+ax1.legend(loc="upper right", fontsize=7.4, frameon=True, framealpha=0.94)
+
+# Right panel: Baryon-specific Xi(1) vs reionization redshift z_re (with & without Tseliakhovich-Hirata v_bc)
+zr_rows = cl15["baryon_zre_scan"]
+zre_x = np.array([r["z_re"] for r in zr_rows])
+xi_cold = np.array([r["cold_adiabatic"]["Xi1"] for r in zr_rows])
+xi_vbc = np.array([r["cold_with_vbc"]["Xi1"] for r in zr_rows])
+dc_cold = np.array([r["cold_adiabatic"]["dchi2"] for r in zr_rows])
+dc_vbc = np.array([r["cold_with_vbc"]["dchi2"] for r in zr_rows])
+
+ax2.axvspan(7.0, 8.4, color="#fef3c7", alpha=0.7, zorder=0, label=r"Planck $\tau$ band ($z_{\rm re} = 7.7 \pm 0.7$)")
+ax2.plot(zre_x, xi_cold, "o-", color=C_CRIMSON, lw=2.3, ms=5.8, label=r"Cold neutral gas ($\mu=1.22$, adiabatic)")
+ax2.plot(zre_x, xi_vbc, "s--", color=C_NAVY, lw=2.3, ms=5.5, label=r"Cold gas + streaming $v_{bc}(z)$ (TH10)")
+ax2.axhline(0.8729, color=C_TEAL, lw=1.4, ls=":", label=r"Post-reionization floor ($\Xi(1) = 0.8729$)")
+ax2.set_xlim(5.2, 31.5)
+ax2.set_ylim(0.868, 0.906)
+ax2.set_xlabel(r"Reionization Redshift $z_{\rm re}(\tau)$")
+ax2.set_ylabel(r"Gravitational-Wave Distance Ratio $\Xi(z = 1)$", color=C_NAVY)
+ax2.tick_params(axis="y", labelcolor=C_NAVY)
+ax2.grid(alpha=0.25)
+
+ax2b = ax2.twinx()
+ax2b.plot(zre_x, dc_cold, "^:", color=C_ORANGE, lw=1.4, ms=4.5, alpha=0.85, label=r"$\Delta\chi^2_3$ (cold)")
+ax2b.plot(zre_x, dc_vbc, "d:", color=C_INDIGO, lw=1.4, ms=4.5, alpha=0.85, label=r"$\Delta\chi^2_3$ (cold + $v_{bc}$)")
+ax2b.set_ylim(-11.4, -6.8)
+ax2b.set_ylabel(r"Three-Block $\Delta\chi^2_3$ vs. Flat $\Lambda$CDM", color=C_ORANGE)
+ax2b.tick_params(axis="y", labelcolor=C_ORANGE)
+
+h1, l1 = ax2.get_legend_handles_labels()
+h2, l2 = ax2b.get_legend_handles_labels()
+ax2.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=7.0, frameon=True, framealpha=0.94)
+
+for ext_fmt in ("png", "pdf"):
+    fig.savefig(f"{OUT_DIR}/fig_k6_6_inverse_and_zre.{ext_fmt}", bbox_inches="tight")
+plt.close(fig)
+
+print("Generated all 6 clean PRD-labeled causal k=6 publication figures (PNG + PDF) in", OUT_DIR)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Portable, self-contained reproduction entry point for Cosmic Levity (v2.2-causal-k6).
+Portable, self-contained reproduction entry point for Cosmic Levity (v2.3-causal-quadcap).
 
 Usage from any clean checkout (no hardcoded paths, no private directories):
   1. python reproduce.py quick
@@ -9,11 +9,13 @@ Usage from any clean checkout (no hardcoded paths, no private directories):
              (verifies H0, z_peak, P0, w0, Xi(1), zero overshoot, Bianchi < 1e-9).
          [2] Runs pure synchronous-gauge residual time-shift test directly on table.bin
              (verifies fixed dpF = b_F*Delta_m + pFbar'*theta_m/k^2 to < 1e-10 vs old bug 4.12).
-         [3] Verifies direct tensor-ODE propagation (tensor.h) vs Eq. (14) to < 1e-7.
+         [3] Verifies direct tensor-ODE propagation (tensor.h) vs Eq. (17) to < 1e-7.
          [4] Verifies exact algebraic inverse source reconstruction p_{F,req}(z) self-test (< 3e-5)
              + analytic timing & sensitivity derivatives (nu_50, lag Delta N, n_eff).
+             (For the full 400-draw w0waCDM inversion, run scripts/k6_causal/reconstruct_inverse_source.py.)
          [5] Runs stiff implicit Radau far-future integration (a = 1 .. 1000, zero turnaround).
-         [6] Runs live-source 3-block CMB + DESI DR2 + SN-catalog check (DES-Dovekie, Pantheon+, Union3, No-SN).
+         [6] Runs a fast fixed-tuple 3-block check on bundled DESI DR2 + DES-Dovekie + CMB.
+             (For all four optimized Table 3 catalog swaps, run scripts/k6_causal/run_live_sn_catalog_swaps.py.)
 
   2. python reproduce.py mg
        Requires compiled native binaries qb_class_k6causal & gr_class (see native_class/BUILD_CLASS.md).
@@ -109,7 +111,7 @@ def check_background_and_gauge(work_dir: Path):
     return meta, bg
 
 
-def check_tensor_vs_eq14(bg):
+def check_tensor_vs_eq17(bg):
     N_bg, W_bg, h_bg = bg['N'], bg['W'], bg['hc']
     m2 = WINNING_PARS['m2']
     sp_dM = CubicSpline(N_bg, (m2 / 3.0) * W_bg / h_bg)
@@ -142,9 +144,9 @@ def check_tensor_vs_eq14(bg):
         amp_gr = math.hypot(s_gr.y[0, -1], (s_gr.y[1, -1] + hc_0 * s_gr.y[0, -1]) / k_gw)
         amp_rt = math.hypot(s_rt.y[0, -1], (s_rt.y[1, -1] + (hc_0 + ex_0) * s_rt.y[0, -1]) / k_gw)
         xi_ode = amp_gr / amp_rt
-        xi_eq14 = math.exp(sp_dM.integrate(n_em, 0.0))
-        max_rel = max(max_rel, abs(xi_ode - xi_eq14) / xi_eq14)
-    print(f'[3/6] Direct tensor.h ODE vs Eq. (14) identity (z=0.3..2.0): PASS (max rel diff={max_rel:.2e})')
+        xi_eq17 = math.exp(sp_dM.integrate(n_em, 0.0))
+        max_rel = max(max_rel, abs(xi_ode - xi_eq17) / xi_eq17)
+    print(f'[3/6] Direct tensor.h ODE vs Eq. (17) identity (z=0.3..2.0): PASS (max rel diff={max_rel:.2e})')
     assert max_rel < 1e-6
 
 
@@ -265,10 +267,10 @@ def check_live_3block_sn():
 
 def run_quick():
     t0 = time.time()
-    print('=== Cosmic Levity (v2.2-causal-k6): Clean-Checkout Quick Verification ===')
+    print('=== Cosmic Levity (v2.3-causal-quadcap): Clean-Checkout Quick Verification ===')
     with tempfile.TemporaryDirectory(prefix='levity_quick_') as td:
         _, bg = check_background_and_gauge(Path(td))
-        check_tensor_vs_eq14(bg)
+        check_tensor_vs_eq17(bg)
         check_inverse_and_timing(bg)
         check_stiff_future(bg)
         check_live_3block_sn()
@@ -331,7 +333,7 @@ def run_mg():
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Cosmic Levity (v2.2-causal-k6) clean-checkout verification.')
+    ap = argparse.ArgumentParser(description='Cosmic Levity (v2.3-causal-quadcap) clean-checkout verification.')
     ap.add_argument('mode', choices=['quick', 'mg'], default='quick', nargs='?')
     args = ap.parse_args()
     if args.mode == 'quick':

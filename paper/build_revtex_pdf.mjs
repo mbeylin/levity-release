@@ -195,6 +195,11 @@ function convertInline(text) {
   for (let pass = 0; pass < 3; pass++) {
     result = result.replace(/@@(?:MATH|CODE|LINK)(\d+)@@/g, (_m, idx) => stash[Number(idx)]);
   }
+  // Convert internal equation references Eq. (N) / Eqs. (N)-(M) into genuine LaTeX \eqref{eq:N},
+  // skipping literature citations like "Gnedin (2000) Eq. (4)".
+  result = result.replace(/(?<!Gnedin \(2000\) )Eq\.\s*\((\d+)\)/g, "Eq.~\\eqref{eq:$1}");
+  result = result.replace(/Eqs\.\s*\((\d+)\)(?:--|–|-)(\(\d+\))/g, (_m, a, b) => `Eqs.~\\eqref{eq:${a}}--\\eqref{eq:${b.slice(1, -1)}}`);
+  result = result.replace(/Eqs\.\s*\((\d+)\),\s*\((\d+)\),\s*\((\d+)\),\s*and\s*\((\d+)\)/g, "Eqs.~\\eqref{eq:$1}, \\eqref{eq:$2}, \\eqref{eq:$3}, and \\eqref{eq:$4}");
   return result;
 }
 
@@ -357,11 +362,14 @@ function parseTable(startIdx, customLabel = null) {
   return { latex: out, nextIdx: idx, envName };
 }
 
+let eqCount = 0;
 function wrapDisplayMath(inner) {
+  eqCount++;
+  const lbl = `\\label{eq:${eqCount}}`;
   if (inner.length > 135) {
-    return `\\begin{equation}\n\\resizebox{\\ifdim\\width>0.92\\linewidth 0.92\\linewidth\\else\\width\\fi}{!}{$\\displaystyle ${inner}$}\n\\end{equation}`;
+    return `\\begin{equation}${lbl}\n\\resizebox{\\ifdim\\width>0.92\\linewidth 0.92\\linewidth\\else\\width\\fi}{!}{$\\displaystyle ${inner}$}\n\\end{equation}`;
   }
-  return `\\begin{equation}\n${inner}\n\\end{equation}`;
+  return `\\begin{equation}${lbl}\n${inner}\n\\end{equation}`;
 }
 
 // Helper for indented math inside lists

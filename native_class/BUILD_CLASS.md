@@ -44,12 +44,28 @@ CC=gcc CXX=g++ MOCHI_CLASS_DIR=external/mochi_class_public python native_class/k
 
 ---
 
-## 3. Run the Native Perturbation Transfer Audit (`mu_abs`, `Sigma_abs`, `eta_abs`)
+## 2b. Compile the Stabilized `QuadCap_RT` Binary (`qb_class_quadcap`, `pars[3] == 10`)
 
-Once `qb_class_k6causal` and `gr_class` are built:
+To build the stabilized six-parameter quadratic auxiliary completion (`QuadCap_RT`, Section 7.2):
 
 ```bash
+MOCHI_CLASS_DIR=external/mochi_class_public python native_class/k6_quadcap/build_quadcap_pert_engine.py
+```
+
+This patches `source/input.c`, `source/background.c`, and `source/perturbations.c` with `pars[3] == 10` (`pars[5] = 1/|\delta_{M,\rm cap}|`, reducing identically to bare `RT` `pars[3] == 9` at `inv_cap = 0`) and links `native_class/k6_quadcap/pert_engine/qb_class_quadcap`.
+
+---
+
+## 3. Run the Native Perturbation Transfer & Symbolic Stability Audits
+
+Once `qb_class_k6causal`, `qb_class_quadcap`, and `gr_class` are built:
+
+```bash
+# Bare RT: pure time-shift gauge test + true absolute (mu_abs, Sigma_abs, eta_abs) vs GR LCDM
 python reproduce.py mg
+
+# QuadCap_RT: symbolic dispersion determinant (C_split = 0) & attractor eigenvalue theorem (zero deps)
+node scripts/k6_quadcap/verify_quadcap_uv_theorem.mjs
 ```
 
 This runs `qb_class_k6causal` (causal and homogeneous $\delta P \equiv 0$ controls) alongside `gr_class` ($\Lambda$CDM), verifies $\mu_{\rm abs}^{\rm GR} = \Sigma_{\rm abs}^{\rm GR} = 1.000000$ on subhorizon scales in the `cdm + b + ncdm[0]` convention, and reproduces Table 6 and the complete quasi-static forcing check.
