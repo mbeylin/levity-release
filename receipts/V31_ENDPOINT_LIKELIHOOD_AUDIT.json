@@ -1,0 +1,255 @@
+{
+  "release": "v3.1",
+  "neutrino_prescription": {
+    "description": "Three degenerate 0.02 eV massive neutrinos matching thermal.npz and seeds/grid.json to ~1e-12 (exact N_eff = 3.04400, sum m_nu = 0.06 eV)",
+    "N_ur": 0,
+    "N_ncdm": 1,
+    "deg_ncdm": 3,
+    "m_ncdm": 0.02,
+    "T_ncdm": 0.7164863646133482,
+    "T_cmb": 2.7255,
+    "N_eff_exact": 3.044
+  },
+  "N_total": 11875,
+  "ln_N": 9.382190628902842,
+  "Cosmic_Levity_k5": {
+    "label": "Cosmic_Levity_k5",
+    "k_params": 5,
+    "precision": "locked",
+    "counts": {
+      "CamSpec_PR4": 9915,
+      "lowTT": 28,
+      "lowEE": 28,
+      "ThreeXTwoACTPlanck": 71,
+      "DESI": 13,
+      "SN": 1820
+    },
+    "N_total": 11875,
+    "Q6": 12674.05701843242,
+    "blocks_profile": {
+      "CamSpec_PR4": 10542.002976414311,
+      "lowTT": 24.024513511571286,
+      "lowEE": 395.7739324670597,
+      "ThreeXTwoACTPlanck": 72.53998018120758,
+      "DESI": 9.870617191576939,
+      "SN": 1629.844998666695
+    },
+    "H0": 67.64604597346064,
+    "rd_Mpc": 147.43210573371948,
+    "S8": 0.8305404669051056,
+    "sigma8": 0.8156163876170955,
+    "background_consistency": {
+      "H0_python": 67.64604597326415,
+      "H0_class": 67.64604597346064,
+      "max_rel_H_diff_z0_to_100": 4.120993294261213e-09
+    },
+    "cmb_prior_Q": 0.3567791485803351,
+    "cmb_nuisance": {
+      "use_fg_residual_model": 0,
+      "cal0": 1,
+      "cal2": 1,
+      "amp_100": 0,
+      "n_100": 1,
+      "A_planck": 1.0009116945541665,
+      "calTE": 0.9963730512785633,
+      "calEE": 0.9969628687106823,
+      "amp_143": 18.017588709211772,
+      "amp_217": 11.855644459063479,
+      "amp_143x217": 8.775380753072834,
+      "n_143": 1.0210990508794722,
+      "n_217": 1.4762477102126552,
+      "n_143x217": 1.6288912551134196
+    },
+    "lensing_nuisance": {
+      "b_Blue_ACT": 1.550643574720909,
+      "log10SN_Blue_ACT": -7.186676405666299,
+      "s_Blue_ACT": 0.45386265928691527,
+      "Blue_ACT_pca_0": -0.20944355813279192,
+      "Blue_ACT_pca_1": -0.1590848480816518,
+      "Blue_ACT_pca_2": -0.014818568835678697,
+      "Blue_ACT_shift_cleft_cb2": 0.9968061442022823,
+      "Blue_ACT_shift_cleft_cbs": 0.20726165086258608,
+      "b_Green_ACT": 2.320542037591331,
+      "log10SN_Green_ACT": -6.798006423862502,
+      "s_Green_ACT": 0.6687334399705309,
+      "Green_ACT_pca_0": -0.054056649341050866,
+      "Green_ACT_pca_1": -0.013613816078408059,
+      "Green_ACT_pca_2": -0.06715199500417443,
+      "Green_ACT_pca_3": 0.04109096764830189,
+      "Green_ACT_pca_4": -0.09193707837776621,
+      "Green_ACT_shift_cleft_cb2": 0.26948415639529233,
+      "Green_ACT_shift_cleft_cbs": 0.28749015090753016,
+      "b_Blue_Planck": 1.5117928833457168,
+      "log10SN_Blue_Planck": -7.1369684851250454,
+      "s_Blue_Planck": 0.45451694990199365,
+      "Blue_Planck_pca_0": -0.36238268324490175,
+      "Blue_Planck_pca_1": -0.1527413442789658,
+      "Blue_Planck_pca_2": -0.026142737503010896,
+      "Blue_Planck_shift_cleft_cb2": 1.047157970588616,
+      "Blue_Planck_shift_cleft_cbs": 0.26555366282343934,
+      "b_Green_Planck": 2.2798246442539423,
+      "log10SN_Green_Planck": -6.809630397255919,
+      "s_Green_Planck": 0.6620078040427466,
+      "Green_Planck_pca_0": 0.1555658672204681,
+      "Green_Planck_pca_1": -0.08793650590735189,
+      "Green_Planck_pca_2": -0.07790774123114111,
+      "Green_Planck_pca_3": -0.015328918037374073,
+      "Green_Planck_pca_4": -0.07837718266542251,
+      "Green_Planck_shift_cleft_cb2": 0.20308109194378735,
+      "Green_Planck_shift_cleft_cbs": 0.32717278169467867
+    },
+    "elapsed_s": 756.1,
+    "blocks_marginal": {
+      "CamSpec_PR4": 10542.002976414311,
+      "lowTT": 24.024513511571286,
+      "lowEE": 395.7739324670597,
+      "ThreeXTwoACTPlanck": 121.67389535873772,
+      "DESI": 9.870617191576939,
+      "SN": 1629.844998666695
+    },
+    "Q6_marginal": 12723.19093360995,
+    "marginal_se": 0.13467357469735017,
+    "marginal_replicas": [
+      {
+        "seed": 611211,
+        "logZ": -60.827177597151405,
+        "stages": 30
+      },
+      {
+        "seed": 611212,
+        "logZ": -60.89949243199982,
+        "stages": 31
+      },
+      {
+        "seed": 611213,
+        "logZ": -60.66582327764013,
+        "stages": 30
+      },
+      {
+        "seed": 611214,
+        "logZ": -60.98293038026896,
+        "stages": 30
+      }
+    ]
+  },
+  "Flat_LCDM_k6": {
+    "label": "Flat_LCDM_k6",
+    "k_params": 6,
+    "precision": "locked",
+    "counts": {
+      "CamSpec_PR4": 9915,
+      "lowTT": 28,
+      "lowEE": 28,
+      "ThreeXTwoACTPlanck": 71,
+      "DESI": 13,
+      "SN": 1820
+    },
+    "N_total": 11875,
+    "Q6": 12686.720207970839,
+    "blocks_profile": {
+      "CamSpec_PR4": 10545.828369625962,
+      "lowTT": 23.00810102752638,
+      "lowEE": 397.34834205043785,
+      "ThreeXTwoACTPlanck": 72.71340801511928,
+      "DESI": 13.284962680494507,
+      "SN": 1634.5370245712988
+    },
+    "H0": 68.09300000000668,
+    "rd_Mpc": 147.73651333460344,
+    "S8": 0.8149509436844682,
+    "sigma8": 0.8098060206738106,
+    "background_consistency": null,
+    "cmb_prior_Q": 1.3154063554267208,
+    "cmb_nuisance": {
+      "use_fg_residual_model": 0,
+      "cal0": 1,
+      "cal2": 1,
+      "amp_100": 0,
+      "n_100": 1,
+      "A_planck": 1.002707538352352,
+      "calTE": 0.9968173299644202,
+      "calEE": 0.9979704620929929,
+      "amp_143": 17.49893793810124,
+      "amp_217": 11.327178229033498,
+      "amp_143x217": 8.228141613151845,
+      "n_143": 1.0448820353006019,
+      "n_217": 1.5618867446571705,
+      "n_143x217": 1.7535701400372745
+    },
+    "lensing_nuisance": {
+      "b_Blue_ACT": 1.583661450008554,
+      "log10SN_Blue_ACT": -7.18246287595221,
+      "s_Blue_ACT": 0.45384725284691735,
+      "Blue_ACT_pca_0": -0.17807444831378488,
+      "Blue_ACT_pca_1": -0.16043421760257534,
+      "Blue_ACT_pca_2": -0.013670565114783234,
+      "Blue_ACT_shift_cleft_cb2": 1.0154757404382726,
+      "Blue_ACT_shift_cleft_cbs": 0.19615176585145844,
+      "b_Green_ACT": 2.3615714838742456,
+      "log10SN_Green_ACT": -6.806802940634308,
+      "s_Green_ACT": 0.6722002889474042,
+      "Green_ACT_pca_0": -0.13882583182517924,
+      "Green_ACT_pca_1": 0.006835141646861831,
+      "Green_ACT_pca_2": -0.07178011291329855,
+      "Green_ACT_pca_3": 0.047217783724901596,
+      "Green_ACT_pca_4": -0.09394356922426986,
+      "Green_ACT_shift_cleft_cb2": 0.3084318685278676,
+      "Green_ACT_shift_cleft_cbs": 0.2580448725344309,
+      "b_Blue_Planck": 1.545829589980733,
+      "log10SN_Blue_Planck": -7.137194375461022,
+      "s_Blue_Planck": 0.45448039924776207,
+      "Blue_Planck_pca_0": -0.32651147165798433,
+      "Blue_Planck_pca_1": -0.15542028324009063,
+      "Blue_Planck_pca_2": -0.02387132072798724,
+      "Blue_Planck_shift_cleft_cb2": 1.065174917443394,
+      "Blue_Planck_shift_cleft_cbs": 0.24691823020325382,
+      "b_Green_Planck": 2.3179272693376975,
+      "log10SN_Green_Planck": -6.812924973695591,
+      "s_Green_Planck": 0.6674087772367067,
+      "Green_Planck_pca_0": 0.05354053001260911,
+      "Green_Planck_pca_1": -0.04747990909497063,
+      "Green_Planck_pca_2": -0.07952212826344454,
+      "Green_Planck_pca_3": -0.005012543253586785,
+      "Green_Planck_pca_4": -0.08044562315616388,
+      "Green_Planck_shift_cleft_cb2": 0.2641841634495684,
+      "Green_Planck_shift_cleft_cbs": 0.2832002744552466
+    },
+    "elapsed_s": 497.0,
+    "blocks_marginal": {
+      "CamSpec_PR4": 10545.828369625962,
+      "lowTT": 23.00810102752638,
+      "lowEE": 397.34834205043785,
+      "ThreeXTwoACTPlanck": 122.44413976724684,
+      "DESI": 13.284962680494507,
+      "SN": 1634.5370245712988
+    },
+    "Q6_marginal": 12736.450939722967,
+    "marginal_se": 0.07454315391658152,
+    "marginal_replicas": [
+      {
+        "seed": 611211,
+        "logZ": -61.145194827366595,
+        "stages": 30
+      },
+      {
+        "seed": 611212,
+        "logZ": -61.2669745651521,
+        "stages": 30
+      },
+      {
+        "seed": 611213,
+        "logZ": -61.17917287846659,
+        "stages": 30
+      },
+      {
+        "seed": 611214,
+        "logZ": -61.305262522250075,
+        "stages": 30
+      }
+    ]
+  },
+  "dQ6": -12.66318953841801,
+  "raw_dBIC6": -22.04538016732085,
+  "dQ6_marginal": -13.260006113016061,
+  "raw_dBIC6_marginal": -22.6421967419189
+}

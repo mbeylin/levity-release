@@ -164,6 +164,7 @@ function convertInline(text) {
         stash.push(`\\href{https://arxiv.org/abs/${arxivId}}{\\texttt{${escapeLatexText(raw)}}}`);
       } else {
         const breakable = escapeLatexText(raw)
+          .replace(/--/g, "-{}-")
           .replace(/\\_/g, "\\_\\allowbreak{}")
           .replace(/\./g, ".\\allowbreak{}");
         stash.push(`{\\small\\texttt{${breakable}}}`);

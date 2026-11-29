@@ -197,6 +197,8 @@ def _integrate_scalefree_bg(model, pars, sig_sp, wm_tot, D_lcdm0, live_D_spline=
         N_sub=N_sub, p_src_sub=rows_sub[:, 17].copy(),
         q_bg_sub=rows_sub[:, 2].copy(), q_N_sub=rows_sub[:, 18].copy(),
         W_F_sub=rows_sub[:, 19].copy(), dlnRF_sub=dlnRF_phys_dN_sub.copy(),
+        M_F_sub=M_fine[::2].copy(), RF_comov_sub=RF_comov_fine[::2].copy(),
+        D_lcdm0=float(D_lcdm0),
     )
 
 
@@ -247,12 +249,15 @@ def build_native(folder, model, pars, live_D_spline=None, causal_pert=True, disa
     pF_tau_p = pF_N_sub(N, 1) * h
     delta_M = p['m2_ref'] * W / (3.0 * h)
     phi_arr = -delta_M * p['inv_cap']
+    M_F_full = CubicSpline(p['N_sub'], p['M_F_sub'])(N)
+    RF_comov_full = CubicSpline(p['N_sub'], p['RF_comov_sub'])(N)
     np.savez(
         folder / 'background.npz',
         N=N, H=H, hc=h, hcp=hp, U=P_val, Up=Pp_tau, W=W, Wp=Wp,
         rho=rho, p=pr, q_bg=q_bg, q_N=q_N, W_F=W_F, P_causal=P_val, p_filter=p_src, pF_tau_p=pF_tau_p,
         nu=nu, s=s_val, dp_ddelta=dp_dd, Om=Om, D=D, Dp=Dp,
-        delta_M=delta_M, phi=phi_arr,
+        delta_M=delta_M, phi=phi_arr, M_F=M_F_full, RF_comov=RF_comov_full,
+        D_lcdm0=np.array([p['D_lcdm0']], dtype=np.float64),
     )
 
     N_half = np.linspace(N[0], 0.0, 2 * (len(N) - 1) + 1)

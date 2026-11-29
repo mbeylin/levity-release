@@ -1,0 +1,133 @@
+{
+  "release_version": "v3.1",
+  "authoritative_six_block_counts": {
+    "CamSpec_PR4": 9915,
+    "lowTT": 28,
+    "lowEE": 28,
+    "ThreeXTwoACTPlanck": 71,
+    "DESI": 13,
+    "SN": 1820,
+    "N_total": 11875,
+    "ln_N": 9.382190224735933
+  },
+  "neutrino_prescription": {
+    "description": "Three degenerate 0.02 eV massive neutrinos matching thermal.npz and seeds/grid.json to ~1e-12 (exact N_eff = 3.04400, sum m_nu = 0.06 eV)",
+    "N_ur": 0,
+    "N_ncdm": 1,
+    "deg_ncdm": 3,
+    "m_ncdm": 0.02,
+    "T_ncdm": 0.7164863646133482,
+    "T_cmb": 2.7255,
+    "N_eff_exact": 3.044
+  },
+  "table7_locked_endpoints": {
+    "Cosmic_Levity_k5": {
+      "k_params": 5,
+      "model": "K5_Weyl3_Atom_Walther",
+      "sf_mode": 12,
+      "kappa": 1.0,
+      "weyl_weight": 3.0,
+      "c_E": 0.25,
+      "alpha_D": 0.5,
+      "physical": {
+        "wb": 0.022199379768485725,
+        "wc": 0.11950549893607956,
+        "logA": 3.0369722402197827,
+        "ns": 0.9630034134846446,
+        "tau": 0.05205475493802348
+      }
+    },
+    "Flat_LCDM_k6": {
+      "k_params": 6,
+      "model": "LCDM",
+      "physical": {
+        "wb": 0.02230581,
+        "wc": 0.11792241,
+        "logA": 3.05276050,
+        "ns": 0.96676915,
+        "tau": 0.05970264,
+        "h": 0.68093
+      }
+    }
+  },
+  "locked_class_precision": {
+    "hubble_evolution": "no",
+    "gauge": "synchronous",
+    "YHe": "BBN",
+    "recombination": "HyRec",
+    "non linear": "halofit",
+    "output": "tCl,pCl,lCl,mPk,dTk",
+    "l_max_scalars": 3000,
+    "lensing": "yes",
+    "write background": "yes",
+    "write thermodynamics": "yes",
+    "headers": "yes",
+    "write warnings": "yes",
+    "overwrite_root": "yes",
+    "background_Nloga": 96000,
+    "a_ini_over_a_today_default": 1e-09,
+    "tol_background_integration": 1e-12,
+    "tol_thermo_integration": 3e-09,
+    "tol_perturbations_integration": 2e-07,
+    "perturbations_sampling_stepsize": 0.01,
+    "perturbations_integration_stepsize": 0.125,
+    "k_step_super": 0.001,
+    "k_step_sub": 0.01,
+    "l_logstep": 1.0001,
+    "l_linstep": 12,
+    "q_linstep": 0.049,
+    "q_logstep_spline": 85.0,
+    "q_logstep_trapzd": 10.0,
+    "k_per_decade_for_pk": 270,
+    "P_k_max_1/Mpc": 10.2,
+    "transfer_neglect_late_source": 400.5,
+    "z_pk": "0.00000,0.08000,0.16000,0.24000,0.32000,0.38000,0.40000,0.48000,0.51000,0.56000,0.61000,0.64000,0.69800,0.72000,0.80000,0.85000,0.88000,0.96000,1.04000,1.12000,1.20000,1.28000,1.36000,1.44000,1.48000,1.52000,1.60000,1.68000,1.76000,1.84000,1.92000,2.00000,2.08000,2.16000,2.24000,2.32000,2.33000,2.40000,2.48000,2.56000,2.64000,2.72000,2.80000,2.88000,2.96000,3.04000,3.12000,3.20000"
+  },
+  "table5_mg_precision": {
+    "gauge": "synchronous",
+    "YHe": "BBN",
+    "output": "mTk,vTk,mPk",
+    "z_pk": "0.0,0.5,1.0,2.0",
+    "P_k_max_1/Mpc": 1.0,
+    "k_per_decade_for_pk": 60,
+    "k_step_super": 0.005,
+    "k_step_sub": 0.02,
+    "tol_perturbations_integration": 1e-06,
+    "tol_background_integration": 1e-10,
+    "background_Nloga": 24000,
+    "write background": "yes",
+    "write parameters": "no"
+  },
+  "nuisance_accounting": {
+    "cmb_profiled_params": [
+      "A_planck", "calTE", "calEE",
+      "amp_143", "amp_217", "amp_143x217",
+      "n_143", "n_217", "n_143x217"
+    ],
+    "cmb_gaussian_priors": {
+      "A_planck": [1.0, 0.0025],
+      "calTE": [1.0, 0.01],
+      "calEE": [1.0, 0.01]
+    },
+    "lensing_3x2pt_smc_seeds": [611211, 611212, 611213, 611214],
+    "lensing_3x2pt_smc_particles": 2048,
+    "sn_MB_marginalization": "exact analytic Gaussian marginalization over uninformative flat M_B offset"
+  },
+  "bundled_dataset_sha256": {
+    "data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+    "data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+    "data/des_dovekie/DES-Dovekie_HD.csv": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf",
+    "data/des_dovekie/STAT+SYS.npz": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b",
+    "data/pantheon_plus/Pantheon+SH0ES.dat": "1cb0fc379ef066afdc2ffd1857681cc4780245775198cf8",
+    "data/pantheon_plus/Pantheon+SH0ES_STAT+SYS.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+    "data/union3/union3_lcparam_full.txt": "a840fe71c606bda11b9964041e614ad330d2ee8cad289e4c",
+    "data/union3/union3_mag_covmat.txt": "64c79abd24bf5154bc1e38ad0c031e31dd6247cdcc5ca930829698169809a146",
+    "native_class/seeds/thermal.npz": "f4018d4c743f8aac24ed9d7bc9d0888c817fef92fb18a4c3c72f6872e6af1adc"
+  },
+  "external_public_archives": {
+    "planck_camspec_pr4": "cobaya-install planck_NPIPE_highl_CamSpec.TTTEEE",
+    "planck_lowl_tt_ee": "cobaya-install planck_2018_lowl.TT planck_2018_lowl.EE",
+    "act_planck_unwise_3x2pt": "git clone https://github.com/ACTCollaboration/unWISExLens_lklh.git (Farren et al. 2025, arXiv:2409.02109)",
+    "healpix_pixel_window": "pixel_window_n2048.fits (standard HEALPix data package)"
+  }
+}

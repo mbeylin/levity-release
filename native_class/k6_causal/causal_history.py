@@ -68,9 +68,11 @@ def _classy_sigma_cold_cached(wb_r, wc_r, logA_r, ns_r, tau_r, h_r, kmax, kpd):
         'n_s': float(ns_r),
         'tau_reio': float(tau_r),
         'YHe': 'BBN',
-        'N_ur': 2.0328,
+        'T_cmb': 2.7255,
+        'N_ur': 0,
         'N_ncdm': 1,
-        'm_ncdm': 0.06,
+        'deg_ncdm': 3,
+        'm_ncdm': 0.02,
         'T_ncdm': (4.0 / 11.0) ** (1.0 / 3.0) * (3.044 / 3.0) ** 0.25,
     })
     cosmo.compute()
@@ -89,11 +91,12 @@ def _classy_sigma_cold_cached(wb_r, wc_r, logA_r, ns_r, tau_r, h_r, kmax, kpd):
     rho_m0 = RHO_CRIT100_MSUN_MPC3 * wm_tot
     Delta2 = (_K_GRID_COLD ** 3) * pk_all / (2.0 * np.pi * np.pi)
     lnsig = np.empty_like(_LNM_GRID_COLD)
+    _trapz = getattr(np, 'trapezoid', None) or getattr(np, 'trapz')
     for idx, lnM in enumerate(_LNM_GRID_COLD):
         R = (3.0 * np.exp(lnM) / (4.0 * np.pi * rho_m0)) ** (1.0 / 3.0)
         y = _K_GRID_COLD * R
         W = np.where(y < 1e-3, 1.0 - 0.1 * y * y, 3.0 * (np.sin(y) - y * np.cos(y)) / (y ** 3))
-        lnsig[idx] = 0.5 * np.log(max(1e-30, float(np.trapezoid(Delta2 * W * W, _LNK_GRID_COLD))))
+        lnsig[idx] = 0.5 * np.log(max(1e-30, float(_trapz(Delta2 * W * W, _LNK_GRID_COLD))))
     return tuple(lnsig.tolist()), wm_tot, z_re
 
 

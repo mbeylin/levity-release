@@ -1,18 +1,21 @@
 #include "rt.h"
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #define U100 (100./299792.458)
 static double pars[11],*coeff,*force,rtbias;
+static pthread_once_t rt_table_once = PTHREAD_ONCE_INIT;
+static void rt_table_init(void){
+    FILE *f=fopen(getenv("RT_BIND_TABLE"),"rb");if(!f||fread(pars,8,11,f)!=11)abort();
+    size_t n=(size_t)pars[0];coeff=(double*)calloc(n*24,8);force=(double*)calloc((2*n+1)*2,8);
+    if(!coeff||!force||fread(coeff,8,n*24,f)!=n*24||fread(force,8,(2*n+1)*2,f)!=(2*n+1)*2)abort();
+    fclose(f);rtbias=getenv("RT_BIND_BIAS")?atof(getenv("RT_BIND_BIAS")):0;
+}
 typedef struct {double v[6],pn,w,wn;} Track;
 static Track track(double a){
     int j;
-    if (!coeff){
-        FILE *f=fopen(getenv("RT_BIND_TABLE"),"rb");if(!f||fread(pars,8,11,f)!=11)abort();
-        size_t n=(size_t)pars[0];coeff=(double*)calloc(n*24,8);force=(double*)calloc((2*n+1)*2,8);
-        if(!coeff||!force||fread(coeff,8,n*24,f)!=n*24||fread(force,8,(2*n+1)*2,f)!=(2*n+1)*2)abort();
-        fclose(f);rtbias=getenv("RT_BIND_BIAS")?atof(getenv("RT_BIND_BIAS")):0;
-    }
+    pthread_once(&rt_table_once, rt_table_init);
     int n=(int)pars[0];double step=pars[2],x=(log(a)-pars[1])/step;Track r={0};
     if(x>=0){
         int i=(int)fmin(floor(x),n-1);double h=fmin(1.,x-i)*step;const double *c=coeff+i*24;

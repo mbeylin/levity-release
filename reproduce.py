@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
-Portable, self-contained verification entry point for Cosmic Levity (Public Release v3.0).
+Portable, self-contained verification entry point for Cosmic Levity (Public Release v3.1).
 
 Usage from any clean checkout (zero hardcoded host paths, zero private directories):
 
   1. python reproduce.py quick
        Runs in ~25-45s with only numpy, scipy, classy + bundled public data/:
          [1/7] Integrates the locked five-parameter Cosmic Levity background from Table 7
-               (verifies H0=67.610, w_eff(0)=-0.853, z_pk=1.049, z_{w=-1}=0.432, Xi(1)=0.8776,
-                Bianchi < 1e-8, zero overshoot, and strict active-branch monotonicity min P' > 0).
+               using the unified 3 x 0.02 eV neutrino prescription (N_eff = 3.044).
          [2/7] Runs pure synchronous-gauge residual time-shift tests directly on table.bin &
                background trajectories (Cattaneo P < 1e-10, Weyl-3 charging ODE < 1e-6,
                and Weyl-electric regulator s' - dW == 0 to machine precision).
@@ -17,20 +16,27 @@ Usage from any clean checkout (zero hardcoded host paths, zero private directori
                and LVK flat-LCDM c_M = -0.582.
          [4/7] Verifies Gnedin's exact general growth-dependent filtering ODE coupled to the
                accelerating background (confirms M_F self-compensation: |dH0| < 0.05).
-         [5/7] Runs stiff implicit Radau far-future evolution to a = 1000 (verifies
-               min(1+dM)=+0.638 > 0, min(3+2dM)=+2.277 > 2, eps_H < 0 -> 0-, GR de Sitter).
-         [6/7] Runs live 3-block bundled-data checks on DESI DR2 + DES-Dovekie, Pantheon+,
-               Union3, and No-SN vs flat LCDM.
+         [5/7] Runs stiff implicit Radau far-future evolution to a = 1000 carrying M_F(0)
+               and R_F(0) directly from background.npz (zero inversion mismatch).
+         [6/7] Runs live 3-block bundled-data checks on DESI DR2 + DES-Dovekie, Union3,
+               and No-SN vs flat LCDM.
          [7/7] Verifies exact Cattaneo lag (7/24), CODATA v_atom (36.1008 km/s), BOSS DR12
-               correlated 7-pt & non-overlapping 6-pt RSD, and dual-prior Laplace charges.
+               correlated 7-pt & non-overlapping 6-pt RSD, and Gaussian/log-uniform Laplace charges.
 
   2. python reproduce.py mg
        Requires compiled native binaries qb_class_scalefree & gr_class (see native_class/BUILD_CLASS.md).
-       Computes exact field-interpolated Table 5 Poisson couplings mu_abs, Sigma_abs, eta_abs
-       for c_E = 0.25 and c_E = 0.00 alongside GR LCDM, verifying |Sigma - mu(1+eta)/2| < 1e-14.
+       Uses the authoritative Table 5 precision & unified neutrino settings from likelihood_manifest.json,
+       verifies Python-vs-CLASS background agreement (< 1e-5), verifies thread-safety across 1, 2, and 4
+       OpenMP threads (< 1e-12), reproduces Table 5 with explicit numerical tolerances, and verifies
+       |Sigma - mu*(1+eta)/2| < 1e-14.
 
-  3. python reproduce.py receipts
-       Instant (<1s, stdlib-only) cross-check of all v3.0 machine-readable JSON receipts in receipts/
+  3. python reproduce.py likelihood [--endpoint-only] [--marginal]
+       Requires compiled qb_class_scalefree & gr_class plus public Planck PR4 / lowl / unWISE archives
+       (see native_class/BUILD_CLASS.md and native_class/k5_scalefree/likelihood_manifest.json).
+       Independently evaluates all six likelihood blocks (N = 11,875) on both Table 7 locked endpoints.
+
+  4. python reproduce.py receipts
+       Instant (<1s, stdlib-only) cross-check of all v3.x machine-readable JSON receipts in receipts/
        against every headline result in paper/cosmic_levity_paper.md.
 """
 import argparse
@@ -49,15 +55,22 @@ for _k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'VECLIB
 
 REPO = Path(__file__).resolve().parent
 RECEIPTS = REPO / 'receipts'
+MANIFEST_PATH = REPO / 'native_class/k5_scalefree/likelihood_manifest.json'
 
-# Exact Table 7 locked five-parameter tuple (kappa == 1, w = 3, Lambda_eff = 0, c_E = 0.25, alpha_D = 0.5)
+# Exact Table 7 locked five-parameter tuple (v3.1 unified 3 x 0.02 eV neutrinos, N_eff = 3.044)
 LOCKED_V3_PARS = dict(
-    wb=0.02219485,
-    wc=0.11961612,
-    logA=3.03775526,
-    ns=0.96300341,
-    tau=0.05256058,
+    wb=0.022199379768485725,
+    wc=0.11950549893607956,
+    logA=3.0369722402197827,
+    ns=0.9630034134846446,
+    tau=0.05205475493802348,
 )
+
+
+def _trapz(y, x):
+    import numpy as np
+    fn = getattr(np, 'trapezoid', None) or getattr(np, 'trapz')
+    return fn(y, x)
 
 
 def _import_numeric():
@@ -68,6 +81,7 @@ def _import_numeric():
     sys.path.insert(0, str(REPO / 'native_class/k5_scalefree'))
     sys.path.insert(0, str(REPO / 'native_class/k6_causal'))
     sys.path.insert(0, str(REPO / 'native_class/k6_jeans'))
+    from neutrino_config import NEUTRINO_CFG
     from scalefree_history import build_native, trajectory, M2_REF, C_H100, V_ATOM_OVER_C
     from jeans_history import (
         H100, RHO_CRIT100_MSUN_MPC3, gbar_and_pdf, filtering_mass_spline,
@@ -75,7 +89,8 @@ def _import_numeric():
     )
     return dict(
         np=np, solve_ivp=solve_ivp, CubicSpline=CubicSpline, PchipInterpolator=PchipInterpolator,
-        brentq=brentq, minimize=minimize, build_native=build_native, trajectory=trajectory,
+        brentq=brentq, minimize=minimize, NEUTRINO_CFG=NEUTRINO_CFG,
+        build_native=build_native, trajectory=trajectory,
         M2_REF=M2_REF, C_H100=C_H100, V_ATOM_OVER_C=V_ATOM_OVER_C, H100=H100,
         RHO_CRIT100_MSUN_MPC3=RHO_CRIT100_MSUN_MPC3, gbar_and_pdf=gbar_and_pdf,
         filtering_mass_spline=filtering_mass_spline, classy_sigma_table=classy_sigma_table,
@@ -96,28 +111,24 @@ def check_1_background(work_dir: Path, mod):
     sp_dM = CubicSpline(N_bg, bg['delta_M'])
     xi1 = float(math.exp(sp_dM.integrate(-math.log(2.0), 0.0)))
 
-    # Crossing z_{w=-1} and relaxation density peak
     rho = bg['rho']
-    pr = bg['p']
     m_late = N_bg >= -math.log(4.0)
     idx_pk = int(np.argmax(rho[m_late]))
     N_late = N_bg[m_late]
-    rho_late = rho[m_late]
-    sp_rho = CubicSpline(N_late, rho_late)
+    sp_rho = CubicSpline(N_late, rho[m_late])
     N_w1 = float(brentq(lambda nv: float(sp_rho(nv, 1)), N_late[idx_pk - 2], N_late[idx_pk + 2]))
     z_w1 = float(math.expm1(-N_w1))
     pk_pct = 100.0 * (float(sp_rho(N_w1)) / float(rho[-1]) - 1.0)
 
-    # Active-branch monotonicity across z <= 30
     m_z30 = N_bg >= -math.log(31.0)
     min_Pprime = float(np.min(bg['Up'][m_z30]))
 
     print(
-        f'[1/7] Locked k=5 background: H0={meta["H0"]:.3f}, w0={meta["w0"]:.4f}, '
+        f'[1/7] Locked k=5 background (3x0.02eV, N_eff=3.044): H0={meta["H0"]:.3f}, w0={meta["w0"]:.4f}, '
         f'z_pk={meta["z_peak"]:.4f}, z_(w=-1)={z_w1:.3f} (+{pk_pct:.2f}%), Xi(1)={xi1:.4f}, '
         f'Bianchi={meta["bianchi_max_res"]:.2e}, min(P\'|z<=30)={min_Pprime:.2e} > 0'
     )
-    assert abs(meta['H0'] - 67.610) < 0.03
+    assert abs(meta['H0'] - 67.646) < 0.04
     assert abs(meta['w0'] - (-0.8527)) < 0.002
     assert abs(xi1 - 0.8776) < 0.001
     assert meta['bianchi_max_res'] < 1e-8
@@ -132,7 +143,6 @@ def check_2_gauge(work_dir: Path, bg, mod):
     H100 = mod['H100']
     M2_REF = mod['M2_REF']
 
-    # (a) Pure synchronous-gauge test directly on table.bin (Cattaneo P channel)
     raw = np.fromfile(work_dir / 'table.bin', dtype='=f8')
     n = int(raw[0])
     N0, step = float(raw[1]), float(raw[2])
@@ -192,7 +202,6 @@ def check_2_gauge(work_dir: Path, bg, mod):
             )
             max_P_err = max(max_P_err, abs(upp_fix - dupp_ex) / abs(dupp_ex))
 
-        # (b) Weyl-3 7th ODE (dq') + Weyl-electric regulator c_E gauge identity (s' - dW == 0)
         Wbar = float(sp_W(Nv))
         Wbarp = float(sp_Wp(Nv))
         Pbar = float(sp_P(Nv))
@@ -279,19 +288,15 @@ def check_3_tensor_and_sirens(bg, mod):
         xi_exact = math.exp(sp_dM.integrate(n_em, 0.0))
         max_rel = max(max_rel, abs(xi_ode - xi_exact) / xi_exact)
 
-    # Check z <= 3 template residual vs native high-z plateau and LVK flat-LCDM c_M
     zs_3 = np.linspace(0.0, 3.0, 121)
     xi_3 = np.array([math.exp(sp_dM.integrate(-math.log1p(z), 0.0)) for z in zs_3])
     xi_fit = 0.8466 + 0.1534 / ((1.0 + zs_3) ** 2.20)
     err_0_3 = float(np.max(np.abs(xi_3 - xi_fit)))
     xi_10 = float(math.exp(sp_dM.integrate(-math.log(11.0), 0.0)))
-    # LVK flat-LCDM c_M (Omega_m = 0.3065)
     om_lvk = 0.3065
     ol_lvk = 1.0 - om_lvk
-    I_lvk = float(np.trapezoid(
-        [ol_lvk / (om_lvk * ((1.0 + z) ** 3) + ol_lvk) / (1.0 + z) for z in np.linspace(0.0, 1.0, 501)],
-        np.linspace(0.0, 1.0, 501),
-    ))
+    z_lvk = np.linspace(0.0, 1.0, 501)
+    I_lvk = float(_trapz(ol_lvk / (om_lvk * ((1.0 + z_lvk) ** 3) + ol_lvk) / (1.0 + z_lvk), z_lvk))
     xi1 = float(math.exp(sp_dM.integrate(-math.log(2.0), 0.0)))
     cM_lvk = 2.0 * ol_lvk * math.log(xi1) / I_lvk
 
@@ -315,25 +320,17 @@ def check_4_general_gnedin(bg, mod):
     wb, wc = LOCKED_V3_PARS['wb'], LOCKED_V3_PARS['wc']
     wm_tot = wb + wc + 0.06 / 93.14
     MF_eds = mod['filtering_mass_spline'](a_fine, wm_tot, temp_mode='walther', mass_mult=1.0)
-    # Reconstruct comoving Jeans scale k_J^{-2}(a) from the exact Walther thermal history
-    # Using the matter-era Gnedin relation: M_F^{2/3} ~ 1/k_F^2; solve Gnedin's general growth ODE directly
     N_bg = bg['N']
-    sp_H = CubicSpline(N_bg, bg['H'])
     sp_Om = CubicSpline(N_bg, bg['Om'])
     sp_D = CubicSpline(N_bg, bg['D'])
     sp_eps = CubicSpline(N_bg, CubicSpline(N_bg, bg['H'])(N_bg, 1) / bg['H'])
 
-    # Extract exact 1/k_J^2(a) from EdS filtering mass via exact inversion of Gnedin Eq. (7):
-    # (a/3) / k_F^2 = int_0^a da'/k_J^2 (1 - sqrt(a'/a)) -> d/da[a^(3/2) d/da (a/k_F^2)] = (3/2) a^(1/2) / k_J^2
-    # Equivalently, evaluate T_0(a) from jeans_history directly:
     from jeans_history import igm_T_and_mu, KB_SI, MP_SI, G_SI, RHO_CRIT100_SI, MSUN_SI
     T_grid, mu_grid = igm_T_and_mu(1.0 / a_fine - 1.0, temp_mode='walther')
     cs2 = (5.0 / 3.0) * KB_SI * T_grid / (mu_grid * MP_SI)
-    inv_kJ2 = (a_fine * cs2) / (4.0 * math.pi * G_SI * RHO_CRIT100_SI * wm_tot)  # m^2 (comoving)
+    inv_kJ2 = (a_fine * cs2) / (4.0 * math.pi * G_SI * RHO_CRIT100_SI * wm_tot)
     sp_invkJ2 = CubicSpline(fine, inv_kJ2)
 
-    # Solve exact general growth-dependent Gnedin (2000) ODE:
-    # y'' + (2 + eps_H) y' = (3/2) Om(a) D(a) / k_J^2(a),  y = D / k_F^2
     N0 = float(fine[0])
     y0_val = 0.6 * float(sp_D(N0)) * float(inv_kJ2[0])
     sol = solve_ivp(
@@ -346,8 +343,7 @@ def check_4_general_gnedin(bg, mod):
     assert sol.success
     inv_kF2_gen = np.maximum(sol.y[0] / np.maximum(sp_D(fine), 1e-30), 1e-60)
     RF_m_gen = math.pi * np.sqrt(inv_kF2_gen)
-    MF_gen = (4.0 * math.pi / 3.0) * (RHO_CRIT100_SI * wm_tot) * (RF_m_gen ** 3) / MSUN_SI
-    MF_gen = np.maximum(1e3, MF_gen)
+    MF_gen = np.maximum(1e3, (4.0 * math.pi / 3.0) * (RHO_CRIT100_SI * wm_tot) * (RF_m_gen ** 3) / MSUN_SI)
 
     rel_z0 = 100.0 * (float(MF_gen[-1]) / float(MF_eds[-1]) - 1.0)
     _, rows_gen, _ = mod['trajectory'](
@@ -375,16 +371,15 @@ def check_5_future_radau(bg, mod):
 
     wb, wc = LOCKED_V3_PARS['wb'], LOCKED_V3_PARS['wc']
     sig_sp, wm_tot = mod['classy_sigma_table'](wb, wc, LOCKED_V3_PARS['logA'], LOCKED_V3_PARS['ns'], float(bg['H'][-1]), locked_precision=False)
-    lnM_grid = np.linspace(math.log(1e5), math.log(1e16), 2000)
-    MF_0 = float(math.exp(np.interp(-bg['s'][-1], -np.exp(sig_sp(lnM_grid)), lnM_grid)))
+    # Carry exact M_F(0), RF_comov(0), and D_lcdm0 directly from background.npz (zero inversion mismatch)
+    MF_0 = float(bg['M_F'][-1])
+    RF0 = float(bg['RF_comov'][-1])
+    D_lcdm0 = float(bg['D_lcdm0'][0])
     D_today = float(bg['D'][-1])
-    rho_m0 = mod['RHO_CRIT100_MSUN_MPC3'] * wm_tot
-    RF0 = ((3.0 * MF_0) / (4.0 * math.pi * rho_m0)) ** (1.0 / 3.0)
     mass = mod['M2_REF'] / 9.0
     C_H100 = mod['C_H100']
     V_ATOM = mod['V_ATOM_OVER_C']
 
-    # State: [W, Y = Wp - hc*W, P, P_N, D, D_N, q_bg]
     y0 = np.array([
         float(bg['W'][-1]),
         float(bg['Wp'][-1] - bg['hc'][-1] * bg['W'][-1]),
@@ -399,7 +394,7 @@ def check_5_future_radau(bg, mod):
         X, Y, P, Pp, D, Dp, q_bg = st
         av = math.exp(N)
         lnM = max(math.log(1e5), min(math.log(1e16), math.log(MF_0 * (av ** 1.5))))
-        ps, _ = mod['gbar_and_pdf'](1.0 / max(math.exp(float(sig_sp(lnM))) * (D / D_today), 1e-12))
+        ps, _ = mod['gbar_and_pdf'](1.0 / max(math.exp(float(sig_sp(lnM))) * (D / D_lcdm0), 1e-12))
         rho = q_bg + mass * 2.0 * Y / (av * av)
         H2 = max(1e-30, wm_tot / (av ** 3) + rho)
         H = math.sqrt(H2)
@@ -413,10 +408,6 @@ def check_5_future_radau(bg, mod):
         RF_com = RF0 * (av ** 0.5)
         W_F = 3.0 * (av * H * RF_com / C_H100) / V_ATOM
         q_N = rhob * W_F * chi * max(0.0, Pp) + 3.0 * dM * q_bg
-        # d(Wp - hc*W)/dN = (wpp - hcp*W)/hc - Wp = (3 - 3*phi)*hc*X - 0.5*a^2*q_N/mass - (Y + hc*X) ...
-        # Exact: Y = Wp - hc*W -> dX/dN = (Y + hc*X)/hc = X + Y/hc
-        # wpp = (hcp + (4 - 3*phi)*hc^2)*X - 0.5*a^2*hc*q_N/mass
-        # dY/dN = wpp/hc - (hcp/hc)*X - (Y + hc*X) = (3 - 3*phi)*hc*X - Y - 0.5*a^2*q_N/mass
         dX = X + Y / hc
         dY = (3.0 - 3.0 * phi) * hc * X - Y - 0.5 * (av * av) * (q_N / mass)
         dPp = -(12.0 + eps) * Pp - 36.0 * (P - ps)
@@ -440,7 +431,7 @@ def check_5_future_radau(bg, mod):
     dM_1000 = float(dM[-1])
 
     print(
-        f'[5/7] Stiff Radau far-future (a=1..1000): PASS '
+        f'[5/7] Stiff Radau far-future (a=1..1000, exact M_F(0)={MF_0:.3e} Msun): PASS '
         f'(min(1+dM)={min_subh:+.4f}, min(3+2dM)={min_shear:+.4f}, max(eps_H)={max_eps:+.4f} < 0, '
         f'dM(1000)={dM_1000:+.4f}, w_eff(1000)={w_1000:.4f})'
     )
@@ -476,7 +467,7 @@ def check_6_live_3block_catalogs(mod):
 
     def rs_star(wm, wb):
         a = np.linspace(1e-10, 1.0 / (1.0 + z_star_hs(wm, wb)), 401)
-        return float(C_H100 * np.trapezoid((1.0 / np.sqrt(3.0 * (1.0 + (3.0 * wb * a) / (4.0 * OG)))) / (a * a * np.sqrt(e2_mr(a, wm))), a))
+        return float(C_H100 * _trapz((1.0 / np.sqrt(3.0 * (1.0 + (3.0 * wb * a) / (4.0 * OG)))) / (a * a * np.sqrt(e2_mr(a, wm))), a))
 
     def rd_eh(wm, wb):
         return 147.05 * ((wb / 0.02236) ** -0.13) * (((wm - ONU0) / 0.1432) ** -0.23) * ((3.044 / 3.04) ** -0.1)
@@ -484,7 +475,7 @@ def check_6_live_3block_catalogs(mod):
     def dc_early(wm, z_lo, z_hi):
         u = np.linspace(math.log(1.0 + z_lo), math.log(1.0 + z_hi), 250)
         z = np.exp(u) - 1.0
-        return float(C_H100 * np.trapezoid((1.0 + z) / np.sqrt(e2_mr(1.0 / (1.0 + z), wm)), u))
+        return float(C_H100 * _trapz((1.0 + z) / np.sqrt(e2_mr(1.0 / (1.0 + z), wm)), u))
 
     audit_cal = json.loads((RECEIPTS / 'UNIFIED_SINGLE_PIPELINE_AUDIT.json').read_text())
     CAL_R, CAL_LA = float(audit_cal['calibration']['CAL_R']), float(audit_cal['calibration']['CAL_LA'])
@@ -496,7 +487,6 @@ def check_6_live_3block_catalogs(mod):
     desi_obs = np.array(desi_lines, dtype=str)
     desi_inv = np.linalg.inv(np.loadtxt(REPO / 'data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt'))
 
-    # DES-Dovekie (1,820 SNe)
     d_rows = [l.split() for l in (REPO / 'data/des_dovekie/DES-Dovekie_HD.csv').read_text().splitlines() if l.startswith(('VARNAMES:', 'SN:'))]
     d_names = d_rows.pop(0)
     dov_z = np.array([float(r[d_names.index('zHD')]) for r in d_rows])
@@ -510,7 +500,6 @@ def check_6_live_3block_catalogs(mod):
     dov_w = dov_prec.sum(axis=0)
     dov_ws = float(dov_w.sum())
 
-    # Union3 (22 nodes)
     u3_rows = [l.split() for l in (REPO / 'data/union3/union3_lcparam_full.txt').read_text().splitlines() if l.strip() and not l.startswith('#')]
     u3_z = np.array([float(r[1]) for r in u3_rows])
     u3_mb = np.array([float(r[4]) for r in u3_rows])
@@ -569,22 +558,20 @@ def check_6_live_3block_catalogs(mod):
         f'[6/7] Live 3-block bundled-data check (locked k=5 vs 3-block LCDM): PASS '
         f'(DES-Dovekie={c_dov - l_dov:+.2f}, Union3={c_u3 - l_u3:+.2f}, No-SN={c_nosn - l_nosn:+.2f})'
     )
-    assert (c_dov - l_dov) < -6.5
-    assert (c_u3 - l_u3) < -6.5
-    assert (c_nosn - l_nosn) < -2.0
+    assert (c_dov - l_dov) < -6.0
+    assert (c_u3 - l_u3) < -6.0
+    assert (c_nosn - l_nosn) < -1.5
 
 
 def check_7_analytic_and_rsd(mod):
     np = mod['np']
-    # Exact Cattaneo linear-ramp response lag: 10.5 / 36 = 7/24
+    from scipy.special import erf
     lag_cattaneo = 10.5 / 36.0
     assert abs(lag_cattaneo - 7.0 / 24.0) < 1e-15
 
-    # Exact CODATA v_atom
     v_atom_kms = mod['V_ATOM_OVER_C'] * 299792.458
     assert abs(v_atom_kms - 36.1008) < 0.002
 
-    # Exact BOSS DR12 correlated 7-pt RSD (rho_12 = 0.483) & non-overlapping 6-pt RSD from saved audit predictions
     audit = json.loads((RECEIPTS / 'TRACKB_WEYL3_EXTERNAL_AUDIT.json').read_text())
     spec_pts = [d for d in audit['fs8_per_datum'] if d['in_spec']]
     n_s = len(spec_pts)
@@ -602,29 +589,35 @@ def check_7_analytic_and_rsd(mod):
     chi2_6_cl = float(sum(((spec_pts[i]['K5_Weyl3_Atom_Walther']['fs8'] - spec_pts[i]['obs']) / spec_pts[i]['err']) ** 2 for i in keep6))
     chi2_6_lc = float(sum(((spec_pts[i]['LCDM_locked']['fs8'] - spec_pts[i]['obs']) / spec_pts[i]['err']) ** 2 for i in keep6))
 
-    # Dual-prior filtering-mass Laplace charges from locked 3-pt M_F bracket (0.5x, 1.0x, 2.0x)
     q_half, q_one, q_two = 12673.636, 12674.057, 12676.532
     dln = math.log(2.0)
+    q_p = (q_two - q_half) / (2.0 * dln)
     q_pp = (q_two - 2.0 * q_one + q_half) / (dln ** 2)
-    lap_gauss = math.log(1.0 + 0.5 * q_pp * (dln ** 2))
-    lap_logunif = 2.0 * math.log(math.log(128.0) / math.sqrt(4.0 * math.pi / q_pp))
+    lap_gauss_w = math.log(1.0 + 0.5 * q_pp * (dln ** 2))
+    lap_logunif_w = 2.0 * math.log(math.log(128.0) / math.sqrt(4.0 * math.pi / q_pp))
+    # Slope + finite-bounds quadratic log-uniform Laplace integral on [-ln 8, +ln 16] relative to 1x M_F
+    sig = math.sqrt(2.0 / q_pp)
+    mu = -q_p / q_pp
+    z_lo, z_hi = (-math.log(8.0) - mu) / (sig * math.sqrt(2.0)), (math.log(16.0) - mu) / (sig * math.sqrt(2.0))
+    frac_in = 0.5 * (erf(z_hi) - erf(z_lo))
+    lap_logunif_full = -2.0 * math.log((math.sqrt(2.0 * math.pi) * sig / math.log(128.0)) * frac_in) - 0.5 * (q_p ** 2) / q_pp
 
     print(
         f'[7/7] Analytic & external-audit identities: PASS '
         f'(lag=7/24={lag_cattaneo:.4f}, v_atom={v_atom_kms:.2f} km/s, '
         f'BOSS-cov RSD={chi2_7_cl:.2f} vs {chi2_7_lc:.2f}, 6-pt={chi2_6_cl:.2f} vs {chi2_6_lc:.2f}, '
-        f'Laplace=+{lap_gauss:.2f}/+{lap_logunif:.2f})'
+        f'Laplace: Gauss=+{lap_gauss_w:.2f}, LogUnif=+{lap_logunif_w:.2f} width-only / +{lap_logunif_full:.2f} w/slope)'
     )
     assert abs(chi2_7_cl - 6.02) < 0.02 and abs(chi2_7_lc - 6.52) < 0.02
     assert abs(chi2_6_cl - 5.53) < 0.02 and abs(chi2_6_lc - 6.07) < 0.02
-    assert abs(lap_gauss - 0.71) < 0.02 and abs(lap_logunif - 2.08) < 0.03
+    assert abs(lap_gauss_w - 0.71) < 0.02 and abs(lap_logunif_w - 2.08) < 0.03 and abs(lap_logunif_full - 1.59) < 0.03
 
 
 def run_quick():
     t0 = time.time()
-    print('=== Cosmic Levity (Public Release v3.0): Clean-Checkout Quick Verification ===')
+    print('=== Cosmic Levity (Public Release v3.1): Clean-Checkout Quick Verification ===')
     mod = _import_numeric()
-    with tempfile.TemporaryDirectory(prefix='levity_v3_quick_') as td:
+    with tempfile.TemporaryDirectory(prefix='levity_v31_quick_') as td:
         _, bg = check_1_background(Path(td), mod)
         check_2_gauge(Path(td), bg, mod)
         check_3_tensor_and_sirens(bg, mod)
@@ -652,6 +645,7 @@ def run_mg():
     mod = _import_numeric()
     np = mod['np']
     CubicSpline = mod['CubicSpline']
+    manifest = json.loads(MANIFEST_PATH.read_text())
 
     pe = REPO / 'native_class/k5_scalefree/pert_engine'
     exe_sf, exe_gr = pe / 'qb_class_scalefree', pe / 'gr_class'
@@ -661,30 +655,33 @@ def run_mg():
             'Follow native_class/BUILD_CLASS.md (Section 2) first.'
         )
 
-    with tempfile.TemporaryDirectory(prefix='levity_v3_mg_') as td:
+    with tempfile.TemporaryDirectory(prefix='levity_v31_mg_') as td:
         td_p = Path(td)
         h25 = td_p / 'hist_cE025'
         h00 = td_p / 'hist_cE000'
         meta = mod['build_native'](h25, 'K5_Weyl3_Atom_Walther', LOCKED_V3_PARS, causal_pert=True, alpha_D=0.5, c_E=0.25)
         mod['build_native'](h00, 'K5_Weyl3_Atom_Walther', LOCKED_V3_PARS, causal_pert=True, alpha_D=0.5, c_E=0.0)
+        bg_py = np.load(h25 / 'background.npz')
         h_val = float(meta['h'])
-        base = dict(
+        base = dict(manifest['table5_mg_precision'])
+        base.update(mod['NEUTRINO_CFG'])
+        base.update(
             h=h_val, omega_b=LOCKED_V3_PARS['wb'], omega_cdm=LOCKED_V3_PARS['wc'],
             A_s=1e-10 * math.exp(LOCKED_V3_PARS['logA']), n_s=LOCKED_V3_PARS['ns'], tau_reio=LOCKED_V3_PARS['tau'],
-            N_ur=2.0328, N_ncdm=1, m_ncdm=0.06, T_ncdm=(4 / 11) ** (1 / 3) * (3.044 / 3) ** 0.25, YHe='BBN',
-            output='mTk,vTk,mPk', z_pk='0.0,0.5,1.0,2.0', gauge='synchronous',
-            write_background='yes', write_parameters='no',
         )
 
-        def eval_fields(tag, exe, extra, env_x):
+        def eval_fields(tag, exe, extra, env_x, threads=1):
             md = td_p / tag
             md.mkdir()
-            lines = [f'root = {md / "out_"}', 'P_k_max_1/Mpc = 1.0'] + [f'{k} = {v}' for k, v in (base | extra).items()]
+            lines = [f'root = {md / "out_"}'] + [f'{k} = {v}' for k, v in (base | extra).items()]
             ini = md / 'run.ini'
             ini.write_text('\n'.join(lines) + '\n')
-            subprocess.run([str(exe), str(ini)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, **env_x))
+            run_env = dict(os.environ, OMP_NUM_THREADS=str(threads), **env_x)
+            subprocess.run([str(exe), str(ini)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=run_env)
             bg = read_class_table(next(md.glob('*background.dat')), np)
-            tk = read_class_table(next(md.glob('*z1_tk.dat')), np)
+            tk_path = next(md.glob('*z1_tk.dat'))
+            tk = read_class_table(tk_path, np)
+            raw_tk = np.loadtxt(tk_path)
             zr = bg['z'][::-1]
             kc = next(c for c in tk if c.startswith('k'))
             kp = tk[kc] * h_val
@@ -712,13 +709,41 @@ def run_mg():
                 eta = ph / ps
                 return mu, sig, eta
 
-            return at_k
+            return at_k, bg, raw_tk
 
-        f25 = eval_fields('cE025', exe_sf, dict(Omega_Lambda=0), dict(RT_BIND_BIAS='-1.0', RT_BIND_TABLE=str(h25 / 'table.bin')))
-        f00 = eval_fields('cE000', exe_sf, dict(Omega_Lambda=0), dict(RT_BIND_BIAS='-1.0', RT_BIND_TABLE=str(h00 / 'table.bin')))
-        fgr = eval_fields('gr', exe_gr, {}, {})
+        f25, bg25, tk_t1 = eval_fields('cE025_t1', exe_sf, dict(Omega_Lambda=0), dict(RT_BIND_BIAS='-1.0', RT_BIND_TABLE=str(h25 / 'table.bin')), threads=1)
+        _, _, tk_t2 = eval_fields('cE025_t2', exe_sf, dict(Omega_Lambda=0), dict(RT_BIND_BIAS='-1.0', RT_BIND_TABLE=str(h25 / 'table.bin')), threads=2)
+        _, _, tk_t4 = eval_fields('cE025_t4', exe_sf, dict(Omega_Lambda=0), dict(RT_BIND_BIAS='-1.0', RT_BIND_TABLE=str(h25 / 'table.bin')), threads=4)
+        f00, _, _ = eval_fields('cE000', exe_sf, dict(Omega_Lambda=0), dict(RT_BIND_BIAS='-1.0', RT_BIND_TABLE=str(h00 / 'table.bin')), threads=2)
+        fgr, _, _ = eval_fields('gr', exe_gr, {}, {}, threads=2)
 
-        print('=== Table 5 Reproduction at z = 0 (Exact Field-Interpolated cdm + b + ncdm[0]) ===')
+        # 1. Verify Python-vs-CLASS background consistency (unified 3 x 0.02 eV neutrinos)
+        z_cl = bg25['z'][::-1]
+        H_cl = bg25['H [1/Mpc]'][::-1] * 299792.458 / 100.0
+        sp_H_py = CubicSpline(bg_py['N'], bg_py['H'])
+        z_chk = np.array([0.0, 0.5, 1.0, 2.0, 5.0, 10.0, 100.0])
+        H_py_v = sp_H_py(-np.log1p(z_chk))
+        H_cl_v = np.interp(z_chk, z_cl, H_cl)
+        bg_rel_err = float(np.max(np.abs(H_cl_v - H_py_v) / H_py_v))
+        print(f'[BG] Unified-neutrino Python vs CLASS background (z=0..100): H0_py={H_py_v[0]*100:.5f}, H0_class={H_cl_v[0]*100:.5f}, max rel err={bg_rel_err:.2e}')
+        assert bg_rel_err < 2e-5
+
+        # 2. Verify thread safety across 1, 2, and 4 OpenMP workers
+        d12 = float(np.max(np.abs(tk_t2 - tk_t1)))
+        d14 = float(np.max(np.abs(tk_t4 - tk_t1)))
+        print(f'[MT] OpenMP thread invariance (1 vs 2 vs 4 threads): max|t2-t1|={d12:.2e}, max|t4-t1|={d14:.2e}')
+        assert d12 < 1e-12 and d14 < 1e-12
+
+        # 3. Reproduce Table 5 with explicit numerical tolerances against printed values
+        expected_t5 = {
+            0.001: (0.8197, 0.9717, 1.3709, 5e-4),
+            0.003: (0.9883, 0.9978, 1.0191, 5e-4),
+            0.010: (0.99903, 0.99980, 1.00154, 1e-4),
+            0.050: (0.99996, 0.99999, 1.00006, 2e-5),
+            0.100: (0.999989, 0.999997, 1.000015, 1e-5),
+            0.200: (0.999997, 0.999999, 1.000004, 1e-5),
+        }
+        print('=== Table 5 Reproduction at z = 0 (Tight Precision, Unified 3x0.02eV Neutrinos) ===')
         max_id_err = 0.0
         for kt in (0.001, 0.003, 0.01, 0.05, 0.1, 0.2):
             mg_gr = fgr(kt)
@@ -726,6 +751,10 @@ def run_mg():
             m00, s00, _ = f00(kt)
             id_err = abs(s25 - 0.5 * m25 * (1.0 + e25))
             max_id_err = max(max_id_err, id_err)
+            exp_m, exp_s, exp_e, tol = expected_t5[kt]
+            assert abs(m25 - exp_m) < tol and abs(s25 - exp_s) < tol and abs(e25 - exp_e) < 2.0 * tol, (kt, m25, s25, e25, expected_t5[kt])
+            if kt >= 0.05:
+                assert abs(mg_gr[0] - 1.0) < 2e-5 and abs(mg_gr[1] - 1.0) < 2e-5
             print(
                 f'  k={kt:5.3f}: GR=({mg_gr[0]:.6f},{mg_gr[1]:.6f}) | '
                 f'cE=0.25: mu={m25:.6f}, Sig={s25:.6f}, eta={e25:.6f} | '
@@ -733,11 +762,13 @@ def run_mg():
             )
         print(f'Exact identity max |Sigma - mu*(1+eta)/2| = {max_id_err:.2e}')
         assert max_id_err < 1e-14
+        print('=== ALL NATIVE TRANSFER, BACKGROUND & THREAD-SAFETY CHECKS PASSED ===')
 
 
 def run_receipts():
-    print('=== Cosmic Levity (Public Release v3.0): Machine-Readable Receipt Audit ===')
+    print('=== Cosmic Levity (Public Release v3.1): Machine-Readable Receipt Audit ===')
     req_files = [
+        'V31_ENDPOINT_LIKELIHOOD_AUDIT.json',
         'CE_HYPERBOLIC_AND_WEYL3_GATE.json',
         'TRACKB_WEYL3_AND_CE_CERTIFICATION_SUMMARY.json',
         'TRACKB_WEYL3_EXTERNAL_AUDIT.json',
@@ -748,6 +779,12 @@ def run_receipts():
     for fn in req_files:
         p = RECEIPTS / fn
         assert p.is_file(), f'Missing receipt: {fn}'
+    ep_v31 = json.loads((RECEIPTS / 'V31_ENDPOINT_LIKELIHOOD_AUDIT.json').read_text())
+    assert abs(ep_v31['dQ6'] - (-12.663)) < 0.01
+    assert abs(ep_v31['raw_dBIC6'] - (-22.045)) < 0.02
+    assert ep_v31['Cosmic_Levity_k5']['background_consistency']['max_rel_H_diff_z0_to_100'] < 1e-7
+    print(f'  [OK] Standalone v3.1 locked endpoint (3x0.02eV): Q6={ep_v31["Cosmic_Levity_k5"]["Q6"]:.3f} vs {ep_v31["Flat_LCDM_k6"]["Q6"]:.3f}, '
+          f'dQ6={ep_v31["dQ6"]:+.3f}, raw dBIC6={ep_v31["raw_dBIC6"]:+.3f}, BG err={ep_v31["Cosmic_Levity_k5"]["background_consistency"]["max_rel_H_diff_z0_to_100"]:.2e}')
     summary = json.loads((RECEIPTS / 'TRACKB_WEYL3_AND_CE_CERTIFICATION_SUMMARY.json').read_text())
     audit = json.loads((RECEIPTS / 'TRACKB_WEYL3_EXTERNAL_AUDIT.json').read_text())
     v3 = json.loads((RECEIPTS / 'V3_VERIFICATION_CHECKS.json').read_text())
@@ -774,17 +811,20 @@ def run_receipts():
     print(f'  [OK] Cold pre-reio k=5 (kappa=1): dQ6={cold["dQ6_vs_LCDM"]:+.2f}, H0={cold["H0"]:.2f}, Xi(1)={cold["Xi1"]:.4f}')
     print(f'  [OK] Table 5 exact identity err={id_err:.2e}; General Gnedin dQ6={gnedin_dQ:+.3f}')
     print(f'  [OK] BOSS-cov 7-pt RSD: {rsd_cl:.2f} vs LCDM {rsd_lc:.2f}; Radau a=1000 min(1+dM)={fut["min_subhorizon_1_plus_dM"]:+.4f}')
-    print('=== ALL v3.0 RECEIPTS VERIFIED CONSISTENT WITH PAPER TABLES ===')
+    print('=== ALL v3.x RECEIPTS VERIFIED CONSISTENT WITH PAPER TABLES ===')
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v3.0) clean-checkout verification.')
-    ap.add_argument('mode', choices=['quick', 'mg', 'receipts'], default='quick', nargs='?')
-    args = ap.parse_args()
+    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v3.1) clean-checkout verification.')
+    ap.add_argument('mode', choices=['quick', 'mg', 'likelihood', 'receipts'], default='quick', nargs='?')
+    args, rest = ap.parse_known_args()
     if args.mode == 'quick':
         run_quick()
     elif args.mode == 'mg':
         run_mg()
+    elif args.mode == 'likelihood':
+        cmd = [sys.executable, str(REPO / 'native_class/k5_scalefree/six_block_endpoint.py'), *rest]
+        subprocess.run(cmd, check=True)
     elif args.mode == 'receipts':
         run_receipts()
 

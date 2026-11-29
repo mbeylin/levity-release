@@ -73,7 +73,7 @@ def link_exe(src_dir: Path, name: str, mods: dict) -> Path:
     obj = {f.name: f for f in (src_dir / 'build').iterdir() if f.suffix in ('.o', '.opp')}
     objects = obj | mods
     exe = D / name
-    subprocess.run([cxx, *map(str, objects.values()), '-o', str(exe)], check=True)
+    subprocess.run([cxx, *map(str, objects.values()), '-lpthread', '-o', str(exe)], check=True)
     return exe
 
 
@@ -107,10 +107,44 @@ def main():
           ppw->pv->y[ppw->pv->index_pt_delta_cdm];'''
     s = replace_once(s, anchor, anchor + '\n        if(getenv("RT_BIND_TABLE"))for(int j=1;j<=8;j++)ppv->y[ppv->index_pt_delta_cdm+j]=ppw->pv->y[ppw->pv->index_pt_delta_cdm+j];')
 
-    rt_state_fn = '''static double rt_last_dqp_slot = 0.0;
-static double rt_last_psiqp_slot = 0.0;
+    rt_state_fn = '''static double *sf_pfp_force = NULL;
+static double *sf_qbg_force = NULL;
+static double *sf_wf_force  = NULL;
+static double *sf_rfln_force = NULL;
+static int sf_mode_cached = 0;
+static pthread_once_t sf_table_once = PTHREAD_ONCE_INIT;
+static void sf_table_init(void){
+  FILE *fp_sf = fopen(getenv("RT_BIND_TABLE"), "rb");
+  size_t n_hdr = (size_t)pars[0];
+  size_t n_ch  = (2 * n_hdr + 1) * 2;
+  long off_pfp = (long)((11 + n_hdr * 24 + n_ch) * sizeof(double));
+  if(!fp_sf || fseek(fp_sf, off_pfp, SEEK_SET) != 0){
+    fprintf(stderr, "ERROR: table.bin missing extra Hermite blocks for pars[3]==%g\\n", pars[3]);
+    abort();
+  }
+  sf_pfp_force = (double*)calloc(n_ch, sizeof(double));
+  sf_qbg_force = (double*)calloc(n_ch, sizeof(double));
+  if(!sf_pfp_force || !sf_qbg_force ||
+     fread(sf_pfp_force, sizeof(double), n_ch, fp_sf) != n_ch ||
+     fread(sf_qbg_force, sizeof(double), n_ch, fp_sf) != n_ch){
+    fprintf(stderr, "ERROR: failed to read pFbarp & qbg Hermite blocks from table.bin\\n");
+    abort();
+  }
+  if(pars[3] == 12){
+    sf_wf_force   = (double*)calloc(n_ch, sizeof(double));
+    sf_rfln_force = (double*)calloc(n_ch, sizeof(double));
+    if(!sf_wf_force || !sf_rfln_force ||
+       fread(sf_wf_force, sizeof(double), n_ch, fp_sf) != n_ch ||
+       fread(sf_rfln_force, sizeof(double), n_ch, fp_sf) != n_ch){
+      fprintf(stderr, "ERROR: failed to read W_F & dln(R_F,phys)/dN Hermite blocks for pars[3]==12\\n");
+      abort();
+    }
+  }
+  fclose(fp_sf);
+  sf_mode_cached = (int)pars[3];
+}
 static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw,const double *y,
-        double k,double hp,double alpha,Epoch *epoch,Mode *mode){
+        double k,double hp,double alpha,Epoch *epoch,Mode *mode,double *dqp_out,double *psiqp_out){
       double *pb=pw->pvecback;double a=pb[ba->index_bg_a],h=a*pb[ba->index_bg_H];Track r=track(a);
       Epoch b={a,h,h*h+a*pb[ba->index_bg_H_prime],r.v[0],r.v[1],r.v[2],r.v[3],r.w,r.wn,
            pb[ba->index_bg_rho_b],pars[4],pars[5],response(r.v[0],pars[6],pars[7],pars[8],pars[9],pars[10],pars[3]==3)};
@@ -124,50 +158,20 @@ static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw
         t.upp+=qb_density_term(b,k,tb,pw->delta_rho,rho,p);
       }
       if(pars[3]==7)t.upp+=3*a*a*(pw->delta_rho-3*pw->delta_p);
-      rt_last_dqp_slot = 0.0;
-      rt_last_psiqp_slot = 0.0;
+      double dqp_local = 0.0;
+      double psiqp_local = 0.0;
       if(pars[3]==11 || pars[3]==12){
-        /* Exact covariant synchronous-gauge linearization (v3.0 Appendix A):
+        /* Exact covariant synchronous-gauge linearization (v3.0/v3.1 Appendix A, thread-safe):
              pars[3]==11: constant-rate scale-free comparison law
              pars[3]==12: promoted five-parameter Weyl-weight -3 atomic-velocity law (w_q = 3.0)
-           with Weyl-electric regulator c_E = pars[8] (default 0.25) and Maxwell-Cattaneo flux alpha_D = pars[9] (default 0.5). */
-        static double *pfp_force = NULL;
-        static double *qbg_force = NULL;
-        static double *wf_force  = NULL;
-        static double *rfln_force = NULL;
-        static int sf_loaded = 0;
-        static int sf_mode = 0;
-        if(!sf_loaded){
-          FILE *fp_sf = fopen(getenv("RT_BIND_TABLE"), "rb");
-          size_t n_hdr = (size_t)pars[0];
-          size_t n_ch  = (2 * n_hdr + 1) * 2;
-          long off_pfp = (long)((11 + n_hdr * 24 + n_ch) * sizeof(double));
-          if(!fp_sf || fseek(fp_sf, off_pfp, SEEK_SET) != 0){
-            fprintf(stderr, "ERROR: table.bin missing extra Hermite blocks for pars[3]==%g\\n", pars[3]);
-            abort();
-          }
-          pfp_force = (double*)calloc(n_ch, sizeof(double));
-          qbg_force = (double*)calloc(n_ch, sizeof(double));
-          if(!pfp_force || !qbg_force ||
-             fread(pfp_force, sizeof(double), n_ch, fp_sf) != n_ch ||
-             fread(qbg_force, sizeof(double), n_ch, fp_sf) != n_ch){
-            fprintf(stderr, "ERROR: failed to read pFbarp & qbg Hermite blocks from table.bin\\n");
-            abort();
-          }
-          if(pars[3] == 12){
-            wf_force   = (double*)calloc(n_ch, sizeof(double));
-            rfln_force = (double*)calloc(n_ch, sizeof(double));
-            if(!wf_force || !rfln_force ||
-               fread(wf_force, sizeof(double), n_ch, fp_sf) != n_ch ||
-               fread(rfln_force, sizeof(double), n_ch, fp_sf) != n_ch){
-              fprintf(stderr, "ERROR: failed to read W_F & dln(R_F,phys)/dN Hermite blocks for pars[3]==12\\n");
-              abort();
-            }
-          }
-          fclose(fp_sf);
-          sf_mode = (int)pars[3];
-          sf_loaded = 1;
-        }
+           with Weyl-electric regulator c_E = pars[8] (default 0.25), Maxwell-Cattaneo flux alpha_D = pars[9] (default 0.5),
+           and explicit active/inactive charging indicator 1_{Pbar' > 0}. */
+        pthread_once(&sf_table_once, sf_table_init);
+        const double *pfp_force = sf_pfp_force;
+        const double *qbg_force = sf_qbg_force;
+        const double *wf_force  = sf_wf_force;
+        const double *rfln_force = sf_rfln_force;
+        const int sf_mode = sf_mode_cached;
         double Pbar = b.U, Pbarp = b.Up;
         double chi_bg = 4.0 * Pbar * (1.0 - Pbar);
         double chip_bg = 4.0 * (1.0 - 2.0 * Pbar);
@@ -219,7 +223,6 @@ static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw
         /* 7th & 8th perturbation slots: dq = delta(Q/9), psi_q = a * nabla_mu J_Q^mu */
         double dq = homog_mode ? 0.0 : (v[6] * U100 * U100);
         double psi_q = homog_mode ? 0.0 : (v[7] * U100 * U100 * U100);
-        double dqp = 0.0, psiqp = 0.0;
         if(!homog_mode && x_tab >= 0.0){
           double tap_q = 1.0;
           double dN_on = log(a) - pars[1];
@@ -227,35 +230,35 @@ static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw
             double tt = fmax(0.0, dN_on / 0.25);
             tap_q = tt * tt * tt * (10.0 - 15.0 * tt + 6.0 * tt * tt);
           }
+          /* Active/inactive charging switch matching background max(0, P_N) and Appendix A */
+          double active_sw = (Pbarp > 0.0) ? 1.0 : 0.0;
           double dq_comov = dq - (h * q_bg_N) * (tm / k2);
           double flux_term = 0.0;
           if(alpha_D > 0.0){
             flux_term = -psi_q;
-            psiqp = -6.0 * h * psi_q + alpha_D * k2 * dq_comov;
+            psiqp_local = -6.0 * h * psi_q + alpha_D * k2 * dq_comov;
           } else if(alpha_D < 0.0 && h > 0.0){
             flux_term = -(-alpha_D) * (k2 / (6.0 * h)) * dq_comov;
-            psiqp = -6.0 * h * psi_q;
+            psiqp_local = -6.0 * h * psi_q;
           }
           if(sf_mode == 11){
-            dqp = -gamma_q * h * dq
-                  + flux_term
-                  - gamma_q * ((0.5 * hp + tm) / 3.0) * q_bg
-                  + tap_q * kappa_b * rb * (chi_bg * Pbarp * db + chip_bg * Pbarp * m.u + chi_bg * m.up);
+            dqp_local = -gamma_q * h * dq
+                        + flux_term
+                        - gamma_q * ((0.5 * hp + tm) / 3.0) * q_bg
+                        + tap_q * active_sw * kappa_b * rb * (chi_bg * Pbarp * db + chip_bg * Pbarp * m.u + chi_bg * m.up);
           } else {
             /* Weyl-weight (-w_q, w_q = 3) derivative u^mu(nabla_mu - w_q A_mu)q with W_F = Theta*R_{F,phys}/v_atom */
             double dWF_WF = dTheta_Theta + (h * dlnRF_dN) * (tm / k2);
             double w_q = gamma_q;
-            dqp = -w_q * h * phi * dq
-                  + (w_q / 3.0) * b.m2 * m.v * q_bg
-                  + flux_term
-                  + tap_q * kappa_b * rb * W_F * (chi_bg * Pbarp * (db + dWF_WF) + chip_bg * Pbarp * m.u + chi_bg * m.up);
+            dqp_local = -w_q * h * phi * dq
+                        + (w_q / 3.0) * b.m2 * m.v * q_bg
+                        + flux_term
+                        + tap_q * active_sw * kappa_b * rb * W_F * (chi_bg * Pbarp * (db + dWF_WF) + chip_bg * Pbarp * m.u + chi_bg * m.up);
           }
         }
-        rt_last_dqp_slot = dqp;
-        rt_last_psiqp_slot = psiqp;
 
         double df_eq  = dq / mm;
-        double dfp_eq = dqp / mm;
+        double dfp_eq = dqp_local / mm;
 
         t.dr    = dq + mm * 2.*(m.vp - h*m.v)/a2;
         t.dp    = -dq - mm * (2.*h*(1. - 2.*phi)*m.v + 2.*k2*m.s/3. + hp*b.W/3.)/a2;
@@ -283,6 +286,8 @@ static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw
           t.spp  = (t.spp + cE * (m.vp + 2.0 * h * (m.v - m.sp))) / (1.0 + cE);
         }
       }
+      if(dqp_out) *dqp_out = dqp_local;
+      if(psiqp_out) *psiqp_out = psiqp_local;
       return t;
     }
 
@@ -291,25 +296,25 @@ static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw
 
     anchor = '        /* first equation involving total density fluctuation (not only _smg) */'
     s = replace_once(s, anchor, '''        if(getenv("RT_BIND_TABLE")){
-          Tangent t=rt_state(pba,ppw,y,k,0,0,NULL,NULL);
+          Tangent t=rt_state(pba,ppw,y,k,0,0,NULL,NULL,NULL,NULL);
           ppw->delta_rho+=t.dr;ppw->rho_plus_p_theta+=t.mom;
         }
 ''' + anchor)
     pos = s.index('        /* eventually, infer radiation streaming approximation for', s.index(anchor))
-    s = s[:pos] + '''        if(getenv("RT_BIND_TABLE"))ppw->delta_p+=rt_state(pba,ppw,y,k,ppw->pvecmetric[ppw->index_mt_h_prime],0,NULL,NULL).dp;
+    s = s[:pos] + '''        if(getenv("RT_BIND_TABLE"))ppw->delta_p+=rt_state(pba,ppw,y,k,ppw->pvecmetric[ppw->index_mt_h_prime],0,NULL,NULL,NULL,NULL).dp;
 ''' + s[pos:]
     anchor = '        /* fourth equation involving total shear */'
     idx = s.index(anchor, s.index('/* Here we are storing deviations'))
-    s = s[:idx] + '''        if(getenv("RT_BIND_TABLE"))ppw->rho_plus_p_shear+=rt_state(pba,ppw,y,k,ppw->pvecmetric[ppw->index_mt_h_prime],ppw->pvecmetric[ppw->index_mt_alpha],NULL,NULL).shear;
+    s = s[:idx] + '''        if(getenv("RT_BIND_TABLE"))ppw->rho_plus_p_shear+=rt_state(pba,ppw,y,k,ppw->pvecmetric[ppw->index_mt_h_prime],ppw->pvecmetric[ppw->index_mt_alpha],NULL,NULL,NULL,NULL).shear;
 ''' + s[idx:]
     anchor = '        dy[pv->index_pt_delta_cdm] = -metric_continuity; /* cdm density */'
     s = replace_once(s, anchor, anchor + '''
         if(getenv("RT_BIND_TABLE")){
-          double *dv=dy+pv->index_pt_delta_cdm+1;Mode m;
-          Tangent t=rt_state(pba,ppw,y,k,pvecmetric[ppw->index_mt_h_prime],pvecmetric[ppw->index_mt_alpha],NULL,&m);
+          double *dv=dy+pv->index_pt_delta_cdm+1;Mode m;double dqp_val=0.0,psiqp_val=0.0;
+          Tangent t=rt_state(pba,ppw,y,k,pvecmetric[ppw->index_mt_h_prime],pvecmetric[ppw->index_mt_alpha],NULL,&m,&dqp_val,&psiqp_val);
           dv[0]=m.up;dv[1]=t.upp/U100;dv[2]=m.vp*U100;dv[3]=t.vpp;
           dv[4]=m.sp*U100*U100;dv[5]=t.spp*U100;
-          dv[6]=rt_last_dqp_slot/(U100*U100);dv[7]=rt_last_psiqp_slot/(U100*U100*U100);
+          dv[6]=dqp_val/(U100*U100);dv[7]=psiqp_val/(U100*U100*U100);
           if(ppt->get_h_from_trace)dy[pv->index_pt_h_prime_from_trace]=pvecmetric[ppw->index_mt_h_prime_prime];
         }''')
     s = replace_once(
