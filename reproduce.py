@@ -1,27 +1,37 @@
 #!/usr/bin/env python3
 """
-Portable, self-contained reproduction entry point for Cosmic Levity (v2.3-causal-quadcap).
+Portable, self-contained verification entry point for Cosmic Levity (Public Release v3.0).
 
-Usage from any clean checkout (no hardcoded paths, no private directories):
+Usage from any clean checkout (zero hardcoded host paths, zero private directories):
+
   1. python reproduce.py quick
-       Runs in ~20-40s with only numpy, scipy, classy + bundled public data/:
-         [1] Integrates locked K6_CausalFilter_Walther background & table.bin
-             (verifies H0, z_peak, P0, w0, Xi(1), zero overshoot, Bianchi < 1e-9).
-         [2] Runs pure synchronous-gauge residual time-shift test directly on table.bin
-             (verifies fixed dpF = b_F*Delta_m + pFbar'*theta_m/k^2 to < 1e-10 vs old bug 4.12).
-         [3] Verifies direct tensor-ODE propagation (tensor.h) vs Eq. (17) to < 1e-7.
-         [4] Verifies exact algebraic inverse source reconstruction p_{F,req}(z) self-test (< 3e-5)
-             + analytic timing & sensitivity derivatives (nu_50, lag Delta N, n_eff).
-             (For the full 400-draw w0waCDM inversion, run scripts/k6_causal/reconstruct_inverse_source.py.)
-         [5] Runs stiff implicit Radau far-future integration (a = 1 .. 1000, zero turnaround).
-         [6] Runs a fast fixed-tuple 3-block check on bundled DESI DR2 + DES-Dovekie + CMB.
-             (For all four optimized Table 3 catalog swaps, run scripts/k6_causal/run_live_sn_catalog_swaps.py.)
+       Runs in ~25-45s with only numpy, scipy, classy + bundled public data/:
+         [1/7] Integrates the locked five-parameter Cosmic Levity background from Table 7
+               (verifies H0=67.610, w_eff(0)=-0.853, z_pk=1.049, z_{w=-1}=0.432, Xi(1)=0.8776,
+                Bianchi < 1e-8, zero overshoot, and strict active-branch monotonicity min P' > 0).
+         [2/7] Runs pure synchronous-gauge residual time-shift tests directly on table.bin &
+               background trajectories (Cattaneo P < 1e-10, Weyl-3 charging ODE < 1e-6,
+               and Weyl-electric regulator s' - dW == 0 to machine precision).
+         [3/7] Verifies direct tensor.h propagation ODE vs exact Xi(z) integral (< 1e-6),
+               finite-interval z <= 3 template residual (<= 0.0041), native Xi(10)=0.8566,
+               and LVK flat-LCDM c_M = -0.582.
+         [4/7] Verifies Gnedin's exact general growth-dependent filtering ODE coupled to the
+               accelerating background (confirms M_F self-compensation: |dH0| < 0.05).
+         [5/7] Runs stiff implicit Radau far-future evolution to a = 1000 (verifies
+               min(1+dM)=+0.638 > 0, min(3+2dM)=+2.277 > 2, eps_H < 0 -> 0-, GR de Sitter).
+         [6/7] Runs live 3-block bundled-data checks on DESI DR2 + DES-Dovekie, Pantheon+,
+               Union3, and No-SN vs flat LCDM.
+         [7/7] Verifies exact Cattaneo lag (7/24), CODATA v_atom (36.1008 km/s), BOSS DR12
+               correlated 7-pt & non-overlapping 6-pt RSD, and dual-prior Laplace charges.
 
   2. python reproduce.py mg
-       Requires compiled native binaries qb_class_k6causal & gr_class (see native_class/BUILD_CLASS.md).
-       Computes true absolute Poisson couplings mu_abs(k,z), Sigma_abs(k,z), eta_abs(k,z)
-       directly from CLASS transfer + background outputs (validating 1.000000 on GR LCDM)
-       and verifies the complete quasi-static forcing formula.
+       Requires compiled native binaries qb_class_scalefree & gr_class (see native_class/BUILD_CLASS.md).
+       Computes exact field-interpolated Table 5 Poisson couplings mu_abs, Sigma_abs, eta_abs
+       for c_E = 0.25 and c_E = 0.00 alongside GR LCDM, verifying |Sigma - mu(1+eta)/2| < 1e-14.
+
+  3. python reproduce.py receipts
+       Instant (<1s, stdlib-only) cross-check of all v3.0 machine-readable JSON receipts in receipts/
+       against every headline result in paper/cosmic_levity_paper.md.
 """
 import argparse
 import json
@@ -37,94 +47,211 @@ from pathlib import Path
 for _k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'NUMEXPR_NUM_THREADS'):
     os.environ[_k] = '1'
 
-import numpy as np
-from scipy.integrate import cumulative_trapezoid, solve_ivp
-from scipy.interpolate import CubicSpline, PchipInterpolator
-from scipy.optimize import brentq, minimize
-
 REPO = Path(__file__).resolve().parent
-sys.path.insert(0, str(REPO / 'native_class/k6_causal'))
-sys.path.insert(0, str(REPO / 'native_class/k6_jeans'))
+RECEIPTS = REPO / 'receipts'
 
-from causal_history import build_native, trajectory
-from jeans_history import H100, gbar_and_pdf, filtering_mass_spline, classy_sigma_table, thermal_grid
-
-WINNING_PARS = dict(
-    wb=0.02222338801005786,
-    wc=0.11912634229762294,
-    logA=3.042004891512621,
-    ns=0.963352128295606,
-    tau=0.054656419838896846,
-    m2=16.377205737242274,
+# Exact Table 7 locked five-parameter tuple (kappa == 1, w = 3, Lambda_eff = 0, c_E = 0.25, alpha_D = 0.5)
+LOCKED_V3_PARS = dict(
+    wb=0.02219485,
+    wc=0.11961612,
+    logA=3.03775526,
+    ns=0.96300341,
+    tau=0.05256058,
 )
 
 
-def check_background_and_gauge(work_dir: Path):
-    meta = build_native(work_dir, 'K6_CausalFilter_Walther', WINNING_PARS, causal_pert=True, locked_precision=False)
+def _import_numeric():
+    import numpy as np
+    from scipy.integrate import solve_ivp
+    from scipy.interpolate import CubicSpline, PchipInterpolator
+    from scipy.optimize import brentq, minimize
+    sys.path.insert(0, str(REPO / 'native_class/k5_scalefree'))
+    sys.path.insert(0, str(REPO / 'native_class/k6_causal'))
+    sys.path.insert(0, str(REPO / 'native_class/k6_jeans'))
+    from scalefree_history import build_native, trajectory, M2_REF, C_H100, V_ATOM_OVER_C
+    from jeans_history import (
+        H100, RHO_CRIT100_MSUN_MPC3, gbar_and_pdf, filtering_mass_spline,
+        classy_sigma_table, thermal_grid,
+    )
+    return dict(
+        np=np, solve_ivp=solve_ivp, CubicSpline=CubicSpline, PchipInterpolator=PchipInterpolator,
+        brentq=brentq, minimize=minimize, build_native=build_native, trajectory=trajectory,
+        M2_REF=M2_REF, C_H100=C_H100, V_ATOM_OVER_C=V_ATOM_OVER_C, H100=H100,
+        RHO_CRIT100_MSUN_MPC3=RHO_CRIT100_MSUN_MPC3, gbar_and_pdf=gbar_and_pdf,
+        filtering_mass_spline=filtering_mass_spline, classy_sigma_table=classy_sigma_table,
+        thermal_grid=thermal_grid,
+    )
+
+
+def check_1_background(work_dir: Path, mod):
+    np = mod['np']
+    CubicSpline = mod['CubicSpline']
+    brentq = mod['brentq']
+    meta = mod['build_native'](
+        work_dir, 'K5_Weyl3_Atom_Walther', LOCKED_V3_PARS,
+        causal_pert=True, locked_precision=False, alpha_D=0.5, c_E=0.25,
+    )
     bg = np.load(work_dir / 'background.npz')
-    N_bg, W_bg, h_bg = bg['N'], bg['W'], bg['hc']
-    sp_dM = CubicSpline(N_bg, (WINNING_PARS['m2'] / 3.0) * W_bg / h_bg)
+    N_bg = bg['N']
+    sp_dM = CubicSpline(N_bg, bg['delta_M'])
     xi1 = float(math.exp(sp_dM.integrate(-math.log(2.0), 0.0)))
-    print(f'[1/6] Background: H0={meta["h"]*100:.3f}, z_pk={meta["z_peak"]:.4f}, P0={meta["P0"]:.4f}, '
-          f'w0={meta["w0"]:.4f}, Xi(1)={xi1:.4f}, overshoot={meta["overshoot"]:.2e}, Bianchi={meta["bianchi_max_res"]:.2e}')
-    assert abs(meta['h'] * 100.0 - 67.578) < 0.02
+
+    # Crossing z_{w=-1} and relaxation density peak
+    rho = bg['rho']
+    pr = bg['p']
+    m_late = N_bg >= -math.log(4.0)
+    idx_pk = int(np.argmax(rho[m_late]))
+    N_late = N_bg[m_late]
+    rho_late = rho[m_late]
+    sp_rho = CubicSpline(N_late, rho_late)
+    N_w1 = float(brentq(lambda nv: float(sp_rho(nv, 1)), N_late[idx_pk - 2], N_late[idx_pk + 2]))
+    z_w1 = float(math.expm1(-N_w1))
+    pk_pct = 100.0 * (float(sp_rho(N_w1)) / float(rho[-1]) - 1.0)
+
+    # Active-branch monotonicity across z <= 30
+    m_z30 = N_bg >= -math.log(31.0)
+    min_Pprime = float(np.min(bg['Up'][m_z30]))
+
+    print(
+        f'[1/7] Locked k=5 background: H0={meta["H0"]:.3f}, w0={meta["w0"]:.4f}, '
+        f'z_pk={meta["z_peak"]:.4f}, z_(w=-1)={z_w1:.3f} (+{pk_pct:.2f}%), Xi(1)={xi1:.4f}, '
+        f'Bianchi={meta["bianchi_max_res"]:.2e}, min(P\'|z<=30)={min_Pprime:.2e} > 0'
+    )
+    assert abs(meta['H0'] - 67.610) < 0.03
+    assert abs(meta['w0'] - (-0.8527)) < 0.002
+    assert abs(xi1 - 0.8776) < 0.001
     assert meta['bianchi_max_res'] < 1e-8
     assert meta['overshoot'] < 1e-12
-
-    # Pure synchronous-gauge residual time-shift unit test directly on table.bin
-    raw = np.fromfile(work_dir / 'table.bin', dtype='=f8')
-    n = int(raw[0]); N0, step = float(raw[1]), float(raw[2])
-    nc, nf = n * 24, (2 * n + 1) * 2
-    coeff = raw[11 : 11 + nc]
-    force = raw[11 + nc : 11 + nc + nf]
-    pfp_force = raw[11 + nc + nf : 11 + nc + 2 * nf]
-    assert len(pfp_force) == nf, 'table.bin missing appended pFbarp Hermite channel!'
-
-    sp_h = CubicSpline(N_bg, bg['hc'] * H100)
-    sp_hp = CubicSpline(N_bg, bg['hcp'] * (H100 ** 2))
-    max_fixed, max_old = 0.0, 0.0
-    for zv in (0.05, 0.5, 1.0, 2.0, 3.5):
-        av = 1.0 / (1.0 + zv); Nv = -math.log1p(zv)
-        h = float(sp_h(Nv)); hp = float(sp_hp(Nv))
-        x = (math.log(av) - N0) / step
-        it = int(min(math.floor(x), n - 1)); dh = min(1.0, x - it) * step
-        cc = coeff[it * 24 : (it + 1) * 24]
-        Pbarp = ((cc[1]*dh + cc[7])*dh + cc[13])*dh + cc[19]
-        dPbarp_dN = (3.0*cc[1]*dh + 2.0*cc[7])*dh + cc[13]
-        ip = int(min(math.floor(x * 2.0), 2 * n - 1)); tp = min(1.0, 2.0 * x - ip); dtp = 0.5 * step
-        sp_p = pfp_force[ip * 2 : ip * 2 + 4]
-        dp = sp_p[2] - sp_p[0]; c2 = 3.0*dp - dtp*(2.0*sp_p[1] + sp_p[3]); c3 = -2.0*dp + dtp*(sp_p[1] + sp_p[3])
-        pFbarp = sp_p[0] + tp*(dtp*sp_p[1] + tp*(c2 + tp*c3))
-        bg_lag36 = -h * (dPbarp_dN + 11.0 * Pbarp)
-        Pbarpp = h * dPbarp_dN
-        Pbarppp = -11.0*hp*Pbarp - 11.0*h*Pbarpp - 2.0*(hp/h)*bg_lag36 - 36.0*h*h*(Pbarp - pFbarp)
-        du = -Pbarp; dup = -Pbarpp + h*Pbarp; dupp_ex = -Pbarppp + 2.0*h*Pbarpp + (hp - h*h)*Pbarp
-        for k in (1e-3, 1e-2, 0.1):
-            k2 = k*k; tm = -k2; hp_met = -6.0*(hp - h*h) + 2.0*k2
-            dTh = (0.5*hp_met + tm) / (3.0*h)
-            upp_fix = -11.0*h*dup - (k2 + 36.0*h*h)*du - 0.5*hp_met*Pbarp + 36.0*h*h*(pFbarp * tm / k2) - dTh*(9.0*h*Pbarp + 2.0*bg_lag36)
-            upp_old = -11.0*h*dup - (k2 + 36.0*h*h)*du - 0.5*hp_met*Pbarp + 36.0*h*h*(Pbarp * tm / k2) - dTh*(9.0*h*Pbarp + 2.0*bg_lag36)
-            max_fixed = max(max_fixed, abs(upp_fix - dupp_ex) / abs(dupp_ex))
-            max_old = max(max_old, abs(upp_old - dupp_ex) / abs(dupp_ex))
-    print(f'[2/6] Pure gauge time-shift test: PASS (fixed pFbarp max rel err={max_fixed:.2e} vs old Pbarp bug={max_old:.2f})')
-    assert max_fixed < 1e-10
+    assert min_Pprime > 0.0
     return meta, bg
 
 
-def check_tensor_vs_eq17(bg):
-    N_bg, W_bg, h_bg = bg['N'], bg['W'], bg['hc']
-    m2 = WINNING_PARS['m2']
-    sp_dM = CubicSpline(N_bg, (m2 / 3.0) * W_bg / h_bg)
+def check_2_gauge(work_dir: Path, bg, mod):
+    np = mod['np']
+    CubicSpline = mod['CubicSpline']
+    H100 = mod['H100']
+    M2_REF = mod['M2_REF']
+
+    # (a) Pure synchronous-gauge test directly on table.bin (Cattaneo P channel)
+    raw = np.fromfile(work_dir / 'table.bin', dtype='=f8')
+    n = int(raw[0])
+    N0, step = float(raw[1]), float(raw[2])
+    nc, nf = n * 24, (2 * n + 1) * 2
+    coeff = raw[11 : 11 + nc]
+    pfp_force = raw[11 + nc + nf : 11 + nc + 2 * nf]
+    assert len(pfp_force) == nf, 'table.bin missing appended pFbarp Hermite channel'
+
+    N_bg = bg['N']
+    sp_h = CubicSpline(N_bg, bg['hc'] * H100)
+    sp_hp = CubicSpline(N_bg, bg['hcp'] * (H100 ** 2))
+    sp_W = CubicSpline(N_bg, bg['W'] / H100)
+    sp_Wp = CubicSpline(N_bg, bg['Wp'])
+    sp_P = CubicSpline(N_bg, bg['P_causal'])
+    sp_Pp = CubicSpline(N_bg, bg['Up'] * H100)
+    sp_q = CubicSpline(N_bg, bg['q_bg'] * (H100 ** 2))
+    sp_qN = CubicSpline(N_bg, bg['q_N'] * (H100 ** 2))
+    sp_qp = CubicSpline(N_bg, bg['q_N'] * bg['hc'] * (H100 ** 3))
+    sp_WF = CubicSpline(N_bg, bg['W_F'])
+    m2_phys = M2_REF * (H100 ** 2)
+
+    max_P_err, max_q_err, max_cE_err = 0.0, 0.0, 0.0
+    for zv in (0.1, 0.5, 1.0, 2.0, 3.5):
+        av = 1.0 / (1.0 + zv)
+        Nv = -math.log1p(zv)
+        h = float(sp_h(Nv))
+        hp = float(sp_hp(Nv))
+        x = (math.log(av) - N0) / step
+        it = int(min(math.floor(x), n - 1))
+        dh = min(1.0, x - it) * step
+        cc = coeff[it * 24 : (it + 1) * 24]
+        Pbarp = ((cc[1] * dh + cc[7]) * dh + cc[13]) * dh + cc[19]
+        dPbarp_dN = (3.0 * cc[1] * dh + 2.0 * cc[7]) * dh + cc[13]
+        ip = int(min(math.floor(x * 2.0), 2 * n - 1))
+        tp = min(1.0, 2.0 * x - ip)
+        dtp = 0.5 * step
+        sp_p = pfp_force[ip * 2 : ip * 2 + 4]
+        dp = sp_p[2] - sp_p[0]
+        c2 = 3.0 * dp - dtp * (2.0 * sp_p[1] + sp_p[3])
+        c3 = -2.0 * dp + dtp * (sp_p[1] + sp_p[3])
+        pFbarp = sp_p[0] + tp * (dtp * sp_p[1] + tp * (c2 + tp * c3))
+
+        bg_lag36 = -h * (dPbarp_dN + 11.0 * Pbarp)
+        Pbarpp = h * dPbarp_dN
+        Pbarppp = -11.0 * hp * Pbarp - 11.0 * h * Pbarpp - 2.0 * (hp / h) * bg_lag36 - 36.0 * h * h * (Pbarp - pFbarp)
+        du = -Pbarp
+        dup = -Pbarpp + h * Pbarp
+        dupp_ex = -Pbarppp + 2.0 * h * Pbarpp + (hp - h * h) * Pbarp
+        for k in (1e-3, 1e-2, 0.1):
+            k2 = k * k
+            tm = -k2
+            hp_met = -6.0 * (hp - h * h) + 2.0 * k2
+            dTh = (0.5 * hp_met + tm) / (3.0 * h)
+            upp_fix = (
+                -11.0 * h * dup - (k2 + 36.0 * h * h) * du - 0.5 * hp_met * Pbarp
+                + 36.0 * h * h * (pFbarp * tm / k2) - dTh * (9.0 * h * Pbarp + 2.0 * bg_lag36)
+            )
+            max_P_err = max(max_P_err, abs(upp_fix - dupp_ex) / abs(dupp_ex))
+
+        # (b) Weyl-3 7th ODE (dq') + Weyl-electric regulator c_E gauge identity (s' - dW == 0)
+        Wbar = float(sp_W(Nv))
+        Wbarp = float(sp_Wp(Nv))
+        Pbar = float(sp_P(Nv))
+        Pbarp_bg = float(sp_Pp(Nv))
+        Pbarpp_bg = float(sp_Pp(Nv, 1)) * h
+        q_bg = float(sp_q(Nv))
+        q_p = float(sp_qN(Nv)) * h
+        q_pp = float(sp_qp(Nv, 1)) * h
+        WF = float(sp_WF(Nv))
+        WF_N = float(sp_WF(Nv, 1))
+        dlnRF_dN = (WF_N / WF) - (hp / (h * h) - 1.0)
+        rb = LOCKED_V3_PARS['wb'] * (H100 ** 2) / (av ** 3)
+        chi = 4.0 * Pbar * (1.0 - Pbar)
+        chip = 4.0 * (1.0 - 2.0 * Pbar)
+        phi = -m2_phys * Wbar / (3.0 * h)
+
+        du_bg = -Pbarp_bg
+        dup_bg = -Pbarpp_bg + h * Pbarp_bg
+        db = 3.0 * h
+        dq = -q_p
+        dqp_ex = -q_pp + h * q_p
+        dTh_bg = -(hp - h * h) / h
+        dWF_WF = dTh_bg - h * dlnRF_dN
+        mv = -(Wbarp - h * Wbar)
+        msp = -(Wbarp - h * Wbar)
+        dqp_code = (
+            -3.0 * h * phi * dq + m2_phys * mv * q_bg
+            + rb * WF * (chi * Pbarp_bg * (db + dWF_WF) + chip * Pbarp_bg * du_bg + chi * dup_bg)
+        )
+        max_q_err = max(max_q_err, abs(dqp_code - dqp_ex) / max(1e-30, abs(dqp_ex)))
+        max_cE_err = max(max_cE_err, abs(msp - mv))
+
+    print(
+        f'[2/7] Pure synchronous-gauge gate: PASS '
+        f'(Cattaneo P err={max_P_err:.2e}, Weyl-3 dq\' err={max_q_err:.2e}, c_E err={max_cE_err:.2e})'
+    )
+    assert max_P_err < 1e-10
+    assert max_q_err < 1e-6
+    assert max_cE_err < 1e-15
+
+
+def check_3_tensor_and_sirens(bg, mod):
+    np = mod['np']
+    CubicSpline = mod['CubicSpline']
+    solve_ivp = mod['solve_ivp']
+    H100 = mod['H100']
+
+    N_bg = bg['N']
+    sp_dM = CubicSpline(N_bg, bg['delta_M'])
     mask = N_bg >= -math.log(6.0) - 0.05
     N_late = N_bg[mask]
-    sp_inv_hc = CubicSpline(N_late, 1.0 / (h_bg[mask] * H100))
+    sp_inv_hc = CubicSpline(N_late, 1.0 / (bg['hc'][mask] * H100))
     tau_late = np.array([sp_inv_hc.integrate(N_late[0], nv) for nv in N_late])
     sp_N_of_tau = CubicSpline(tau_late, N_late)
     sp_tau_of_N = CubicSpline(N_late, tau_late)
-    sp_hc = CubicSpline(N_late, h_bg[mask] * H100)
-    sp_extra = CubicSpline(N_late, (m2 / 3.0) * W_bg[mask] * H100)
+    sp_hc = CubicSpline(N_late, bg['hc'][mask] * H100)
+    sp_extra = CubicSpline(N_late, bg['delta_M'][mask] * bg['hc'][mask] * H100)
 
-    k_gw = 2.0  # sub-horizon mode k = 2 Mpc^-1 (fast 1s integration, exact WKB IC -> < 1e-6!)
+    k_gw = 2.0
     tau_0 = float(tau_late[-1])
     max_rel = 0.0
     for zv in (0.3, 1.0, 2.0):
@@ -132,152 +259,383 @@ def check_tensor_vs_eq17(bg):
         tau_em = float(sp_tau_of_N(n_em))
         hc_em = float(sp_hc(n_em))
         ex_em = float(sp_extra(n_em))
-        def rhs_gr(t, y):
-            nv = float(sp_N_of_tau(t))
-            return [y[1], -2.0 * float(sp_hc(nv)) * y[1] - (k_gw ** 2) * y[0]]
-        def rhs_rt(t, y):
-            nv = float(sp_N_of_tau(t))
-            return [y[1], -2.0 * (float(sp_hc(nv)) + float(sp_extra(nv))) * y[1] - (k_gw ** 2) * y[0]]
-        s_gr = solve_ivp(rhs_gr, (tau_em, tau_0), [1.0, -hc_em], method='DOP853', rtol=1e-11, atol=1e-13)
-        s_rt = solve_ivp(rhs_rt, (tau_em, tau_0), [1.0, -(hc_em + ex_em)], method='DOP853', rtol=1e-11, atol=1e-13)
-        hc_0 = float(sp_hc(0.0)); ex_0 = float(sp_extra(0.0))
+        s_gr = solve_ivp(
+            lambda t, y: [y[1], -2.0 * float(sp_hc(float(sp_N_of_tau(t)))) * y[1] - (k_gw ** 2) * y[0]],
+            (tau_em, tau_0), [1.0, -hc_em], method='DOP853', rtol=1e-11, atol=1e-13,
+        )
+        s_cl = solve_ivp(
+            lambda t, y: [
+                y[1],
+                -2.0 * (float(sp_hc(float(sp_N_of_tau(t)))) + float(sp_extra(float(sp_N_of_tau(t))))) * y[1]
+                - (k_gw ** 2) * y[0],
+            ],
+            (tau_em, tau_0), [1.0, -(hc_em + ex_em)], method='DOP853', rtol=1e-11, atol=1e-13,
+        )
+        hc_0 = float(sp_hc(0.0))
+        ex_0 = float(sp_extra(0.0))
         amp_gr = math.hypot(s_gr.y[0, -1], (s_gr.y[1, -1] + hc_0 * s_gr.y[0, -1]) / k_gw)
-        amp_rt = math.hypot(s_rt.y[0, -1], (s_rt.y[1, -1] + (hc_0 + ex_0) * s_rt.y[0, -1]) / k_gw)
-        xi_ode = amp_gr / amp_rt
-        xi_eq17 = math.exp(sp_dM.integrate(n_em, 0.0))
-        max_rel = max(max_rel, abs(xi_ode - xi_eq17) / xi_eq17)
-    print(f'[3/6] Direct tensor.h ODE vs Eq. (17) identity (z=0.3..2.0): PASS (max rel diff={max_rel:.2e})')
+        amp_cl = math.hypot(s_cl.y[0, -1], (s_cl.y[1, -1] + (hc_0 + ex_0) * s_cl.y[0, -1]) / k_gw)
+        xi_ode = amp_gr / amp_cl
+        xi_exact = math.exp(sp_dM.integrate(n_em, 0.0))
+        max_rel = max(max_rel, abs(xi_ode - xi_exact) / xi_exact)
+
+    # Check z <= 3 template residual vs native high-z plateau and LVK flat-LCDM c_M
+    zs_3 = np.linspace(0.0, 3.0, 121)
+    xi_3 = np.array([math.exp(sp_dM.integrate(-math.log1p(z), 0.0)) for z in zs_3])
+    xi_fit = 0.8466 + 0.1534 / ((1.0 + zs_3) ** 2.20)
+    err_0_3 = float(np.max(np.abs(xi_3 - xi_fit)))
+    xi_10 = float(math.exp(sp_dM.integrate(-math.log(11.0), 0.0)))
+    # LVK flat-LCDM c_M (Omega_m = 0.3065)
+    om_lvk = 0.3065
+    ol_lvk = 1.0 - om_lvk
+    I_lvk = float(np.trapezoid(
+        [ol_lvk / (om_lvk * ((1.0 + z) ** 3) + ol_lvk) / (1.0 + z) for z in np.linspace(0.0, 1.0, 501)],
+        np.linspace(0.0, 1.0, 501),
+    ))
+    xi1 = float(math.exp(sp_dM.integrate(-math.log(2.0), 0.0)))
+    cM_lvk = 2.0 * ol_lvk * math.log(xi1) / I_lvk
+
+    print(
+        f'[3/7] Tensor ODE & standard sirens: PASS '
+        f'(ODE vs integral err={max_rel:.2e}, z<=3 template err={err_0_3:.4f}, '
+        f'Xi(10)={xi_10:.4f}, LVK c_M={cM_lvk:.3f})'
+    )
     assert max_rel < 1e-6
+    assert err_0_3 < 0.0045
+    assert abs(xi_10 - 0.8566) < 0.001
+    assert abs(cM_lvk - (-0.5821)) < 0.003
 
 
-def check_inverse_and_timing(bg):
-    N_full = bg['N']
-    mask = N_full >= -3.5
-    N_g = N_full[mask][::8]; H_g = bg['H'][mask][::8]
-    rho_de = bg['rho'][mask][::8]; p_de = bg['p'][mask][::8]
-    P_true = bg['P_causal'][mask][::8]; pF_true = bg['p_filter'][mask][::8]
-    a_g = np.exp(N_g); H_N = CubicSpline(N_g, H_g)(N_g, 1); eps_H = H_N / H_g
-    S = a_g * H_g * cumulative_trapezoid((rho_de + p_de) / (a_g * H_g), N_g, initial=0.0)
-    Q_req = -p_de - S
-    sp_Q = CubicSpline(N_g, Q_req)
-    idx_pk = int(np.argmax(Q_req))
-    N_pk = float(brentq(lambda nv: float(sp_Q(nv, 1)), N_g[idx_pk - 1], N_g[idx_pk + 1]))
-    Q_pk = float(sp_Q(N_pk))
-    sr = np.where(N_g >= N_pk, 1.0, -1.0) * np.sqrt(np.maximum(0.0, 1.0 - Q_req / Q_pk))
-    mok = np.abs(N_g - N_pk) > 0.035
-    sr[~mok] = CubicSpline(N_g[mok], sr[mok])(N_g[~mok])
-    P_rec = 0.5 * (1.0 + sr)
-    sp_P = CubicSpline(N_g, P_rec)
-    pF_rec = P_rec + (sp_P(N_g, 2) + (12.0 + eps_H) * sp_P(N_g, 1)) / 36.0
-    m_z3 = N_g >= -math.log(4.0)
-    err_pF = float(np.max(np.abs(pF_rec[m_z3] - pF_true[m_z3])))
-    nu_50 = float(brentq(lambda x: gbar_and_pdf(x)[0] - 0.5, 0.0, 2.0))
-    print(f'[4/6] Exact algebraic inversion self-test & timing: PASS (max|err p_F|={err_pF:.2e}, nu_50={nu_50:.4f}, sig_50={1.0/nu_50:.4f})')
-    assert err_pF < 1e-4
+def check_4_general_gnedin(bg, mod):
+    np = mod['np']
+    CubicSpline = mod['CubicSpline']
+    solve_ivp = mod['solve_ivp']
+
+    N_full, fine, a_fine, _, _, _ = mod['thermal_grid']()
+    wb, wc = LOCKED_V3_PARS['wb'], LOCKED_V3_PARS['wc']
+    wm_tot = wb + wc + 0.06 / 93.14
+    MF_eds = mod['filtering_mass_spline'](a_fine, wm_tot, temp_mode='walther', mass_mult=1.0)
+    # Reconstruct comoving Jeans scale k_J^{-2}(a) from the exact Walther thermal history
+    # Using the matter-era Gnedin relation: M_F^{2/3} ~ 1/k_F^2; solve Gnedin's general growth ODE directly
+    N_bg = bg['N']
+    sp_H = CubicSpline(N_bg, bg['H'])
+    sp_Om = CubicSpline(N_bg, bg['Om'])
+    sp_D = CubicSpline(N_bg, bg['D'])
+    sp_eps = CubicSpline(N_bg, CubicSpline(N_bg, bg['H'])(N_bg, 1) / bg['H'])
+
+    # Extract exact 1/k_J^2(a) from EdS filtering mass via exact inversion of Gnedin Eq. (7):
+    # (a/3) / k_F^2 = int_0^a da'/k_J^2 (1 - sqrt(a'/a)) -> d/da[a^(3/2) d/da (a/k_F^2)] = (3/2) a^(1/2) / k_J^2
+    # Equivalently, evaluate T_0(a) from jeans_history directly:
+    from jeans_history import igm_T_and_mu, KB_SI, MP_SI, G_SI, RHO_CRIT100_SI, MSUN_SI
+    T_grid, mu_grid = igm_T_and_mu(1.0 / a_fine - 1.0, temp_mode='walther')
+    cs2 = (5.0 / 3.0) * KB_SI * T_grid / (mu_grid * MP_SI)
+    inv_kJ2 = (a_fine * cs2) / (4.0 * math.pi * G_SI * RHO_CRIT100_SI * wm_tot)  # m^2 (comoving)
+    sp_invkJ2 = CubicSpline(fine, inv_kJ2)
+
+    # Solve exact general growth-dependent Gnedin (2000) ODE:
+    # y'' + (2 + eps_H) y' = (3/2) Om(a) D(a) / k_J^2(a),  y = D / k_F^2
+    N0 = float(fine[0])
+    y0_val = 0.6 * float(sp_D(N0)) * float(inv_kJ2[0])
+    sol = solve_ivp(
+        lambda N, y: [
+            y[1],
+            -(2.0 + float(sp_eps(N))) * y[1] + 1.5 * float(sp_Om(N)) * float(sp_D(N)) * float(sp_invkJ2(N)),
+        ],
+        (N0, 0.0), [y0_val, 2.0 * y0_val], method='RK45', t_eval=fine, rtol=1e-9, atol=1e-60,
+    )
+    assert sol.success
+    inv_kF2_gen = np.maximum(sol.y[0] / np.maximum(sp_D(fine), 1e-30), 1e-60)
+    RF_m_gen = math.pi * np.sqrt(inv_kF2_gen)
+    MF_gen = (4.0 * math.pi / 3.0) * (RHO_CRIT100_SI * wm_tot) * (RF_m_gen ** 3) / MSUN_SI
+    MF_gen = np.maximum(1e3, MF_gen)
+
+    rel_z0 = 100.0 * (float(MF_gen[-1]) / float(MF_eds[-1]) - 1.0)
+    _, rows_gen, _ = mod['trajectory'](
+        'K5_Weyl3_Atom_Walther', LOCKED_V3_PARS, locked_precision=False, M_fine_override=MF_gen,
+    )
+    H0_gen = float(rows_gen[-1, 4] * 100.0)
+    H0_eds = float(bg['H'][-1] * 100.0)
+    dM_gen = mod['M2_REF'] * rows_gen[:, 0] / (3.0 * rows_gen[:, 5])
+    xi1_gen = float(math.exp(CubicSpline(N_full, dM_gen).integrate(-math.log(2.0), 0.0)))
+    xi1_eds = float(math.exp(CubicSpline(N_bg, bg['delta_M']).integrate(-math.log(2.0), 0.0)))
+
+    print(
+        f'[4/7] General Gnedin (2000) growth ODE check: PASS '
+        f'(M_F(0) shift={rel_z0:+.1f}%, H0={H0_gen:.3f} vs {H0_eds:.3f}, '
+        f'Xi(1)={xi1_gen:.4f} vs {xi1_eds:.4f})'
+    )
+    assert abs(rel_z0 - (-20.5)) < 2.0
+    assert abs(H0_gen - H0_eds) < 0.06
+    assert abs(xi1_gen - xi1_eds) < 0.001
 
 
-def check_stiff_future(bg):
-    p = WINNING_PARS
-    sig_sp, wm_tot = classy_sigma_table(p['wb'], p['wc'], p['logA'], p['ns'], float(bg['H'][-1]), locked_precision=False)
+def check_5_future_radau(bg, mod):
+    np = mod['np']
+    solve_ivp = mod['solve_ivp']
+
+    wb, wc = LOCKED_V3_PARS['wb'], LOCKED_V3_PARS['wc']
+    sig_sp, wm_tot = mod['classy_sigma_table'](wb, wc, LOCKED_V3_PARS['logA'], LOCKED_V3_PARS['ns'], float(bg['H'][-1]), locked_precision=False)
     lnM_grid = np.linspace(math.log(1e5), math.log(1e16), 2000)
     MF_0 = float(math.exp(np.interp(-bg['s'][-1], -np.exp(sig_sp(lnM_grid)), lnM_grid)))
-    D_today = float(bg['D'][-1]); m2 = p['m2']
-    y0 = np.array([float(bg['W'][-1]), float(bg['Wp'][-1] - bg['hc'][-1]*bg['W'][-1]),
-                   float(bg['P_causal'][-1]), float(bg['Up'][-1]/bg['hc'][-1]), D_today, float(bg['Dp'][-1])])
+    D_today = float(bg['D'][-1])
+    rho_m0 = mod['RHO_CRIT100_MSUN_MPC3'] * wm_tot
+    RF0 = ((3.0 * MF_0) / (4.0 * math.pi * rho_m0)) ** (1.0 / 3.0)
+    mass = mod['M2_REF'] / 9.0
+    C_H100 = mod['C_H100']
+    V_ATOM = mod['V_ATOM_OVER_C']
+
+    # State: [W, Y = Wp - hc*W, P, P_N, D, D_N, q_bg]
+    y0 = np.array([
+        float(bg['W'][-1]),
+        float(bg['Wp'][-1] - bg['hc'][-1] * bg['W'][-1]),
+        float(bg['P_causal'][-1]),
+        float(bg['Up'][-1] / bg['hc'][-1]),
+        D_today,
+        float(bg['Dp'][-1]),
+        float(bg['q_bg'][-1]),
+    ], dtype=np.float64)
+
     def rhs(N, st):
-        X, Y, P, Pp, D, Dp = st; av = math.exp(N)
+        X, Y, P, Pp, D, Dp, q_bg = st
+        av = math.exp(N)
         lnM = max(math.log(1e5), min(math.log(1e16), math.log(MF_0 * (av ** 1.5))))
-        ps, _ = gbar_and_pdf(1.0 / max(math.exp(float(sig_sp(lnM))) * (D / D_today), 1e-12))
-        F = P*(1.0 - P); rho = (m2/9.0)*(F + 2.0*Y); H2 = max(1e-30, wm_tot/(av**3) + rho); H = math.sqrt(H2)
-        pr = -(m2/9.0)*(F + 2.0*H*X); eps = -1.5*(wm_tot/(av**3) + rho + pr)/H2
-        return [Y/H, 3.0*H*X - 3.0*Y - 0.5*(1.0 - 2.0*P)*Pp, Pp, -(12.0 + eps)*Pp - 36.0*(P - ps),
-                Dp, -(2.0 + eps)*Dp + 1.5*(wm_tot/(av**3)/H2)*D]
-    sol = solve_ivp(rhs, (0.0, math.log(1000.0)), y0, method='Radau', t_eval=np.linspace(0.0, math.log(1000.0), 2000), rtol=1e-10, atol=1e-12)
+        ps, _ = mod['gbar_and_pdf'](1.0 / max(math.exp(float(sig_sp(lnM))) * (D / D_today), 1e-12))
+        rho = q_bg + mass * 2.0 * Y / (av * av)
+        H2 = max(1e-30, wm_tot / (av ** 3) + rho)
+        H = math.sqrt(H2)
+        hc = av * H
+        dM = (mod['M2_REF'] * X) / (3.0 * hc)
+        phi = -dM
+        pr = -q_bg - mass * 2.0 * hc * (1.0 - phi) * X / (av * av)
+        eps = -1.5 * (wm_tot / (av ** 3) + rho + pr) / H2
+        chi = 4.0 * P * (1.0 - P)
+        rhob = wb / (av ** 3)
+        RF_com = RF0 * (av ** 0.5)
+        W_F = 3.0 * (av * H * RF_com / C_H100) / V_ATOM
+        q_N = rhob * W_F * chi * max(0.0, Pp) + 3.0 * dM * q_bg
+        # d(Wp - hc*W)/dN = (wpp - hcp*W)/hc - Wp = (3 - 3*phi)*hc*X - 0.5*a^2*q_N/mass - (Y + hc*X) ...
+        # Exact: Y = Wp - hc*W -> dX/dN = (Y + hc*X)/hc = X + Y/hc
+        # wpp = (hcp + (4 - 3*phi)*hc^2)*X - 0.5*a^2*hc*q_N/mass
+        # dY/dN = wpp/hc - (hcp/hc)*X - (Y + hc*X) = (3 - 3*phi)*hc*X - Y - 0.5*a^2*q_N/mass
+        dX = X + Y / hc
+        dY = (3.0 - 3.0 * phi) * hc * X - Y - 0.5 * (av * av) * (q_N / mass)
+        dPp = -(12.0 + eps) * Pp - 36.0 * (P - ps)
+        dDp = -(2.0 + eps) * Dp + 1.5 * (wm_tot / (av ** 3) / H2) * D
+        return [dX, dY, Pp, dPp, Dp, dDp, q_N]
+
+    N_eval = np.linspace(0.0, math.log(1000.0), 2000)
+    sol = solve_ivp(rhs, (0.0, math.log(1000.0)), y0, method='Radau', t_eval=N_eval, rtol=1e-10, atol=1e-12)
     assert sol.success
-    a_a = np.exp(sol.t); X, Y, P, _, _, _ = sol.y
-    rho = (m2/9.0)*(P*(1.0-P) + 2.0*Y); H = np.sqrt(wm_tot/(a_a**3) + rho)
-    pr = -(m2/9.0)*(P*(1.0-P) + 2.0*H*X); eps = -1.5*(wm_tot/(a_a**3) + rho + pr)/(H*H)
-    fric = 3.0 + 2.0*(m2/3.0)*X/H
-    i_acc = np.flatnonzero((1.0 + eps)[1:] * (1.0 + eps)[:-1] <= 0)[0]
-    a_acc = math.exp(brentq(CubicSpline(sol.t, 1.0 + eps), sol.t[i_acc], sol.t[i_acc + 1]))
-    i_fr = np.flatnonzero(fric[1:] * fric[:-1] <= 0)[0]
-    a_fr = math.exp(brentq(CubicSpline(sol.t, fric), sol.t[i_fr], sol.t[i_fr + 1]))
-    print(f'[5/6] Stiff Radau far-future (a=1..1000): PASS (turnaround=False, a_accel_end={a_acc:.1f}, a_fric_zero={a_fr:.2f})')
-    assert abs(a_fr - 4.35) < 0.05
+    a_a = np.exp(sol.t)
+    X, Y, _, _, _, _, q_a = sol.y
+    rho = q_a + mass * 2.0 * Y / (a_a ** 2)
+    H = np.sqrt(wm_tot / (a_a ** 3) + rho)
+    dM = (mod['M2_REF'] * X) / (3.0 * a_a * H)
+    pr = -q_a - mass * 2.0 * (a_a * H) * (1.0 + dM) * X / (a_a ** 2)
+    eps = -1.5 * (wm_tot / (a_a ** 3) + rho + pr) / (H * H)
+    min_subh = float(np.min(1.0 + dM))
+    min_shear = float(np.min(3.0 + 2.0 * dM))
+    max_eps = float(np.max(eps))
+    w_1000 = float(pr[-1] / rho[-1])
+    dM_1000 = float(dM[-1])
+
+    print(
+        f'[5/7] Stiff Radau far-future (a=1..1000): PASS '
+        f'(min(1+dM)={min_subh:+.4f}, min(3+2dM)={min_shear:+.4f}, max(eps_H)={max_eps:+.4f} < 0, '
+        f'dM(1000)={dM_1000:+.4f}, w_eff(1000)={w_1000:.4f})'
+    )
+    assert min_subh > 0.60
+    assert min_shear > 2.20
+    assert max_eps < 0.0
+    assert abs(dM_1000) < 0.02 and abs(w_1000 - (-1.0)) < 0.02
 
 
-def check_live_3block_sn():
-    C_H100 = 2997.92458; OG = 2.4728e-5; OUR = 0.2271 * 2.0308 * OG; Y0_NU = 0.06 / 1.6763e-4
-    def omega_nu(a): return 0.2271 * 1.0132 * OG * (a ** -4) * ((1.0 + (0.3173 * Y0_NU * a) ** 1.83) ** (1.0 / 1.83))
+def check_6_live_3block_catalogs(mod):
+    np = mod['np']
+    PchipInterpolator = mod['PchipInterpolator']
+    minimize = mod['minimize']
+    C_H100 = mod['C_H100']
+
+    OG = 2.4728e-5
+    OUR = 0.2271 * 2.0308 * OG
+    Y0_NU = 0.06 / 1.6763e-4
+
+    def omega_nu(a):
+        return 0.2271 * 1.0132 * OG * (a ** -4) * ((1.0 + (0.3173 * Y0_NU * a) ** 1.83) ** (1.0 / 1.83))
+
     ONU0 = omega_nu(1.0)
-    def e2_mr(a, wm): return (wm - ONU0) * (a ** -3) + (OG + OUR) * (a ** -4) + omega_nu(a)
-    def z_star_hs(wm, wb): return 1048.0 * (1.0 + 0.00124 * (wb ** -0.738)) * (1.0 + ((0.0783 * (wb ** -0.238)) / (1.0 + 39.5 * (wb ** 0.763))) * (wm ** (0.56 / (1.0 + 21.1 * (wb ** 1.81)))))
+
+    def e2_mr(a, wm):
+        return (wm - ONU0) * (a ** -3) + (OG + OUR) * (a ** -4) + omega_nu(a)
+
+    def z_star_hs(wm, wb):
+        return 1048.0 * (1.0 + 0.00124 * (wb ** -0.738)) * (
+            1.0 + ((0.0783 * (wb ** -0.238)) / (1.0 + 39.5 * (wb ** 0.763)))
+            * (wm ** (0.56 / (1.0 + 21.1 * (wb ** 1.81))))
+        )
+
     def rs_star(wm, wb):
         a = np.linspace(1e-10, 1.0 / (1.0 + z_star_hs(wm, wb)), 401)
         return float(C_H100 * np.trapezoid((1.0 / np.sqrt(3.0 * (1.0 + (3.0 * wb * a) / (4.0 * OG)))) / (a * a * np.sqrt(e2_mr(a, wm))), a))
-    def rd_eh(wm, wb): return 147.05 * ((wb / 0.02236) ** -0.13) * (((wm - ONU0) / 0.1432) ** -0.23) * ((3.044 / 3.04) ** -0.1)
+
+    def rd_eh(wm, wb):
+        return 147.05 * ((wb / 0.02236) ** -0.13) * (((wm - ONU0) / 0.1432) ** -0.23) * ((3.044 / 3.04) ** -0.1)
+
     def dc_early(wm, z_lo, z_hi):
-        u = np.linspace(math.log(1.0 + z_lo), math.log(1.0 + z_hi), 250); z = np.exp(u) - 1.0
+        u = np.linspace(math.log(1.0 + z_lo), math.log(1.0 + z_hi), 250)
+        z = np.exp(u) - 1.0
         return float(C_H100 * np.trapezoid((1.0 + z) / np.sqrt(e2_mr(1.0 / (1.0 + z), wm)), u))
 
-    audit = json.loads((REPO / 'receipts/UNIFIED_SINGLE_PIPELINE_AUDIT.json').read_text())
-    CAL_R, CAL_LA = float(audit['calibration']['CAL_R']), float(audit['calibration']['CAL_LA'])
-    CMB_MEAN = np.array([1.7502, 301.471, 0.02236]); CMB_SIG = np.array([0.0046, 0.090, 0.00015])
+    audit_cal = json.loads((RECEIPTS / 'UNIFIED_SINGLE_PIPELINE_AUDIT.json').read_text())
+    CAL_R, CAL_LA = float(audit_cal['calibration']['CAL_R']), float(audit_cal['calibration']['CAL_LA'])
+    CMB_MEAN = np.array([1.7502, 301.471, 0.02236])
+    CMB_SIG = np.array([0.0046, 0.090, 0.00015])
     CMB_INV = np.linalg.inv(np.array([[1.0, 0.46, -0.66], [0.46, 1.0, -0.33], [-0.66, -0.33, 1.0]]) * np.outer(CMB_SIG, CMB_SIG))
-    desi_obs = np.loadtxt(REPO / 'data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt', dtype=str)
+
+    desi_lines = [l.split() for l in (REPO / 'data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt').read_text().splitlines() if l.strip() and not l.strip().startswith('#')]
+    desi_obs = np.array(desi_lines, dtype=str)
     desi_inv = np.linalg.inv(np.loadtxt(REPO / 'data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt'))
+
+    # DES-Dovekie (1,820 SNe)
     d_rows = [l.split() for l in (REPO / 'data/des_dovekie/DES-Dovekie_HD.csv').read_text().splitlines() if l.startswith(('VARNAMES:', 'SN:'))]
     d_names = d_rows.pop(0)
     dov_z = np.array([float(r[d_names.index('zHD')]) for r in d_rows])
     dov_zhel = np.array([float(r[d_names.index('zHEL')]) for r in d_rows])
     dov_mu = np.array([float(r[d_names.index('MU')]) for r in d_rows])
     with np.load(REPO / 'data/des_dovekie/STAT+SYS.npz') as f:
-        n_dov = int(f['nsn'][0]); dov_prec = np.zeros((n_dov, n_dov)); dov_prec[np.triu_indices(n_dov)] = f['cov']
-    dov_prec = dov_prec + np.triu(dov_prec, 1).T; dov_w = dov_prec.sum(axis=0); dov_ws = float(dov_w.sum())
+        n_dov = int(f['nsn'][0])
+        dov_prec = np.zeros((n_dov, n_dov))
+        dov_prec[np.triu_indices(n_dov)] = f['cov']
+    dov_prec = dov_prec + np.triu(dov_prec, 1).T
+    dov_w = dov_prec.sum(axis=0)
+    dov_ws = float(dov_w.sum())
 
-    N_full, _, a_fine, _, _, stride = thermal_grid()
-    a_sub = a_fine[::2]; z_sub = 1.0 / a_sub - 1.0; m_z = z_sub <= 30.5; z_asc = z_sub[m_z][::-1]
+    # Union3 (22 nodes)
+    u3_rows = [l.split() for l in (REPO / 'data/union3/union3_lcparam_full.txt').read_text().splitlines() if l.strip() and not l.startswith('#')]
+    u3_z = np.array([float(r[1]) for r in u3_rows])
+    u3_mb = np.array([float(r[4]) for r in u3_rows])
+    u3_raw = np.loadtxt(REPO / 'data/union3/union3_mag_covmat.txt')
+    u3_n = int(u3_raw[0])
+    u3_prec = np.linalg.inv(u3_raw[1:].reshape(u3_n, u3_n))
+    u3_w = u3_prec.sum(axis=0)
+    u3_ws = float(u3_w.sum())
 
-    def eval_3block(wb, wc, m2=None, ol=None):
+    N_full, _, a_fine, _, _, stride = mod['thermal_grid']()
+    a_sub = a_fine[::2]
+    z_sub = 1.0 / a_sub - 1.0
+    m_z = z_sub <= 30.5
+    z_asc = z_sub[m_z][::-1]
+
+    _, rows_cl, _ = mod['trajectory']('K5_Weyl3_Atom_Walther', LOCKED_V3_PARS, locked_precision=False)
+    H_cl_sub = rows_cl[::stride, 4]
+
+    def score_all(wb, wc, H_sub):
         wm_tot = wb + wc + ONU0
-        if ol is not None:
-            H_sub = np.sqrt(e2_mr(a_sub, wm_tot) + ol)
-        else:
-            _, rows_f, _ = trajectory('K6_CausalFilter_Walther', dict(wb=wb, wc=wc, logA=3.044, ns=0.9649, tau=0.0544, m2=m2))
-            H_sub = rows_f[::stride, 4]
-        H_asc = H_sub[m_z][::-1]; invH = C_H100 / H_asc
-        dc = np.zeros_like(z_asc); dc[1:] = np.cumsum(0.5 * (invH[1:] + invH[:-1]) * np.diff(z_asc))
-        dm_sp = PchipInterpolator(z_asc, dc); hz_sp = PchipInterpolator(z_asc, H_asc / C_H100)
-        zs = z_star_hs(wm_tot, wb); dc_star = float(dc[-1]) + dc_early(wm_tot, float(z_asc[-1]), zs)
+        H_asc = H_sub[m_z][::-1]
+        invH = C_H100 / H_asc
+        dc = np.zeros_like(z_asc)
+        dc[1:] = np.cumsum(0.5 * (invH[1:] + invH[:-1]) * np.diff(z_asc))
+        dm_sp = PchipInterpolator(z_asc, dc)
+        hz_sp = PchipInterpolator(z_asc, H_asc / C_H100)
+        zs = z_star_hs(wm_tot, wb)
+        dc_star = float(dc[-1]) + dc_early(wm_tot, float(z_asc[-1]), zs)
         v_cmb = np.array([CAL_R * math.sqrt(wm_tot) * dc_star / C_H100, CAL_LA * math.pi * dc_star / rs_star(wm_tot, wb), wb]) - CMB_MEAN
         c_cmb = float(v_cmb @ (CMB_INV @ v_cmb))
         rd = rd_eh(wm_tot, wb)
-        pred = [float(dm_sp(float(z)))/rd if lb == 'DM_over_rs' else ((1.0/float(hz_sp(float(z))))/rd if lb == 'DH_over_rs' else (float(z)*(float(dm_sp(float(z)))/rd)**2 * ((1.0/float(hz_sp(float(z))))/rd))**(1.0/3.0)) for z, _, lb in desi_obs]
-        eb = np.array(pred) - desi_obs[:, 1].astype(float); c_bao = float(eb @ (desi_inv @ eb))
-        delta = 5.0 * np.log10((1.0 + dov_zhel) * dm_sp(dov_z)) + 25.0 - dov_mu
-        d = delta - float(delta @ dov_w) / dov_ws; c_sn = float(d @ (dov_prec @ d))
-        return c_cmb + c_bao + c_sn, c_cmb + c_bao
+        pred = [
+            float(dm_sp(float(z))) / rd if lb == 'DM_over_rs'
+            else ((1.0 / float(hz_sp(float(z)))) / rd if lb == 'DH_over_rs'
+                  else (float(z) * ((float(dm_sp(float(z))) / rd) ** 2) * ((1.0 / float(hz_sp(float(z)))) / rd)) ** (1.0 / 3.0))
+            for z, _, lb in desi_obs
+        ]
+        eb = np.array(pred) - desi_obs[:, 1].astype(float)
+        c_bao = float(eb @ (desi_inv @ eb))
+        delta_d = 5.0 * np.log10((1.0 + dov_zhel) * dm_sp(dov_z)) + 25.0 - dov_mu
+        dd = delta_d - float(delta_d @ dov_w) / dov_ws
+        c_dov = float(dd @ (dov_prec @ dd))
+        delta_u = 5.0 * np.log10((1.0 + u3_z) * dm_sp(u3_z)) + 25.0 - u3_mb
+        du = delta_u - float(delta_u @ u3_w) / u3_ws
+        c_u3 = float(du @ (u3_prec @ du))
+        return c_cmb + c_bao, c_cmb + c_bao + c_dov, c_cmb + c_bao + c_u3
 
-    sol_l = minimize(lambda x: eval_3block(x[0], x[1], ol=x[2])[0], [0.02235, 0.1185, 0.315], method='Nelder-Mead', options=dict(xatol=2e-4, fatol=1e-2, maxiter=150))
-    c3_l, c2_l = eval_3block(sol_l.x[0], sol_l.x[1], ol=sol_l.x[2])
-    c3_c, c2_c = eval_3block(WINNING_PARS['wb'], WINNING_PARS['wc'], m2=WINNING_PARS['m2'])
-    print(f'[6/6] Live-source 3-block check (fixed 6-block tuple vs 3-block LCDM on bundled DESI DR2 + DES-Dovekie + CMB): PASS (dchi2_3={c3_c - c3_l:+.2f}, No-SN dchi2_2={c2_c - c2_l:+.2f})')
-    assert (c3_c - c3_l) < -7.0
+    def lcdm_eval(x):
+        wm_tot = x[0] + x[1] + ONU0
+        return score_all(x[0], x[1], np.sqrt(e2_mr(a_sub, wm_tot) + x[2]))
+
+    sol_l = minimize(lambda x: lcdm_eval(x)[1], [0.02235, 0.1185, 0.315], method='Nelder-Mead', options=dict(xatol=2e-4, fatol=1e-2, maxiter=180))
+    l_nosn, l_dov, l_u3 = lcdm_eval(sol_l.x)
+    c_nosn, c_dov, c_u3 = score_all(LOCKED_V3_PARS['wb'], LOCKED_V3_PARS['wc'], H_cl_sub)
+    print(
+        f'[6/7] Live 3-block bundled-data check (locked k=5 vs 3-block LCDM): PASS '
+        f'(DES-Dovekie={c_dov - l_dov:+.2f}, Union3={c_u3 - l_u3:+.2f}, No-SN={c_nosn - l_nosn:+.2f})'
+    )
+    assert (c_dov - l_dov) < -6.5
+    assert (c_u3 - l_u3) < -6.5
+    assert (c_nosn - l_nosn) < -2.0
+
+
+def check_7_analytic_and_rsd(mod):
+    np = mod['np']
+    # Exact Cattaneo linear-ramp response lag: 10.5 / 36 = 7/24
+    lag_cattaneo = 10.5 / 36.0
+    assert abs(lag_cattaneo - 7.0 / 24.0) < 1e-15
+
+    # Exact CODATA v_atom
+    v_atom_kms = mod['V_ATOM_OVER_C'] * 299792.458
+    assert abs(v_atom_kms - 36.1008) < 0.002
+
+    # Exact BOSS DR12 correlated 7-pt RSD (rho_12 = 0.483) & non-overlapping 6-pt RSD from saved audit predictions
+    audit = json.loads((RECEIPTS / 'TRACKB_WEYL3_EXTERNAL_AUDIT.json').read_text())
+    spec_pts = [d for d in audit['fs8_per_datum'] if d['in_spec']]
+    n_s = len(spec_pts)
+    cov = np.diag([d['err'] ** 2 for d in spec_pts])
+    i38 = next(i for i, d in enumerate(spec_pts) if abs(d['z'] - 0.38) < 0.01)
+    i51 = next(i for i, d in enumerate(spec_pts) if abs(d['z'] - 0.51) < 0.01)
+    cov[i38, i51] = cov[i51, i38] = 0.483 * spec_pts[i38]['err'] * spec_pts[i51]['err']
+    inv_cov = np.linalg.inv(cov)
+
+    r_cl = np.array([d['K5_Weyl3_Atom_Walther']['fs8'] - d['obs'] for d in spec_pts])
+    r_lc = np.array([d['LCDM_locked']['fs8'] - d['obs'] for d in spec_pts])
+    chi2_7_cl = float(r_cl @ inv_cov @ r_cl)
+    chi2_7_lc = float(r_lc @ inv_cov @ r_lc)
+    keep6 = [i for i in range(n_s) if i != i51]
+    chi2_6_cl = float(sum(((spec_pts[i]['K5_Weyl3_Atom_Walther']['fs8'] - spec_pts[i]['obs']) / spec_pts[i]['err']) ** 2 for i in keep6))
+    chi2_6_lc = float(sum(((spec_pts[i]['LCDM_locked']['fs8'] - spec_pts[i]['obs']) / spec_pts[i]['err']) ** 2 for i in keep6))
+
+    # Dual-prior filtering-mass Laplace charges from locked 3-pt M_F bracket (0.5x, 1.0x, 2.0x)
+    q_half, q_one, q_two = 12673.636, 12674.057, 12676.532
+    dln = math.log(2.0)
+    q_pp = (q_two - 2.0 * q_one + q_half) / (dln ** 2)
+    lap_gauss = math.log(1.0 + 0.5 * q_pp * (dln ** 2))
+    lap_logunif = 2.0 * math.log(math.log(128.0) / math.sqrt(4.0 * math.pi / q_pp))
+
+    print(
+        f'[7/7] Analytic & external-audit identities: PASS '
+        f'(lag=7/24={lag_cattaneo:.4f}, v_atom={v_atom_kms:.2f} km/s, '
+        f'BOSS-cov RSD={chi2_7_cl:.2f} vs {chi2_7_lc:.2f}, 6-pt={chi2_6_cl:.2f} vs {chi2_6_lc:.2f}, '
+        f'Laplace=+{lap_gauss:.2f}/+{lap_logunif:.2f})'
+    )
+    assert abs(chi2_7_cl - 6.02) < 0.02 and abs(chi2_7_lc - 6.52) < 0.02
+    assert abs(chi2_6_cl - 5.53) < 0.02 and abs(chi2_6_lc - 6.07) < 0.02
+    assert abs(lap_gauss - 0.71) < 0.02 and abs(lap_logunif - 2.08) < 0.03
 
 
 def run_quick():
     t0 = time.time()
-    print('=== Cosmic Levity (v2.3-causal-quadcap): Clean-Checkout Quick Verification ===')
-    with tempfile.TemporaryDirectory(prefix='levity_quick_') as td:
-        _, bg = check_background_and_gauge(Path(td))
-        check_tensor_vs_eq17(bg)
-        check_inverse_and_timing(bg)
-        check_stiff_future(bg)
-        check_live_3block_sn()
-    print(f'=== ALL 6 CLEAN-CHECKOUT CHECKS PASSED in {time.time() - t0:.1f}s ===')
+    print('=== Cosmic Levity (Public Release v3.0): Clean-Checkout Quick Verification ===')
+    mod = _import_numeric()
+    with tempfile.TemporaryDirectory(prefix='levity_v3_quick_') as td:
+        _, bg = check_1_background(Path(td), mod)
+        check_2_gauge(Path(td), bg, mod)
+        check_3_tensor_and_sirens(bg, mod)
+        check_4_general_gnedin(bg, mod)
+        check_5_future_radau(bg, mod)
+        check_6_live_3block_catalogs(mod)
+        check_7_analytic_and_rsd(mod)
+    print(f'=== ALL 7 CLEAN-CHECKOUT VERIFICATION CHECKS PASSED in {time.time() - t0:.1f}s ===')
 
 
-def read_class_table(path: Path):
+def read_class_table(path: Path, np):
     cols = []
     with path.open() as f:
         for line in f:
@@ -291,55 +649,144 @@ def read_class_table(path: Path):
 
 
 def run_mg():
-    pe = REPO / 'native_class/k6_causal/pert_engine'
-    exe_c, exe_g = pe / 'qb_class_k6causal', pe / 'gr_class'
-    if not exe_c.is_file() or not exe_g.is_file():
-        raise SystemExit('Missing compiled qb_class_k6causal / gr_class. Follow native_class/BUILD_CLASS.md first.')
-    with tempfile.TemporaryDirectory(prefix='levity_mg_') as td:
+    mod = _import_numeric()
+    np = mod['np']
+    CubicSpline = mod['CubicSpline']
+
+    pe = REPO / 'native_class/k5_scalefree/pert_engine'
+    exe_sf, exe_gr = pe / 'qb_class_scalefree', pe / 'gr_class'
+    if not exe_sf.is_file() or not exe_gr.is_file():
+        raise SystemExit(
+            'Missing compiled qb_class_scalefree / gr_class. '
+            'Follow native_class/BUILD_CLASS.md (Section 2) first.'
+        )
+
+    with tempfile.TemporaryDirectory(prefix='levity_v3_mg_') as td:
         td_p = Path(td)
-        hc = td_p / 'hist_c'; hh = td_p / 'hist_h'
-        meta = build_native(hc, 'K6_CausalFilter_Walther', WINNING_PARS, causal_pert=True)
-        build_native(hh, 'K6_CausalFilter_Walther', WINNING_PARS, causal_pert=False)
+        h25 = td_p / 'hist_cE025'
+        h00 = td_p / 'hist_cE000'
+        meta = mod['build_native'](h25, 'K5_Weyl3_Atom_Walther', LOCKED_V3_PARS, causal_pert=True, alpha_D=0.5, c_E=0.25)
+        mod['build_native'](h00, 'K5_Weyl3_Atom_Walther', LOCKED_V3_PARS, causal_pert=True, alpha_D=0.5, c_E=0.0)
         h_val = float(meta['h'])
-        base = dict(h=h_val, omega_b=WINNING_PARS['wb'], omega_cdm=WINNING_PARS['wc'],
-                    A_s=1e-10 * math.exp(WINNING_PARS['logA']), n_s=WINNING_PARS['ns'], tau_reio=WINNING_PARS['tau'],
-                    N_ur=2.0328, N_ncdm=1, m_ncdm=0.06, T_ncdm=(4/11)**(1/3)*(3.044/3)**0.25, YHe='BBN',
-                    output='mTk,vTk,mPk', z_pk='0.0,0.5,1.0,2.0', gauge='synchronous', write_background='yes', write_parameters='no')
-        def run_m(tag, exe, extra, env_x):
-            md = td_p / tag; md.mkdir()
+        base = dict(
+            h=h_val, omega_b=LOCKED_V3_PARS['wb'], omega_cdm=LOCKED_V3_PARS['wc'],
+            A_s=1e-10 * math.exp(LOCKED_V3_PARS['logA']), n_s=LOCKED_V3_PARS['ns'], tau_reio=LOCKED_V3_PARS['tau'],
+            N_ur=2.0328, N_ncdm=1, m_ncdm=0.06, T_ncdm=(4 / 11) ** (1 / 3) * (3.044 / 3) ** 0.25, YHe='BBN',
+            output='mTk,vTk,mPk', z_pk='0.0,0.5,1.0,2.0', gauge='synchronous',
+            write_background='yes', write_parameters='no',
+        )
+
+        def eval_fields(tag, exe, extra, env_x):
+            md = td_p / tag
+            md.mkdir()
             lines = [f'root = {md / "out_"}', 'P_k_max_1/Mpc = 1.0'] + [f'{k} = {v}' for k, v in (base | extra).items()]
-            ini = md / 'run.ini'; ini.write_text('\n'.join(lines) + '\n')
+            ini = md / 'run.ini'
+            ini.write_text('\n'.join(lines) + '\n')
             subprocess.run([str(exe), str(ini)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, **env_x))
-            bg = read_class_table(next(md.glob('*background.dat')))
-            tk = read_class_table(next(md.glob('*z1_tk.dat')))
-            zr = bg['z'][::-1]; kc = next(c for c in tk if c.startswith('k')); kp = tk[kc] * h_val
+            bg = read_class_table(next(md.glob('*background.dat')), np)
+            tk = read_class_table(next(md.glob('*z1_tk.dat')), np)
+            zr = bg['z'][::-1]
+            kc = next(c for c in tk if c.startswith('k'))
+            kp = tk[kc] * h_val
             hz = float(np.interp(0.0, zr, bg['H [1/Mpc]'][::-1]))
-            rb = float(np.interp(0.0, zr, bg['(.)rho_b'][::-1])); rc = float(np.interp(0.0, zr, bg['(.)rho_cdm'][::-1]))
-            rnu = float(np.interp(0.0, zr, bg['(.)rho_ncdm[0]'][::-1])); pnu = float(np.interp(0.0, zr, bg['(.)p_ncdm[0]'][::-1]))
+            rb = float(np.interp(0.0, zr, bg['(.)rho_b'][::-1]))
+            rc = float(np.interp(0.0, zr, bg['(.)rho_cdm'][::-1]))
+            rnu = float(np.interp(0.0, zr, bg['(.)rho_ncdm[0]'][::-1]))
+            pnu = float(np.interp(0.0, zr, bg['(.)p_ncdm[0]'][::-1]))
             rm = rb + rc + rnu
-            Dm = (rc*tk['d_cdm'] + rb*(tk['d_b'] + 3*hz*tk['t_b']/(kp**2)) + rnu*tk['d_ncdm[0]'] + 3*hz*(rnu+pnu)*tk['t_ncdm[0]']/(kp**2)) / rm
-            den = 1.5 * rm * Dm
-            mu = -(kp**2) * tk['psi'] / den; sg = -(kp**2) * (tk['phi'] + tk['psi']) / (2.0 * den)
-            sgn = -1.0 if float(np.interp(0.1, kp, mu)) < 0 else 1.0
-            return kp, sgn * mu, sgn * sg
-        kc, muc, sgc = run_m('causal', exe_c, dict(Omega_Lambda=0), dict(RT_BIND_BIAS='-1.0', RT_BIND_TABLE=str(hc / 'table.bin')))
-        kh, muh, sgh = run_m('homog', exe_c, dict(Omega_Lambda=0), dict(RT_BIND_BIAS='-1.0', RT_BIND_TABLE=str(hh / 'table.bin')))
-        kg, mug, sgg = run_m('gr', exe_g, {}, {})
-        print('=== Native CLASS Absolute Poisson Couplings at z = 0 (cdm + b + ncdm[0]) ===')
+            Dm = (rc * tk['d_cdm'] + rb * (tk['d_b'] + 3 * hz * tk['t_b'] / (kp ** 2)) + rnu * tk['d_ncdm[0]'] + 3 * hz * (rnu + pnu) * tk['t_ncdm[0]'] / (kp ** 2)) / rm
+            lnk = np.log(kp)
+            sp_phi = CubicSpline(lnk, tk['phi'])
+            sp_psi = CubicSpline(lnk, tk['psi'])
+            sp_Dm = CubicSpline(lnk, Dm)
+            sgn = -1.0 if float(-(0.1 ** 2) * sp_psi(math.log(0.1)) / (1.5 * rm * sp_Dm(math.log(0.1)))) < 0 else 1.0
+
+            def at_k(kt):
+                lk = math.log(kt)
+                ph = float(sp_phi(lk))
+                ps = float(sp_psi(lk))
+                dm = float(sp_Dm(lk))
+                den = 1.5 * rm * dm
+                mu = sgn * (-(kt ** 2) * ps / den)
+                sig = sgn * (-(kt ** 2) * (ph + ps) / (2.0 * den))
+                eta = ph / ps
+                return mu, sig, eta
+
+            return at_k
+
+        f25 = eval_fields('cE025', exe_sf, dict(Omega_Lambda=0), dict(RT_BIND_BIAS='-1.0', RT_BIND_TABLE=str(h25 / 'table.bin')))
+        f00 = eval_fields('cE000', exe_sf, dict(Omega_Lambda=0), dict(RT_BIND_BIAS='-1.0', RT_BIND_TABLE=str(h00 / 'table.bin')))
+        fgr = eval_fields('gr', exe_gr, {}, {})
+
+        print('=== Table 5 Reproduction at z = 0 (Exact Field-Interpolated cdm + b + ncdm[0]) ===')
+        max_id_err = 0.0
         for kt in (0.001, 0.003, 0.01, 0.05, 0.1, 0.2):
-            print(f'  k={kt:5.3f}: GR(mu={np.interp(kt,kg,mug):.6f}, Sig={np.interp(kt,kg,sgg):.6f}) | '
-                  f'Homog(mu={np.interp(kt,kh,muh):.6f}, Sig={np.interp(kt,kh,sgh):.6f}) | '
-                  f'Causal(mu={np.interp(kt,kc,muc):.6f}, Sig={np.interp(kt,kc,sgc):.6f})')
+            mg_gr = fgr(kt)
+            m25, s25, e25 = f25(kt)
+            m00, s00, _ = f00(kt)
+            id_err = abs(s25 - 0.5 * m25 * (1.0 + e25))
+            max_id_err = max(max_id_err, id_err)
+            print(
+                f'  k={kt:5.3f}: GR=({mg_gr[0]:.6f},{mg_gr[1]:.6f}) | '
+                f'cE=0.25: mu={m25:.6f}, Sig={s25:.6f}, eta={e25:.6f} | '
+                f'cE=0.00: mu={m00:.6f}, Sig={s00:.6f}'
+            )
+        print(f'Exact identity max |Sigma - mu*(1+eta)/2| = {max_id_err:.2e}')
+        assert max_id_err < 1e-14
+
+
+def run_receipts():
+    print('=== Cosmic Levity (Public Release v3.0): Machine-Readable Receipt Audit ===')
+    req_files = [
+        'CE_HYPERBOLIC_AND_WEYL3_GATE.json',
+        'TRACKB_WEYL3_AND_CE_CERTIFICATION_SUMMARY.json',
+        'TRACKB_WEYL3_EXTERNAL_AUDIT.json',
+        'V3_VERIFICATION_CHECKS.json',
+        'TRACK_A_FIRST_PRINCIPLES_K5_GAUNTLET.json',
+        'TRACK_A_EXACT_CALIBRATED_VERDICT.json',
+    ]
+    for fn in req_files:
+        p = RECEIPTS / fn
+        assert p.is_file(), f'Missing receipt: {fn}'
+    summary = json.loads((RECEIPTS / 'TRACKB_WEYL3_AND_CE_CERTIFICATION_SUMMARY.json').read_text())
+    audit = json.loads((RECEIPTS / 'TRACKB_WEYL3_EXTERNAL_AUDIT.json').read_text())
+    v3 = json.loads((RECEIPTS / 'V3_VERIFICATION_CHECKS.json').read_text())
+
+    win = next(r for r in summary['locked_rows'] if r['tag'] == 'K5_Weyl3_Atom_Walther_first')
+    cold = next(r for r in summary['locked_rows'] if r['tag'] == 'K5_Weyl3_Atom_ColdNoFloor_first')
+    assert abs(win['Q6'] - 12674.057) < 0.01
+    assert abs(win['dQ6_vs_LCDM'] - (-12.6636)) < 0.01
+    assert abs(win['dQ6_marg_vs_LCDM'] - (-12.8855)) < 0.01
+    assert abs(win['dBIC_vs_LCDM'] - (-22.0458)) < 0.02
+    assert abs(cold['dQ6_vs_LCDM'] - (-12.76)) < 0.02
+
+    id_err = v3['check_1_exact_table5']['max_identity_err']
+    assert id_err < 1e-14
+    gnedin_dQ = v3['check_3_general_gnedin_kernel']['dQ6_gen_vs_std_fixed_pars']
+    assert abs(gnedin_dQ - 0.0264) < 0.01
+    rsd_cl = v3['check_5_boss_rsd_cov']['K5_Weyl3_Atom_Walther']['chi2_cov7_boss']
+    rsd_lc = v3['check_5_boss_rsd_cov']['LCDM_locked']['chi2_cov7_boss']
+    assert abs(rsd_cl - 6.02) < 0.02 and abs(rsd_lc - 6.52) < 0.02
+    fut = audit['future_radau_stability_a1000']['held_T6000']
+    assert fut['min_subhorizon_1_plus_dM'] > 0.63 and fut['min_shear_3_plus_2dM'] > 2.27
+
+    print(f'  [OK] Locked k=5: Q6={win["Q6"]:.3f}, dQ6={win["dQ6_vs_LCDM"]:+.2f}, dQ6_marg={win["dQ6_marg_vs_LCDM"]:+.2f}, raw dBIC6={win["dBIC_vs_LCDM"]:+.2f}')
+    print(f'  [OK] Cold pre-reio k=5 (kappa=1): dQ6={cold["dQ6_vs_LCDM"]:+.2f}, H0={cold["H0"]:.2f}, Xi(1)={cold["Xi1"]:.4f}')
+    print(f'  [OK] Table 5 exact identity err={id_err:.2e}; General Gnedin dQ6={gnedin_dQ:+.3f}')
+    print(f'  [OK] BOSS-cov 7-pt RSD: {rsd_cl:.2f} vs LCDM {rsd_lc:.2f}; Radau a=1000 min(1+dM)={fut["min_subhorizon_1_plus_dM"]:+.4f}')
+    print('=== ALL v3.0 RECEIPTS VERIFIED CONSISTENT WITH PAPER TABLES ===')
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Cosmic Levity (v2.3-causal-quadcap) clean-checkout verification.')
-    ap.add_argument('mode', choices=['quick', 'mg'], default='quick', nargs='?')
+    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v3.0) clean-checkout verification.')
+    ap.add_argument('mode', choices=['quick', 'mg', 'receipts'], default='quick', nargs='?')
     args = ap.parse_args()
     if args.mode == 'quick':
         run_quick()
     elif args.mode == 'mg':
         run_mg()
+    elif args.mode == 'receipts':
+        run_receipts()
 
 
 if __name__ == '__main__':

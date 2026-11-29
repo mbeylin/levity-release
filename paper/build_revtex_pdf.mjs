@@ -11,11 +11,11 @@
  */
 
 import fs from "node:fs";
-import { PAPER_DIR } from "../scripts/lib/paths.mjs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { execSync } from "node:child_process";
 
-const ROOT = PAPER_DIR;
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const MD_PATH = path.join(ROOT, "cosmic_levity_paper.md");
 const TEX_PATH = path.join(ROOT, "cosmic_levity_paper.tex");
 
@@ -163,8 +163,10 @@ function convertInline(text) {
         const arxivId = raw.replace(/^arXiv:/i, "");
         stash.push(`\\href{https://arxiv.org/abs/${arxivId}}{\\texttt{${escapeLatexText(raw)}}}`);
       } else {
-        const breakable = escapeLatexText(raw).replace(/\\_/g, "\\_\\allowbreak{}");
-        stash.push(`\\texttt{${breakable}}`);
+        const breakable = escapeLatexText(raw)
+          .replace(/\\_/g, "\\_\\allowbreak{}")
+          .replace(/\./g, ".\\allowbreak{}");
+        stash.push(`{\\small\\texttt{${breakable}}}`);
       }
       stitched += id;
     } else {
@@ -216,7 +218,7 @@ function convertFormattedFragment(frag, stash) {
     if (m[0].startsWith("@@")) {
       parts.push(m[0]);
     } else if (m[2] !== undefined) {
-      parts.push(`\\textbf{${convertFormattedFragment(m[2], stash)}}`);
+      parts.push(`{\\bfseries\\boldmath ${convertFormattedFragment(m[2], stash)}}`);
     } else if (m[3] !== undefined) {
       parts.push(`\\textit{${convertFormattedFragment(m[3], stash)}}`);
     }
@@ -296,7 +298,7 @@ function parseTable(startIdx, customLabel = null) {
     return mx;
   });
 
-  // Keep all standard tables (<= 12 cols) upright in portrait inline with prose; only rotate truly huge tables (>= 13 cols)
+  // Clean single-column table placement ([htbp] so tables sit right alongside their prose!)
   const isWide = ncols >= 13;
   const envName = isWide ? "sidewaystable" : "table";
   const useTabularX = !isWide && ncols <= 7;
@@ -309,10 +311,10 @@ function parseTable(startIdx, customLabel = null) {
   }
 
   if (useTabularX) {
-    // Compute proportional p{...} widths for text-heavy columns natively compatible with revtex4-2!
+    // Compute proportional p{...} widths for text-heavy columns cleanly within single-column \textwidth
     const compactCols = aligns.map((al, c) => colMaxLen[c] < 18);
     const nCompact = compactCols.filter(Boolean).length;
-    const availFrac = Math.max(0.45, 0.92 - nCompact * 0.11);
+    const availFrac = Math.max(0.45, 0.94 - nCompact * 0.11);
     const wrapWeights = colMaxLen.map((L, c) => (compactCols[c] ? 0 : Math.sqrt(Math.max(12, L))));
     const sumW = wrapWeights.reduce((a, b) => a + b, 0);
 
@@ -321,19 +323,23 @@ function parseTable(startIdx, customLabel = null) {
       const frac = Math.max(0.11, (availFrac * wrapWeights[c]) / sumW).toFixed(3);
       return `p{${frac}\\textwidth}`;
     });
-    out.push("\\footnotesize");
+    out.push("\\small");
     out.push("\\begin{adjustbox}{max width=\\textwidth}");
     out.push(`\\begin{tabular}{${colSpecs.join("")}}`);
     out.push("\\toprule");
     out.push(
       headers
-        .map((h, c) => (compactCols[c] ? `\\textbf{${convertInline(h)}}` : `{\\raggedright\\textbf{${convertInline(h)}}}`))
+        .map((h, c) =>
+          compactCols[c]
+            ? `{\\bfseries\\boldmath ${convertInline(h)}}`
+            : `{\\raggedright\\bfseries\\boldmath ${convertInline(h)}\\par}`
+        )
         .join(" & ") + " \\\\"
     );
     out.push("\\midrule");
     for (const r of dataRows) {
       const padded = Array.from({ length: ncols }, (_, k) =>
-        compactCols[k] ? convertInline(r[k] ?? "") : `{\\raggedright ${convertInline(r[k] ?? "")}}`
+        compactCols[k] ? convertInline(r[k] ?? "") : `{\\raggedright ${convertInline(r[k] ?? "")}\\par}`
       );
       out.push(padded.join(" & ") + " \\\\");
     }
@@ -341,11 +347,10 @@ function parseTable(startIdx, customLabel = null) {
     out.push("\\end{tabular}");
     out.push("\\end{adjustbox}");
   } else {
-    // Compact upright portrait table for 8-12 numeric columns (or landscape if >= 13)
-    const fontCmd = ncols >= 10 ? "\\scriptsize" : "\\footnotesize";
+    const fontCmd = ncols >= 10 ? "\\footnotesize" : "\\small";
     const maxW = isWide ? "\\textheight" : "\\textwidth";
     out.push(fontCmd);
-    out.push("\\setlength{\\tabcolsep}{3.5pt}");
+    out.push("\\setlength{\\tabcolsep}{4.5pt}");
     out.push(`\\begin{adjustbox}{max width=${maxW}}`);
     out.push(`\\begin{tabular}{${aligns.join("")}}`);
     out.push("\\toprule");
@@ -363,18 +368,28 @@ function parseTable(startIdx, customLabel = null) {
 }
 
 let eqCount = 0;
-function wrapDisplayMath(inner) {
+
+function wrapDisplayMathGroup(exprs) {
+  // Single-column layout: every equation flows naturally straight down the page (zero widetext zig-zags!).
+  if (exprs.length > 1) {
+    const linesOut = exprs.map((e) => {
+      eqCount++;
+      return `${e} \\label{eq:${eqCount}}`;
+    });
+    return `\\begin{gather}\n${linesOut.join(" \\\\\n")}\n\\end{gather}`;
+  }
+  const inner = exprs[0];
   eqCount++;
   const lbl = `\\label{eq:${eqCount}}`;
-  if (inner.length > 135) {
-    return `\\begin{equation}${lbl}\n\\resizebox{\\ifdim\\width>0.92\\linewidth 0.92\\linewidth\\else\\width\\fi}{!}{$\\displaystyle ${inner}$}\n\\end{equation}`;
+  if (inner.length > 185 && !inner.includes("\\begin{aligned}")) {
+    return `\\begin{equation}${lbl}\n\\resizebox{\\ifdim\\width>0.92\\textwidth 0.92\\textwidth\\else\\width\\fi}{!}{$\\displaystyle ${inner}$}\n\\end{equation}`;
   }
   return `\\begin{equation}${lbl}\n${inner}\n\\end{equation}`;
 }
 
 // Helper for indented math inside lists
 function wrapIndentedMath(inner) {
-  if (inner.length > 120) {
+  if (inner.length > 68) {
     return `\\[\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{$\\displaystyle ${inner}$}\\]`;
   }
   return `\\[${inner}\\]`;
@@ -484,7 +499,14 @@ while (idx < lines.length) {
       continue;
     }
     const cleanSub = subRaw.replace(/^[A-Z0-9]+\.\d+\s+/, "");
-    bodyLatex.push(`\n\\subsection{${convertInline(cleanSub)}}\n`);
+    if (cleanSub === "Acknowledgments") {
+      // Keep Acknowledgments heading + its short paragraph together on one page (zero hanging lines!)
+      bodyLatex.push(`\n\\Needspace{10\\baselineskip}\n\\section*{${convertInline(cleanSub)}}\n`);
+    } else if (cleanSub === "Data and Code Availability") {
+      bodyLatex.push(`\n\\section*{${convertInline(cleanSub)}}\n`);
+    } else {
+      bodyLatex.push(`\n\\subsection{${convertInline(cleanSub)}}\n`);
+    }
     idx++;
     continue;
   }
@@ -498,27 +520,30 @@ while (idx < lines.length) {
     continue;
   }
 
-  // Display math block ($$...$$ single line or multiline)
+  // Display math block ($$...$$ single line or multiline; auto-groups consecutive equations!)
   if (trimmed.startsWith("$$")) {
-    if (trimmed.endsWith("$$") && trimmed.length > 4) {
-      const inner = trimmed.slice(2, -2).trim();
-      bodyLatex.push(wrapDisplayMath(inner));
-      idx++;
-      continue;
-    } else {
-      let mathLines = [trimmed.slice(2)];
-      idx++;
-      while (idx < lines.length && !lines[idx].trim().endsWith("$$")) {
-        mathLines.push(lines[idx]);
+    const exprs = [];
+    while (idx < lines.length && lines[idx].trim().startsWith("$$")) {
+      const curT = lines[idx].trim();
+      if (curT.endsWith("$$") && curT.length > 4) {
+        exprs.push(curT.slice(2, -2).trim());
         idx++;
-      }
-      if (idx < lines.length) {
-        mathLines.push(lines[idx].trim().slice(0, -2));
+      } else {
+        let mathLines = [curT.slice(2)];
         idx++;
+        while (idx < lines.length && !lines[idx].trim().endsWith("$$")) {
+          mathLines.push(lines[idx]);
+          idx++;
+        }
+        if (idx < lines.length) {
+          mathLines.push(lines[idx].trim().slice(0, -2));
+          idx++;
+        }
+        exprs.push(mathLines.join("\n").trim());
       }
-      bodyLatex.push(wrapDisplayMath(mathLines.join("\n").trim()));
-      continue;
     }
+    bodyLatex.push(wrapDisplayMathGroup(exprs));
+    continue;
   }
 
   // Markdown figure + immediately following blockquote caption!
@@ -543,7 +568,7 @@ while (idx < lines.length) {
       [
         "\\begin{figure}[htbp]",
         "\\centering",
-        `\\includegraphics[width=\\linewidth]{${relPath}}`,
+        `\\includegraphics[width=0.98\\textwidth]{${relPath}}`,
         `\\caption{${convertInline(capText)}}`,
         "\\end{figure}",
       ].join("\n")
@@ -567,7 +592,7 @@ while (idx < lines.length) {
     continue;
   }
 
-  // Blockquote (e.g. Principle of Gravity and Levity)
+  // Blockquote (e.g. The Principle of Cosmic Levity -> classic REVTeX quote)
   if (trimmed.startsWith("> ")) {
     const qLines = [];
     while (idx < lines.length && lines[idx].trim().startsWith("> ")) {
@@ -575,7 +600,7 @@ while (idx < lines.length) {
       idx++;
     }
     bodyLatex.push(
-      `\\begin{quote}\n\\noindent ${convertInline(qLines.join(" "))}\n\\end{quote}`
+      `\\Needspace{7\\baselineskip}\n\\begin{quote}\n\\noindent ${convertInline(qLines.join(" "))}\n\\end{quote}`
     );
     continue;
   }
@@ -671,8 +696,9 @@ while (idx < lines.length) {
   bodyLatex.push(convertInline(pLines.join(" ")) + "\n");
 }
 
-// Assemble full REVTeX 4.2 LaTeX document (dedicated title page so Sec. 1 starts on Page 2; clean date without "Dated:" brackets)
-const tex = `\\documentclass[aps,prd,onecolumn,11pt,titlepage,nofootinbib,floatfix]{revtex4-2}
+// Assemble exact v1/v2 classic REVTeX 4.2 single-column APS PRD arXiv preprint LaTeX
+// (identical visual DNA to v1/v2: lmodern, classic REVTeX headings, tightenlines + raggedbottom for zero awkward whitespace!)
+const tex = `\\documentclass[aps,prd,onecolumn,11pt,tightenlines,nofootinbib,floatfix]{revtex4-2}
 
 \\usepackage[utf8]{inputenc}
 \\usepackage[T1]{fontenc}
@@ -683,22 +709,39 @@ const tex = `\\documentclass[aps,prd,onecolumn,11pt,titlepage,nofootinbib,floatf
 \\usepackage{booktabs}
 \\usepackage{adjustbox}
 \\usepackage{rotating}
+\\usepackage{enumitem}
+\\usepackage{placeins}
+\\usepackage{needspace}
 \\usepackage{xcolor}
-\\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Cosmic Levity: Late-Time Acceleration From Baryonic Structure Formation},pdfauthor={Mark Beylin},pdfsubject={Cosmology, Modified Gravity, Dark Energy, Standard Sirens}]{hyperref}
 
 \\makeatletter
 \\def\\Dated@name{}
-\\def\\frontmatter@RRAPformat#1{\\vskip 6pt\\begingroup\\centering\\small \\@date\\par\\endgroup\\vskip 10pt}
+\\def\\frontmatter@title@above{\\vspace*{0.55in}}
+\\def\\frontmatter@title@below{\\addvspace{18pt}}
+\\def\\frontmatter@RRAPformat#1{\\vskip 14pt\\begingroup\\centering\\small \\@date\\par\\endgroup\\vskip 28pt}
+\\setlength{\\@fptop}{0pt}
+\\setlength{\\@fpsep}{16pt}
+\\setlength{\\@fpbot}{0pt plus 1fil}
 \\makeatother
 
+\\raggedbottom
+\\widowpenalty=10000
+\\clubpenalty=10000
+\\setlist{leftmargin=2.0em, itemsep=4pt, topsep=5pt, parsep=0pt, partopsep=0pt}
 \\renewcommand{\\arraystretch}{1.18}
-
 \\renewcommand{\\thesection}{\\arabic{section}}
 \\renewcommand{\\thesubsection}{\\thesection.\\arabic{subsection}}
 \\renewcommand{\\thetable}{\\arabic{table}}
 
 \\setlength{\\parskip}{0.35em}
 \\setlength{\\tabcolsep}{5pt}
+\\setlength{\\textfloatsep}{14pt plus 2pt minus 2pt}
+\\setlength{\\intextsep}{14pt plus 2pt minus 2pt}
+\\renewcommand{\\topfraction}{0.88}
+\\renewcommand{\\bottomfraction}{0.80}
+\\renewcommand{\\textfraction}{0.12}
+\\renewcommand{\\floatpagefraction}{0.75}
 \\emergencystretch=2em
 
 \\begin{document}
@@ -709,16 +752,24 @@ const tex = `\\documentclass[aps,prd,onecolumn,11pt,titlepage,nofootinbib,floatf
 \\date{${dateStr}}
 
 \\begin{abstract}
+\\linespread{1.16}\\selectfont
 ${abstractParas.join("\n\n")}
 \\end{abstract}
 
 \\maketitle
+\\clearpage
 
 ${bodyLatex.join("\n\n")}
 
+\\FloatBarrier
+\\begingroup
+\\setlength{\\bibsep}{1.5pt}
+\\let\\olditem\\bibitem
+\\renewcommand{\\bibitem}[1]{\\vspace{-2.8pt}\\olditem{#1}}
 \\begin{thebibliography}{99}
 ${refItems.map((r, k) => `\\bibitem{ref${k + 1}} ${convertInline(r)}`).join("\n")}
 \\end{thebibliography}
+\\endgroup
 
 \\end{document}
 `;
@@ -730,7 +781,7 @@ console.log(`Wrote REVTeX 4.2 source: ${TEX_PATH} (${tex.split("\n").length} lin
 for (let pass = 1; pass <= 2; pass++) {
   console.log(`Running pdflatex pass ${pass}...`);
   execSync(
-    `/Library/TeX/texbin/pdflatex -interaction=nonstopmode -halt-on-error cosmic_levity_paper.tex`,
+    `${fs.existsSync("/Library/TeX/texbin/pdflatex") ? "/Library/TeX/texbin/pdflatex" : "pdflatex"} -interaction=nonstopmode -halt-on-error cosmic_levity_paper.tex`,
     { cwd: ROOT, stdio: "pipe" }
   );
 }

@@ -3,86 +3,77 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24583864.svg)](https://doi.org/10.5281/zenodo.24583864)
 
 **Author:** Mark Beylin (Independent Researcher)  
-**Date:** November 27, 2026  
-**Repository:** https://github.com/mbeylin/levity-release (release tag `v2.3-causal-quadcap`)  
+**Date:** November 28, 2026  
+**Public Release:** `v3.0` (`https://github.com/mbeylin/levity-release`)  
 **Zenodo All-Versions Concept DOI:** https://doi.org/10.5281/zenodo.24583864  
-**Preprint PDF:** [`paper/cosmic_levity_paper.pdf`](paper/cosmic_levity_paper.pdf) (REVTeX 4.2, 62 references)  
+**Preprint PDF:** [`paper/cosmic_levity_paper.pdf`](paper/cosmic_levity_paper.pdf) (REVTeX 4.2, 22 pages, 66 references)  
 **Canonical Markdown:** [`paper/cosmic_levity_paper.md`](paper/cosmic_levity_paper.md)  
-**Supplement (Archived v1 / $k=7$ Validation Gates):** [`paper/COSMIC_LEVITY_SUPPLEMENT.md`](paper/COSMIC_LEVITY_SUPPLEMENT.md)
+**LaTeX Source:** [`paper/cosmic_levity_paper.tex`](paper/cosmic_levity_paper.tex)
 
-This repository contains the self-contained, path-independent reproducibility package for *Cosmic Levity: Late-Time Acceleration From Baryonic Structure Formation*: the compiled REVTeX 4.2 preprint and LaTeX source, all six publication vector figures, the clean-checkout quick verifier (`reproduce.py`), dedicated scripts for the 400-draw conditional inverse source reconstruction, live four-catalog SN swaps, and symbolic `QuadCap_RT` UV/attractor stability theorem, pinned upstream `CLASS` build instructions (`native_class/BUILD_CLASS.md`), both strictly $k = 6$ covariant perturbation engine patches (`qb_class_k6causal` and `qb_class_quadcap`), archived instantaneous $k = 6$ Jeans and $k = 7$ v1 benchmarks, machine-readable JSON audit receipts, and public cosmological datasets.
-
----
-
-## Core Proposal & Headline Results ($k = 6$, Fully Causal, Covariant, No Fitted Continuous Threshold or Lag Parameters)
-
-Cosmic Levity is a six-parameter ($\Delta k = 0$ vs. flat $\Lambda$CDM) nonlocal extension of General Relativity with no cosmological constant ($\Lambda_{\rm eff} = 0$), constant scalar-sector Planck mass ($M_{\rm eff}^2 = 1$), causal signal speed $v_s = c$, and no dark-energy fluid or scalar field. Replacing $\Omega_\Lambda$ with a single infrared mass scale $M_{\rm RT}^2 = (2.983 \pm 0.018)\,H_0^2$ (3-block Hessian error), the primary bare-`RT` model couples Maggiore's covariantly conserved transverse-projected trace stress to a critically damped relativistic Cattaneo order-parameter field $P(x)$ sourced by the exact Doroshkevich–Lee–Shandarin one-axis collapse fraction $p_F(x)$ smoothed at the linear-theory **Gnedin (2000) baryon filtering mass $M_F(z)$** using four published Ly$\alpha$-forest IGM temperature anchors $T_0(z)$ (Walther 2018; Walther et al. 2019):
-
-$$G_{\mu\nu} - M_{\rm RT}^2\Bigl(-g_{\mu\nu}\,\chi(P)\Bigr)^T = \frac{8\pi G}{c^4}\,T_{\mu\nu}^{\rm mat}, \qquad \chi(P) = 4P(1 - P),$$
-$$\bigl(-\Box_{\rm ret} + 3\Theta\,u_m^\mu\nabla_\mu + 4\Theta^2\bigr)\,P(x) = 4\Theta^2\,p_F(x), \qquad \Theta \equiv \nabla_\mu u_m^\mu.$$
-
-### Locked Six-Block Full-CMB Native `CLASS` Results (`N_6 = 11,875`, `ln N_6 = 9.3822`)
-Evaluated on six non-overlapping datasets (`CamSpec PR4` + `lowTT` + `SimAll lowEE` + `DESI DR2 BAO` + `DES-Dovekie 1,820 SNe` + `ACT/Planck × unWISE` lensing):
-
-- **Primary Bare-`RT` Baseline (`qb_class_k6causal`, `pars[3] == 9`, exact $\bar{p}_F'$ Hermite gauge channel):**
-  - $Q_6 = 12673.1994$, hybrid nuisance-marginalized $Q_{6,\rm marg} = 12722.5320$ (analytic $M_B$ SN + 4-replica SMC over 36 lensing nuisances, SE $= 0.053\,Q$ + profiled Planck PR4 CMB nuisances).
-  - **$\Delta Q_6 = -13.521$**, **$\Delta Q_{6,\rm marg} = -13.590$**, **$\Delta\mathrm{BIC}_6 = -13.521$** vs. flat $\Lambda$CDM ($12686.7206$), two-start locked spread $0.0639\,Q$.
-  - **Exact baseline six-parameter tuple:** $\omega_b = 0.02222339$, $\omega_c = 0.11912634$, $\ln(10^{10} A_s) = 3.04200489$, $n_s = 0.96335213$, $\tau_{\rm reio} = 0.05465642$, $m^2 = 16.37720574$ ($H_{100}^2$ units; $H_0 = 67.578\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $S_8 = 0.8281$, $w_{\rm eff}(0) = -0.8949$, $z_{\rm pk} = 1.0402$, $\Xi(1) = 0.8729$).
-  - Compiled from `CLASS v3.3.3` patched from pinned `mochi_class_public` commit `2b0b16e4601effe416714ad330d2ee8cad289e4c` (`qb_class_k6causal` SHA-256 `5bc3eee324546905...`), with `classy v3.3.4` for live $\sigma(M)$.
-- **Stabilized Pure-Metric Quadratic Horizon Capacitor (`QuadCap_RT`, `qb_class_quadcap`, `pars[3] == 10`, $\beta_1 = 2 M_{\rm RT}^2$, $|\delta_{M,\rm cap}| = 1$):**
-  - Adds $-\beta_1(S_\mu S_\nu - g_{\mu\nu} S_\alpha S^\alpha)$ directly to the conserved geometric stress tensor: uniquely UV-stable in power at high $k$ ($C_{\rm split} \equiv 0$), eliminates future tensor ($1 + \delta_M > 0$), helicity-1 vector, and Bianchi-I shear ($3 + 2\delta_M > +1.00$) anti-damping instabilities across the attractor family $\chi \propto a^{-s}$ ($0 \le s < 2$: de Sitter plateau for $s = 0$, accelerating power-law scaling $a \propto t^{2/s}$ for $0 < s < 2$).
-  - **Post-reionization locked:** $Q_6 = 12675.1419$ ($\Delta Q_6 = -11.58$, hybrid $\Delta Q_{6,\rm marg} = -11.84$, two-start spread $0.0073\,Q$), $H_0 = 68.153$, $S_8 = 0.8295$, $w_{\rm eff}(0) = -0.933$, $\Xi(1) = 0.8820$, $\mu_{\rm abs}(0.1, 0) = 1.000064$, $\Sigma_{\rm abs} = 0.999998$, pure-gauge residual $2.47\times 10^{-10}$, exact $\beta_1 \to 0$ regression $|\Delta Q_6| = 4.9\times 10^{-7}$; live-`classy` 3-block SN swaps beat $\Lambda$CDM across DES-Dovekie ($-9.37$), Pantheon+ ($-8.04$), Union3 ($-8.57$), and No-SN ($-4.97$).
-  - **Cold pre-reionization locked (adiabatic, no $v_{bc}$):** $Q_6 = 12675.86$ ($\Delta Q_6 = -10.87$, $\Delta Q_{6,\rm marg} = -10.77$, $H_0 = 67.62$, $S_8 = 0.8220$, $\Xi(1) = 0.9009$ inside the 68% CI of all five LVK GWTC-4.0 v2 chains).
-  - Receipts: [`receipts/QUADCAP_GATE_CHECK.json`](receipts/QUADCAP_GATE_CHECK.json), [`receipts/QUADCAP_Q6_CERTIFICATION_SUMMARY.json`](receipts/QUADCAP_Q6_CERTIFICATION_SUMMARY.json), [`receipts/QUADCAP_EXTERNAL_AUDIT.json`](receipts/QUADCAP_EXTERNAL_AUDIT.json), [`receipts/QUADCAP_UV_STABILITY_THEOREM.json`](receipts/QUADCAP_UV_STABILITY_THEOREM.json).
-- **Model-selection accounting & key robustness audits:**
-  - **Three-point local profile-Laplace filtering-scale estimate** ($M/M_F \in [1/8, 16]$, width $\ln 128$, cost $+2.26$): **$\Delta Q_{6,\rm eff} = -11.27$** (approx. $280:1$); **worst-case 64-model catalog discrete penalty** ($+2\ln 64 = +8.32$): **$-5.20$** ($\approx 13.5:1$); transferred 3-block 64-model equal-weight menu ($+4.49$): **$-9.04$** ($\approx 92:1$).
-  - **Pure synchronous-gauge time-shift verification (`receipts/V22_GAUGE_AND_MG_AUDIT.json`):** Exact $\bar{p}_F'$ Hermite spline cancels pure residual gauge shifts to **$2.88\times 10^{-11}$** (`qb_class_k6causal`) and **$2.47\times 10^{-10}$** (`qb_class_quadcap`).
-  - **True absolute Poisson couplings (`cdm + b + ncdm[0]` $\Delta_m$, validated `1.000000` on `gr_class` $\Lambda$CDM):** Bare `RT` at $z = 0, k = 0.10\,\mathrm{Mpc}^{-1}$ gives $\mu_{\rm abs} = 1.000062$, $\Sigma_{\rm abs} = 0.999997$ ($\Sigma_{\rm caus}/\Sigma_{\rm hom} = 1.000000$ to six decimals).
-  - **Gnedin's general filtering ODE (Section 4.2):** $Q_6 = 12673.2849$, $Q_{6,\rm marg} = 12722.6216$ ($\Delta Q_6 = +0.0855$ vs. EdS kernel; $-13.436$ vs. $\Lambda$CDM).
-  - **Truly live-source SN-catalog swaps & No-SN (zero SN-trained template):** DES-Dovekie ($\Delta\chi^2_3 = -10.68$), Pantheon+ ($-8.78$), Union3 ($-10.99$), and No supernovae ($-5.76$), locking $H_0 = 67.49\text{--}67.57$ and $\Xi(1) = 0.8737\text{--}0.8741$.
-  - **Conditional expansion-based inverse source reconstruction (`receipts/V22_INVERSE_AND_TIMING.json`, 400 archived draws + $5\times 5$ Hessian covariance):** Self-test accurate to $2.16\times 10^{-5}$ in $p_F$; on 400 Gaussian/Hessian draws of flat $w_0 w_a$CDM fitted to Planck + DESI DR2 + DES-Dovekie, $100\%$ require an interior peak ($z_{\rm pk} = 0.71^{+0.21}_{-0.11}$), $100\%$ satisfy $p_{F,\rm req} \in [0, 1]$ across $z \in [0, 4]$, $85.2\%$ satisfy the stricter Doroshkevich–Lee–Shandarin Gaussian ceiling $[0, 0.920324]$, and baryonic $p_F(z)$ lies inside the pointwise $95\%$ band across $z \in [0, 4]$.
+This repository is the self-contained, path-independent reproducibility package for **Cosmic Levity (Public Release `v3.0`)**. Anyone cloning this repository can immediately validate the complete five-parameter modeling chain—from background integration, synchronous-gauge covariance, general Gnedin filtering, gravitational-wave propagation, and far-future de Sitter stability to live bundled-data likelihoods, native `CLASS` perturbation transfers, publication figures, and REVTeX 4.2 PDF compilation.
 
 ---
 
-## Quickstart: Clean-Checkout Independent Verification
+## Core Proposal & Headline Results (`v3.0`, Five Parameters, Zero Dark-Energy Parameters)
 
-### 1. Install Dependencies & Run Fast Quick Verifier (~1 min)
+**Cosmic Levity** proposes that late-time cosmic acceleration is the causal, horizon-scale geometric counterpart to the irreversible emergence of macroscopic cosmic structure. Setting the cosmological constant strictly to zero ($\Lambda_{\rm eff} = 0$) while preserving exact covariant matter conservation ($\nabla^\mu T_{\mu\nu}^{\rm mat} = 0$), constant local atomic clocks, and an unmodified scalar Planck mass ($M_{\rm eff}^2 = 1$), we construct a concrete **five-parameter** realization—**one fewer free parameter than six-parameter flat $\Lambda$CDM**, with no fitted dark-energy amplitude and no fitted infrared mass scale $M_{\rm RT}$.
+
+Ordinary baryonic gas collapsing into the cosmic web (tracked by the Doroshkevich–Lee–Shandarin one-axis collapse fraction $p_F$ smoothed at the linear **Gnedin (2000) baryon filtering mass $M_F(z)$** anchored to Ly$\alpha$-forest IGM temperatures; Walther 2018; Walther et al. 2019) dynamically charges a causally transported geometric relaxation scalar $q$ scaled against hydrogen's atomic velocity dispersion ($v_{\rm atom} = \sqrt{\mathrm{Ry}/m_p} = 36.10\,\mathrm{km\,s^{-1}}$) and regulated by a self-limiting geometric memory vector $A_\mu$ with Weyl weight $w = 3$ and Weyl-electric regulator $(c_E, \alpha_D) \equiv (1/4, 1/2)$:
+
+$$G_{\mu\nu} + g_{\mu\nu} q - \bigl(\nabla_\mu A_\nu + \nabla_\nu A_\mu - g_{\mu\nu}\nabla_\alpha A^\alpha\bigr) + \bigl(A_\mu A_\nu - g_{\mu\nu} A_\alpha A^\alpha\bigr) + c_E\bigl(\hat{u}_\mu E_\nu + \hat{u}_\nu E_\mu\bigr) = 8\pi G\,T_{\mu\nu}^{\rm mat},$$
+
+$$u_m^\mu\bigl(\nabla_\mu - 3 A_\mu\bigr)q + \nabla_\mu J_Q^\mu = \kappa\,\frac{8\pi G\rho_b}{3}\,\frac{\Theta R_{F,\rm phys}}{v_{\rm atom}}\,\chi(P)\,\bigl[u_m^\mu\nabla_\mu P\bigr]_+, \qquad \kappa \equiv 1, \quad \chi(P) = 4P(1 - P).$$
+
+### Locked Six-Block Native `CLASS` Results (`N_6 = 11,875`, `ln N_6 = 9.3822`)
+Evaluated natively in modified `CLASS v3.3.3` (`qb_class_scalefree`, `sf_mode == 12`, $c_E = 0.25$, $\alpha_D = 0.5$) across six non-overlapping datasets (`Planck PR4 CamSpec` + `Commander lowTT` + `SimAll lowEE` + `ACT/Planck × unWISE 3×2pt` + `DESI DR2 BAO` + `DES-Dovekie 1,820 SNe`):
+
+- **Fit & model selection vs. six-parameter flat $\Lambda$CDM ($Q_6 = 12686.72$):**
+  - **$Q_6 = 12674.06$** (**$\Delta Q_6 = -12.66$**), hybrid nuisance-marginalized **$Q_{6,\rm marg} = 12723.24$** (**$\Delta Q_{6,\rm marg} = -12.89$**), two-start locked spread $0.004\,Q$.
+  - **Raw $\Delta\mathrm{BIC}_6 = -22.05$** ($-22.27$ marg); **$-21.34$** / **$-19.97$** with Gaussian ($\sigma = \ln 2$: $+0.71$) / wider log-uniform ($[1/8, 16]$: $+2.08$) filtering-mass Laplace charges; **$-12.34$ to $-14.54$** (Gaussian) or **$-10.97$ to $-13.16$** (log-uniform) under explicit 30-candidate charging-law and weight-selection trial charges.
+- **Exact Table 7 locked five-parameter tuple:**
+  - $\omega_b = 0.02219485$, $\omega_c = 0.11961612$, $\ln(10^{10} A_s) = 3.03775526$, $n_s = 0.96300341$, $\tau_{\rm reio} = 0.05256058$.
+  - **Parameter-free predictions:** $H_0 = 67.610\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ (spanning $67.3\text{--}67.9$ across $M_F$ and IGM thermal brackets), $w_{\rm eff}(0) = -0.853$, $w_{\rm eff} = -1$ crossing and $+8.76\%$ relaxation-density peak at $z = 0.432$, acceleration onset at $z = 0.757$, and standard-siren distance ratio **$\Xi(1) = 0.8776$** ($c_T \equiv c$; native plateau $\Xi(10) = 0.8566$, finite-$z \le 3$ template $\Xi_0 = 0.847, n = 2.20$, LVK flat-$\Lambda$CDM $c_M = -0.582$).
+- **Key robustness & external checks:**
+  - **Locked-endpoint catalog swaps:** Pantheon+ ($\Delta Q_6 = -10.02$), Union3 ($-13.14$), and supernova-free 5-block data ($-7.99$).
+  - **General growth-dependent Gnedin (2000) filtering ODE:** Shifts $M_F(0)$ by $-20.5\%$ while self-compensating to $H_0 = 67.58$ and $\Delta Q_6 = +0.026$ ($\Delta Q_6 = -12.63$ vs. $\Lambda$CDM).
+  - **Pre-reionization IGM thermal suite:** Strictly locked $k = 5$ ($\kappa \equiv 1$) succeeds on both post-reionization ($-12.66$) and unheated cold pre-reionization gas ($-12.76$); floating $\kappa$ ($k = 6$) spans $\hat{\kappa} \in [0.907, 1.029]$ with $\Delta Q_6 \in [-12.31, -13.03]$ across all four histories.
+  - **External growth & scalar-sector GR recovery:** BOSS-covariance 7-pt RSD $\chi^2 = 6.02$ vs. $\Lambda$CDM $6.52$ (non-overlapping 6-pt: $5.53$ vs. $6.07$); exact field-interpolated Table 5 gives $|\Sigma - \mu(1+\eta)/2| = 2.2\times 10^{-16}$ with subhorizon deviations $\sim 10^{-5}$ at $k = 0.1\,\mathrm{Mpc}^{-1}$ and $\sim 10^{-3}$ at $k = 0.01\,\mathrm{Mpc}^{-1}$.
+  - **Far-future background evolution ($a = 1 \to 1000$):** Stiff `Radau` integration stays strictly ghost/anti-damping free ($\min(1+\delta_M) = +0.638 > 0$, $\min(3+2\delta_M) = +2.277 > 2$, $\varepsilon_H < 0 \to 0^-$) and relaxes smoothly toward General-Relativistic de Sitter ($w_{\rm eff}(1000) = -0.987$, $\delta_M(1000) = -0.012$).
+
+---
+
+## Quickstart: Immediate Clean-Checkout Validation
+
+### 1. Install Dependencies & Run Full Modeling-Chain Verifier (~30–45 s, No `CLASS` Compile Needed)
 ```bash
 pip install -r requirements.txt
 python reproduce.py quick
 ```
-`reproduce.py quick` verifies six checks on the locked bare-`RT` baseline from scratch: (1) background integration & Bianchi conservation (`< 1e-9`), (2) pure synchronous-gauge time-shift test (`2.9e-11`), (3) direct `tensor.h` ODE vs. Eq. (17) (`3.6e-9`), (4) exact algebraic inverse-reconstruction self-test (`2.2e-5`) & analytic timing, (5) stiff `Radau` future integration (`a = 2.98 / 4.35`), and (6) a fast fixed-tuple 3-block check on bundled DES-Dovekie + DESI DR2 + CMB.
+`reproduce.py quick` runs seven live end-to-end checks directly from the Table 7 five-parameter tuple using only `numpy`, `scipy`, `classy`, and the bundled public datasets in `data/`:
+1. Locked five-parameter background integration ($H_0$, $w_{\rm eff}(0)$, $z_{\rm pk}$, $z_{w=-1}$, $\Xi(1)$, Bianchi $< 10^{-8}$, strict active-branch monotonicity $\min_{z\le 30}\bar{P}' > 0$).
+2. Pure synchronous-gauge residual time-shift tests on `table.bin` and the Weyl-3 charging + $c_E$ regulator equations.
+3. Direct `tensor.h` gravitational-wave propagation ODE vs. exact $\Xi(z)$ integral (`< 1e-6`), $z \le 3$ template error, $\Xi(10)$, and LVK $c_M$.
+4. Exact general growth-dependent Gnedin (2000) filtering ODE coupled to the accelerating background.
+5. Stiff implicit `Radau` far-future integration to $a = 1000$.
+6. Live 3-block bundled-data comparison on DESI DR2 + DES-Dovekie, Union3, and No-SN vs. flat $\Lambda$CDM.
+7. Exact Cattaneo lag ($7/24$), CODATA $v_{\rm atom}$, BOSS-covariance 7-pt / 6-pt RSD, and dual-prior Laplace charges.
 
-### 2. Full Dedicated Reproduction Scripts (Bundled Public Data, No `CLASS` Compile Needed)
+### 2. Instant Receipt Cross-Check (<1 s, Python Standard Library Only)
 ```bash
-# Full 400-draw flat-w0waCDM Hessian posterior & conditional inverse source reconstruction (Section 6.1, Fig. 6)
-python scripts/k6_causal/reconstruct_inverse_source.py
-
-# Full Table 3 live-source 3-block optimizations across DES-Dovekie, Pantheon+, Union3, and No-SN
-python scripts/k6_causal/run_live_sn_catalog_swaps.py
-
-# Zero-dependency Node.js symbolic proof of QuadCap_RT UV stability (C_split = 0) & attractor family (Section 7.2)
-node scripts/k6_quadcap/verify_quadcap_uv_theorem.mjs
+python reproduce.py receipts
 ```
+Cross-checks every machine-readable `v3.0` JSON receipt in `receipts/` against the headline numbers reported in `paper/cosmic_levity_paper.md`.
 
-### 3. Build Pinned Native `CLASS` Binaries & Verify Gauge + Absolute $(\mu_{\rm abs}, \Sigma_{\rm abs})$
-Follow [`native_class/BUILD_CLASS.md`](native_class/BUILD_CLASS.md) to clone pinned `mochi_class_public` (`2b0b16e4601effe416714ad330d2ee8cad289e4c`), compile `qb_class_k6causal`, `qb_class_quadcap`, and `gr_class`, and run:
+### 3. Build Native `CLASS` Binary (`qb_class_scalefree`) & Reproduce Table 5 Perturbation Transfers
+Follow [`native_class/BUILD_CLASS.md`](native_class/BUILD_CLASS.md) to build `qb_class_scalefree` (`sf_mode == 12`, $c_E = 0.25$, $\alpha_D = 0.5$) and `gr_class` from pinned upstream `mochi_class_public` commit `2b0b16e4601effe416714ad330d2ee8cad289e4c`, then run:
 ```bash
 python reproduce.py mg
 ```
 
-### 4. Recompile Preprint PDF From Canonical Markdown (Node.js $\ge 18$ + `pdflatex`)
+### 4. Regenerate All 4 Publication Vector Figures & Recompile the 22-Page REVTeX 4.2 PDF
 ```bash
+python paper/generate_v3_figures.py
 node paper/build_revtex_pdf.mjs
-```
-
-### 5. Archived v1 / `Branch T` / LVK GWTC-4.0 v2 Audits (Zero-Dependency Node.js $\ge 18$)
-```bash
-node scripts/verify_front1_baryon_qb_budget_and_smoothing.mjs
-node scripts/verify_p01_neutrino_and_p05_bianchi.mjs
-node scripts/verify_unified_paper_tables.mjs
-node scripts/verify_union3_addon.mjs
-bash scripts/fetch_gwtc4_v2.sh && node scripts/verify_gwtc4_v2_audit.mjs
 ```
 
 ---
@@ -92,47 +83,40 @@ bash scripts/fetch_gwtc4_v2.sh && node scripts/verify_gwtc4_v2_audit.mjs
 ```text
 levity-release/
 ├── README.md
-├── requirements.txt                         # Pinned Python dependencies (numpy, scipy, classy, matplotlib)
-├── reproduce.py                             # Clean-checkout verifier (`quick` and `mg` modes)
+├── requirements.txt                              # Python dependencies (numpy, scipy, classy, matplotlib)
+├── reproduce.py                                  # Clean-checkout v3.0 verifier (`quick`, `mg`, `receipts`)
 ├── paper/
-│   ├── cosmic_levity_paper.pdf              # Compiled REVTeX 4.2 preprint (Nov 27, 2026, 62 references)
-│   ├── cosmic_levity_paper.tex              # Generated LaTeX source (with automatic \label/\eqref)
-│   ├── cosmic_levity_paper.md               # Canonical Markdown manuscript
-│   ├── COSMIC_LEVITY_SUPPLEMENT.md          # Archived v1 (k=7) companion supplement & validation gates
-│   ├── build_revtex_pdf.mjs                 # Markdown -> REVTeX 4.2 -> PDF compiler
-│   ├── generate_k6_figures.py               # Publication figure generator (Figures 1-6, PNG/PDF)
-│   └── figures/                             # fig_k6_{1..6}_*.{png,pdf} + archived v1 figures
-├── receipts/                                # Machine-readable JSON audit receipts (zero host paths)
-│   ├── V22_GAUGE_AND_MG_AUDIT.json          # Pure time-shift gauge test (2.9e-11) & absolute mu/Sigma
-│   ├── V22_INVERSE_AND_TIMING.json          # Conditional inverse p_F(z), 400 draws, 5x5 covariance, timing
-│   ├── V22_CLAUDE_V15_ADDITIONS.json        # 3x3 rate-mass grid, 3-pt Laplace, a=2.98/4.35, z_re scan
-│   ├── V22_CHECKPOINT_SUMMARY.json          # Consolidated bare-RT locked endpoints & live-source SN swaps
-│   ├── QUADCAP_GATE_CHECK.json              # QuadCap_RT gauge test (2.5e-10), beta_1->0 regression, mu/Sigma
-│   ├── QUADCAP_Q6_CERTIFICATION_SUMMARY.json# QuadCap_RT locked 6-block endpoints (hot, cold, cap=1.2, homog, liveD)
-│   ├── QUADCAP_EXTERNAL_AUDIT.json          # QuadCap_RT LVK, RSD, PV, S8, H0, SN swaps, Radau future
-│   ├── QUADCAP_UV_STABILITY_THEOREM.json    # Symbolic C_split=(2-p)phi & attractor eigenvalue verification
-│   ├── GWTC4_V2_REAL_DATA_AUDIT.json        # Official LVK GWTC-4.0 v2 conditioned audit
-│   └── ... (all v2.1 / k=6 Jeans / k=7 benchmark receipts)
-├── scripts/
-│   ├── k6_causal/                           # Inverse reconstruction, live 4-catalog SN swaps, external audits
-│   ├── k6_quadcap/                          # Zero-dependency symbolic QuadCap UV & attractor verifier
-│   ├── k6_jeans/                            # Archived v2 instantaneous k=6 Jeans scripts
-│   ├── lib/                                 # Portable relative path registry & pure-JS .npz reader
-│   ├── fetch_gwtc4_v2.sh                    # Downloads LVK GWTC-4.0 v2 chains (~145 MB)
-│   └── verify_*.mjs                         # Standalone Node.js v1 / Branch T / GWTC-4.0 audits
-├── data/
-│   ├── des_dovekie/                         # DES-Dovekie 1,820 SNe (HD CSV + STAT+SYS.npz storing inv_cov)
-│   ├── pantheon_plus/                       # Pantheon+ 1,590 SNe (z > 0.01 + STAT+SYS.cov)
-│   ├── desi_bao_dr2/                        # DESI DR2 13-point Gaussian BAO mean & covariance
-│   ├── union3/                              # Union3 22-node distance vector & covariance
-│   └── gwtc4_v2/                            # LVK README (run scripts/fetch_gwtc4_v2.sh for chains)
-└── native_class/
-    ├── BUILD_CLASS.md                       # Pinned upstream mochi_class_public build guide (bare RT & QuadCap_RT)
-    ├── k6_causal/                           # Portable bare-RT k=6 CLASS harness & qb_class_k6causal patcher
-    ├── k6_quadcap/                          # Portable QuadCap_RT k=6 CLASS harness & qb_class_quadcap patcher
-    ├── k6_jeans/                            # Archived instantaneous k=6 Jeans harness & patcher
-    ├── rt.h, table.h, tensor.h              # Nonlocal background/perturbation/tensor CLASS C hooks
-    └── ... (six-block harness, seeds & RESULTS.json)
+│   ├── cosmic_levity_paper.pdf                   # Compiled v3.0 REVTeX 4.2 preprint (22 pages, 66 refs)
+│   ├── cosmic_levity_paper.tex                   # Generated REVTeX 4.2 LaTeX source
+│   ├── cosmic_levity_paper.md                    # Canonical v3.0 Markdown manuscript (incl. Appendix A)
+│   ├── build_revtex_pdf.mjs                      # Cross-platform Markdown -> REVTeX 4.2 -> PDF compiler
+│   ├── generate_v3_figures.py                    # Live v3.0 vector figure generator (Figures 1-4)
+│   ├── figures/                                  # fig_v3_{1..4}_*.{pdf,png} (+ archived v1/v2 figures)
+│   └── COSMIC_LEVITY_SUPPLEMENT.md               # Archived v1/v2 companion supplement
+├── native_class/
+│   ├── BUILD_CLASS.md                            # Pinned upstream mochi_class_public build guide (v3.0 primary)
+│   ├── k5_scalefree/                             # v3.0 five-parameter engine & standalone CLASS patcher
+│   │   ├── scalefree_history.py                  # Exact k=5 background, general Gnedin support, table.bin builder
+│   │   ├── scalefree_models.py                   # Five-parameter & pre-reionization IGM model registry
+│   │   └── build_scalefree_pert_engine.py        # Standalone patcher -> qb_class_scalefree & gr_class
+│   ├── rt.h, table.h, tensor.h                   # Nonlocal background/perturbation/tensor CLASS C hooks
+│   ├── k6_causal/, k6_quadcap/, k6_jeans/        # Archived v2.x six-parameter fixed-M_RT harnesses
+│   └── ... (six-block likelihood specs, seeds & historical benchmarks)
+├── receipts/                                     # Sanitized machine-readable JSON receipts (zero host paths)
+│   ├── CE_HYPERBOLIC_AND_WEYL3_GATE.json         # Pre-flight Weyl-3 gauge & c_E hyperbolicity gate
+│   ├── TRACKB_WEYL3_AND_CE_CERTIFICATION_SUMMARY.json  # Locked 6-block Q6, M_F bracket, 4 IGM histories, weights
+│   ├── TRACKB_WEYL3_EXTERNAL_AUDIT.json          # LVK GWTC-4.0, RSD, PV, S8, H0, SN swaps, Radau a=1000
+│   ├── V3_VERIFICATION_CHECKS.json               # Exact Table 5, live c_E ladder, general Gnedin ODE, BOSS cov
+│   ├── TRACK_A_FIRST_PRINCIPLES_K5_GAUNTLET.json # 30-candidate first-principles charging-law sweep
+│   ├── TRACK_A_EXACT_CALIBRATED_VERDICT.json     # Exact calibrated candidate ranking
+│   └── ... (archived v2.x / v1 receipts preserved for lineage)
+├── data/                                         # Bundled public cosmological datasets
+│   ├── des_dovekie/                              # DES-Dovekie 1,820 SNe (HD CSV + STAT+SYS.npz)
+│   ├── pantheon_plus/                            # Pantheon+ 1,590 SNe (z > 0.01 + STAT+SYS.cov)
+│   ├── desi_bao_dr2/                             # DESI DR2 13-point Gaussian BAO mean & covariance
+│   ├── union3/                                   # Union3 22-node distance vector & covariance
+│   └── gwtc4_v2/                                 # LVK README (run scripts/fetch_gwtc4_v2.sh for chains)
+└── scripts/                                      # Archived v2/v1 audits, LVK fetcher & portable path helpers
 ```
 
-*(Note on `data/des_dovekie/STAT+SYS.npz`: the compressed archive stores the pre-inverted covariance matrix `inv_cov` directly for fast likelihood evaluation.)*
+*(Archived releases `v1` and `v2.x` remain preserved in git history/tags and under `native_class/k6_*`, `scripts/k6_*`, and `receipts/` for full provenance.)*

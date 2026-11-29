@@ -1,0 +1,97 @@
+{
+  "generated_utc": "2026-11-28T21:33:26Z",
+  "meta_weyl3": {
+    "model": "K5_Weyl3_Atom_Walther",
+    "mode": "weyl3_atom",
+    "h": 0.6732930034626147,
+    "H0": 67.32930034626146,
+    "Omega_DE": 0.6868684243148124,
+    "w0": -0.8536188088302082,
+    "P0": 0.7055332156786517,
+    "pF0": 0.7510262071612076,
+    "q_bg0": 0.3272127232330761,
+    "W_F0": 2.691690831954782,
+    "delta_M0": -0.2837293570401905,
+    "phi0": 0.2837293570401905,
+    "gamma": 3.0,
+    "kappa_b": 1.0,
+    "c_E": 0.25,
+    "alpha_D": 0.5,
+    "z_peak": 1.039212257385427,
+    "overshoot": 1.3732814632215163e-20,
+    "bianchi_max_res": 2.441873200469408e-11,
+    "pn_check": 7.636765254558199e-10,
+    "table_sha": "f6b2ec80c818e3202ca7e358f262ffb6f6b6e1966825dcbd777ac3a0917da662"
+  },
+  "max_w3_gauge_err": 7.42101279114133e-09,
+  "max_cE_gauge_err": 0.0,
+  "sf_cE_ladder": [
+    {
+      "model": "K5_ScaleFree_Walther",
+      "c_E": 0.0,
+      "alpha_D": 0.5,
+      "Q6": 12674.1108,
+      "dQ6": -12.6098,
+      "H0": 67.512,
+      "S8": 0.8256,
+      "lowTT": 24.562,
+      "ThreeXTwo": 72.319,
+      "elapsed_s": 105.6
+    },
+    {
+      "model": "K5_ScaleFree_Walther",
+      "c_E": 0.1,
+      "alpha_D": 0.5,
+      "Q6": 12674.0459,
+      "dQ6": -12.6747,
+      "H0": 67.512,
+      "S8": 0.8256,
+      "lowTT": 24.498,
+      "ThreeXTwo": 72.318,
+      "elapsed_s": 42.0
+    },
+    {
+      "model": "K5_ScaleFree_Walther",
+      "c_E": 0.25,
+      "alpha_D": 0.5,
+      "Q6": 12673.9235,
+      "dQ6": -12.7971,
+      "H0": 67.512,
+      "S8": 0.8256,
+      "lowTT": 24.378,
+      "ThreeXTwo": 72.317,
+      "elapsed_s": 41.1
+    },
+    {
+      "model": "K5_ScaleFree_Walther",
+      "c_E": 0.5,
+      "alpha_D": 0.5,
+      "Q6": 12673.6456,
+      "dQ6": -13.075,
+      "H0": 67.512,
+      "S8": 0.8256,
+      "lowTT": 24.108,
+      "ThreeXTwo": 72.313,
+      "elapsed_s": 41.3
+    }
+  ],
+  "weyl3_seed_eval": {
+    "model": "K5_Weyl3_Atom_Walther",
+    "c_E": 0.25,
+    "alpha_D": 0.5,
+    "Q6": 12727.8452,
+    "dQ6": 41.1246,
+    "H0": 67.329,
+    "S8": 0.831,
+    "Xi1": 0.878,
+    "blocks": {
+      "CamSpec_PR4": 10595.507,
+      "lowTT": 23.726,
+      "ThreeXTwoACTPlanck": 72.371,
+      "lowEE": 395.649,
+      "DESI": 10.692,
+      "SN": 1629.901
+    },
+    "elapsed_s": 42.8
+  }
+}

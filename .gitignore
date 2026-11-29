@@ -7,10 +7,13 @@ paper/*.log
 paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
+paper/*Notes.bib
 
-# OS / Python scratch
+# OS / Python scratch & locally compiled CLASS binaries
 .DS_Store
 __pycache__/
 *.pyc
 native_class/engine/
 native_class/points/
+native_class/*/pert_engine/
+external/
