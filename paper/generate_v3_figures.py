@@ -50,6 +50,7 @@ PURPLE = "#6A3D9A"
 summary = json.loads((RECEIPTS / "TRACKB_WEYL3_AND_CE_CERTIFICATION_SUMMARY.json").read_text())
 audit = json.loads((RECEIPTS / "TRACKB_WEYL3_EXTERNAL_AUDIT.json").read_text())
 v3_checks = json.loads((RECEIPTS / "V3_VERIFICATION_CHECKS.json").read_text())
+v32_audit = json.loads((RECEIPTS / "V32_LENSING_PREREIO_HYDRO_AUDIT.json").read_text())
 
 N_bg, rows_bg, _ = trajectory("K5_Weyl3_Atom_Walther", LOCKED_PARS, locked_precision=False)
 bg = dict(
@@ -233,23 +234,39 @@ def make_fig3():
 def make_fig4():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0), constrained_layout=True)
 
-    cats = ["$0.5\\times M_F$\n($\\kappa=1$)", "$1.0\\times M_F$\n($\\kappa=1$)", "$2.0\\times M_F$\n($\\kappa=1$)",
-            "Unheated\ncold IGM\n($\\kappa=1$)", "Unheated\ncold IGM\n($\\hat{\\kappa}=1.03$)", "Cold +\n$v_{bc}$\n($\\hat{\\kappa}=0.95$)", "Atomic\ncooling\n($\\hat{\\kappa}=0.91$)"]
-    dqs = [-13.09, -12.66, -10.19, -12.76, -13.03, -12.31, -12.40]
-    cols = [NAVY, NAVY, NAVY, TEAL, ORANGE, ORANGE, ORANGE]
+    hl = v32_audit["headline_summary_locked_precision"]
+    cats = [
+        "$0.5\\times M_F$\n($\\kappa\\equiv 1$)",
+        "$1.0\\times M_F$\n($\\kappa\\equiv 1$)",
+        "$2.0\\times M_F$\n($\\kappa\\equiv 1$)",
+        "Unheated\ncold IGM\n($\\kappa\\equiv 1$)",
+        "Cold +\n$v_{bc}$\n($\\kappa\\equiv 1$)",
+        "$10^4\\,\\mathrm{K}$\nAtomic cool\n($\\kappa\\equiv 1$)",
+        "Okamoto 08\nhydro $M_c$\n($\\kappa\\equiv 1$)",
+    ]
+    dqs = [
+        -13.09,
+        -12.66,
+        -10.19,
+        -12.76,
+        float(hl["dQ6_ColdVbc_k5_locked"]),
+        float(hl["dQ6_AtomicCool_k5_locked"]),
+        float(hl["dQ6_PureOkamoto08_k5_locked"]),
+    ]
+    cols = [NAVY, NAVY, NAVY, TEAL, TEAL, TEAL, CRIMSON]
     x = np.arange(len(cats))
-    bars = ax1.bar(x, dqs, color=cols, width=0.64, alpha=0.9)
+    bars = ax1.bar(x, dqs, color=cols, width=0.64, alpha=0.92)
     ax1.axhline(0, color="black", lw=0.8)
-    ax1.axvline(3.5, color=SLATE, ls="--", lw=0.9)
+    ax1.axvline(2.5, color=SLATE, ls="--", lw=0.9)
     for b, v in zip(bars, dqs):
         ax1.text(b.get_x() + b.get_width() / 2, v - 0.35, f"{v:+.2f}", ha="center", va="top", fontsize=7.5, fontweight="bold")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(cats, fontsize=7.2)
-    ax1.set_ylim(-15.5, 1.9)
-    ax1.set_ylabel(r"$\Delta Q_6$ vs. Flat $\Lambda$CDM")
-    ax1.set_title(r"$M_F$ Bracket ($\kappa\equiv 1$) & Pre-Reionization IGM Suite")
-    ax1.text(1.5, 0.55, r"Locked $k=5$ ($\kappa\equiv 1$)", ha="center", fontsize=8.0, fontweight="bold", color=NAVY)
-    ax1.text(5.0, 0.55, r"Free-$\kappa$ ($k=6$) Pre-Reio", ha="center", fontsize=8.0, fontweight="bold", color=ORANGE)
+    ax1.set_xticklabels(cats, fontsize=7.1)
+    ax1.set_ylim(-15.5, 2.0)
+    ax1.set_ylabel(r"$\Delta Q_6$ vs. Flat $\Lambda$CDM (Locked $k=5$)")
+    ax1.set_title(r"All-Locked $k=5$ ($\kappa\equiv 1$) $M_F$, Pre-Reio & Hydro Suite")
+    ax1.text(1.0, 0.65, r"$M_F$ Bracket ($\kappa\equiv 1$)", ha="center", fontsize=7.9, fontweight="bold", color=NAVY)
+    ax1.text(4.5, 0.65, r"Pre-Reio & Hydro $M_c(z)$ ($\kappa\equiv 1$)", ha="center", fontsize=7.9, fontweight="bold", color=TEAL)
     ax1.grid(axis="y", alpha=0.22)
 
     snaps = audit["future_radau_stability_a1000"]["held_T6000"]["snapshots"]

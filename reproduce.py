@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Portable, self-contained verification entry point for Cosmic Levity (Public Release v3.1).
+Portable, self-contained verification entry point for Cosmic Levity (Public Release v3.2).
 
 Usage from any clean checkout (zero hardcoded host paths, zero private directories):
 
@@ -615,7 +615,7 @@ def check_7_analytic_and_rsd(mod):
 
 def run_quick():
     t0 = time.time()
-    print('=== Cosmic Levity (Public Release v3.1): Clean-Checkout Quick Verification ===')
+    print('=== Cosmic Levity (Public Release v3.2): Clean-Checkout Quick Verification ===')
     mod = _import_numeric()
     with tempfile.TemporaryDirectory(prefix='levity_v31_quick_') as td:
         _, bg = check_1_background(Path(td), mod)
@@ -766,8 +766,9 @@ def run_mg():
 
 
 def run_receipts():
-    print('=== Cosmic Levity (Public Release v3.1): Machine-Readable Receipt Audit ===')
+    print('=== Cosmic Levity (Public Release v3.2): Machine-Readable Receipt Audit ===')
     req_files = [
+        'V32_LENSING_PREREIO_HYDRO_AUDIT.json',
         'V31_ENDPOINT_LIKELIHOOD_AUDIT.json',
         'CE_HYPERBOLIC_AND_WEYL3_GATE.json',
         'TRACKB_WEYL3_AND_CE_CERTIFICATION_SUMMARY.json',
@@ -783,8 +784,22 @@ def run_receipts():
     assert abs(ep_v31['dQ6'] - (-12.663)) < 0.01
     assert abs(ep_v31['raw_dBIC6'] - (-22.045)) < 0.02
     assert ep_v31['Cosmic_Levity_k5']['background_consistency']['max_rel_H_diff_z0_to_100'] < 1e-7
-    print(f'  [OK] Standalone v3.1 locked endpoint (3x0.02eV): Q6={ep_v31["Cosmic_Levity_k5"]["Q6"]:.3f} vs {ep_v31["Flat_LCDM_k6"]["Q6"]:.3f}, '
+    print(f'  [OK] Standalone v3.1/v3.2 locked endpoint (3x0.02eV): Q6={ep_v31["Cosmic_Levity_k5"]["Q6"]:.3f} vs {ep_v31["Flat_LCDM_k6"]["Q6"]:.3f}, '
           f'dQ6={ep_v31["dQ6"]:+.3f}, raw dBIC6={ep_v31["raw_dBIC6"]:+.3f}, BG err={ep_v31["Cosmic_Levity_k5"]["background_consistency"]["max_rel_H_diff_z0_to_100"]:.2e}')
+
+    v32 = json.loads((RECEIPTS / 'V32_LENSING_PREREIO_HYDRO_AUDIT.json').read_text())
+    hl32 = v32['headline_summary_locked_precision']
+    assert abs(hl32['dQ8_CL_baseline_vs_LCDM_locked'] - (-3.714)) < 0.02
+    assert abs(hl32['dQ6_ColdVbc_k5_locked'] - (-6.680)) < 0.02
+    assert abs(hl32['dQ6_AtomicCool_k5_locked'] - (-7.965)) < 0.02
+    assert abs(hl32['dQ6_PureOkamoto08_k5_locked'] - (-10.733)) < 0.02
+    assert abs(hl32['dQ8_PureOkamoto08_k5_vs_LCDM_locked'] - (-8.517)) < 0.02
+    assert abs(hl32['PureOkamoto08_profiled_kappa_hat'] - 0.963) < 0.01
+    print(f'  [OK] v3.2 DES Y6 + KiDS-Legacy joint 8-block locked: baseline dQ8={hl32["dQ8_CL_baseline_vs_LCDM_locked"]:+.2f}, '
+          f'Okamoto 08 hydro dQ8={hl32["dQ8_PureOkamoto08_k5_vs_LCDM_locked"]:+.2f}')
+    print(f'  [OK] v3.2 all-locked k=5 (kappa=1) pre-reio & hydro: ColdVbc dQ6={hl32["dQ6_ColdVbc_k5_locked"]:+.2f}, '
+          f'AtomicCool dQ6={hl32["dQ6_AtomicCool_k5_locked"]:+.2f}, Okamoto 08 hydro dQ6={hl32["dQ6_PureOkamoto08_k5_locked"]:+.2f} '
+          f'(profiled kappa_hat={hl32["PureOkamoto08_profiled_kappa_hat"]:.3f}+/-{hl32["PureOkamoto08_profiled_kappa_sigma"]:.3f})')
     summary = json.loads((RECEIPTS / 'TRACKB_WEYL3_AND_CE_CERTIFICATION_SUMMARY.json').read_text())
     audit = json.loads((RECEIPTS / 'TRACKB_WEYL3_EXTERNAL_AUDIT.json').read_text())
     v3 = json.loads((RECEIPTS / 'V3_VERIFICATION_CHECKS.json').read_text())
@@ -815,7 +830,7 @@ def run_receipts():
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v3.1) clean-checkout verification.')
+    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v3.2) clean-checkout verification.')
     ap.add_argument('mode', choices=['quick', 'mg', 'likelihood', 'receipts'], default='quick', nargs='?')
     args, rest = ap.parse_known_args()
     if args.mode == 'quick':
