@@ -606,8 +606,9 @@ while (idx < lines.length) {
     continue;
   }
 
-  // Numbered list (1. ..., 2. ... — supporting indented math/sub-bullets)
+  // Numbered list (1. ..., 2. ... — supporting indented math/sub-bullets and preserved start index across display math)
   if (/^\d+\.\s+/.test(trimmed)) {
+    const startNum = Number(trimmed.match(/^(\d+)\.\s+/)[1]);
     const items = [];
     while (idx < lines.length) {
       const cur = lines[idx];
@@ -622,7 +623,7 @@ while (idx < lines.length) {
         break;
       }
     }
-    let enumBlock = ["\\begin{enumerate}"];
+    let enumBlock = [startNum > 1 ? `\\begin{enumerate}[start=${startNum}]` : "\\begin{enumerate}"];
     for (const segs of items) {
       const formattedSegs = [];
       let subBullets = [];

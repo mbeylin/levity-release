@@ -1,7 +1,7 @@
 """Construct the frozen six-block likelihood with private CamSpec data and cache locks."""
 from local import *
 import types,shutil
-P2=ROOT/'btg_s_native_v1'
+P2=Path(os.environ.get('LEGACY_NATIVE_CACHE', str(ROOT/'external')))
 sys.path[:0]=list(map(str,(P2/'isw_diagnostic',P2/'profile_2d',P2,P2/'prelock_bd',ROOT/'external_likelihoods/com_stellar_unit_v1')))
 p=P2/'prelock_unwise.py'
 u=types.ModuleType('prelock_unwise');u.__file__=str(p);sys.modules[u.__name__]=u

@@ -12,7 +12,23 @@ Two covariant zero-Lambda, zero-M_RT charging laws (with q = Q/9 = (8 pi G / 3) 
 """
 
 MODEL_SPEC = {
-    # --- Promoted v3.0 Five-Parameter Law (mode='weyl3_atom', sf_mode=12) ---
+    # --- Canonical v4.0 Hermetic Five-Parameter Law (mode='weyl3_action_v4', sf_mode=12) ---
+    # Zero v_atom, zero factor-of-4, zero k_p, zero 6000 K floor, zero Theta<0 failure, zero omega_0 dial:
+    #   S_micro = (1/2) rho_b * (pi / (2 sqrt(2))) * [v_circ(M_cool) / (c sigma_R(k_H))] * 6 p (1-p) [dp/dt]_+
+    #   Weyl-charge-conserving flux relaxed at exact virial rate omega_0 = 1/tau_ff^vir = 6*sqrt(2)*omega_ff.
+    'K5_Weyl3_Action_ColdAtomic': {
+        'mode': 'weyl3_action_v4', 'temp_mode': 'cold_prereio_atomic_v4', 'mass_mult': 1.0,
+        'c1': 9.0, 'c2': 36.0, 'cw_wff': 6.0 * (2.0 ** 0.5),
+        'cap': 1.0, 'gamma': 3.0, 'kappa_fixed': 1.0, 'k_params': 5,
+        'desc': 'Canonical v4.0 Hermetic k=5 law (Action_tff_kH, Cold+AtomicCool, 6*sqrt(2)*omega_ff, kappa=1)',
+    },
+    'K6_Weyl3_Action_ColdAtomic': {
+        'mode': 'weyl3_action_v4', 'temp_mode': 'cold_prereio_atomic_v4', 'mass_mult': 1.0,
+        'c1': 9.0, 'c2': 36.0, 'cw_wff': 6.0 * (2.0 ** 0.5),
+        'cap': 1.0, 'gamma': 3.0, 'kappa_fixed': None, 'k_params': 6,
+        'desc': 'Free-kappa (k=6) consistency check of v4.0 Hermetic law (verifies kappa -> 1.00)',
+    },
+    # --- Historical v3.0--v3.3 Five-Parameter Law (mode='weyl3_atom', sf_mode=12) ---
     'K5_Weyl3_Atom_Walther': {
         'mode': 'weyl3_atom', 'temp_mode': 'walther', 'mass_mult': 1.0, 'c1': 9.0, 'c2': 36.0,
         'cap': 1.0, 'gamma': 3.0, 'kappa_fixed': 1.0, 'k_params': 5,

@@ -1,0 +1,118 @@
+{
+  "symbolic_constitutive": {
+    "komar_1to1_solution": "N_cells*rho_b/2",
+    "bekenstein_phase_cell_ratio": "sqrt(2)*pi*sqrt(G)*sqrt(M_F)/(4*sqrt(R_F)*c*sigma_R)",
+    "hbar_kB_cancelled": true,
+    "normalized_susceptibility_O_p": "p**2*(3 - 2*p)",
+    "affine_encoding_invariant": true
+  },
+  "plateau_Cold_AC": [
+    {
+      "clock": "6wff",
+      "kappa_hat": 1.0354,
+      "dchi2_k6": -10.62,
+      "dchi2_k5": -5.71,
+      "H0_k5": 67.14
+    },
+    {
+      "clock": "8wff",
+      "kappa_hat": 1.0074,
+      "dchi2_k6": -10.74,
+      "dchi2_k5": -10.52,
+      "H0_k5": 67.27
+    },
+    {
+      "clock": "9wff",
+      "kappa_hat": 0.9998,
+      "dchi2_k6": -10.59,
+      "dchi2_k5": -10.58,
+      "H0_k5": 67.29
+    },
+    {
+      "clock": "10wff",
+      "kappa_hat": 0.9936,
+      "dchi2_k6": -10.41,
+      "dchi2_k5": -10.24,
+      "H0_k5": 67.31
+    },
+    {
+      "clock": "12wff",
+      "kappa_hat": 0.9859,
+      "dchi2_k6": -10.09,
+      "dchi2_k5": -9.24,
+      "H0_k5": 67.34
+    },
+    {
+      "clock": "16wff",
+      "kappa_hat": 0.9772,
+      "dchi2_k6": -9.62,
+      "dchi2_k5": -7.38,
+      "H0_k5": 67.38
+    },
+    {
+      "clock": "24wff",
+      "kappa_hat": 0.9695,
+      "dchi2_k6": -9.11,
+      "dchi2_k5": -5.09,
+      "H0_k5": 67.41
+    },
+    {
+      "clock": "inf",
+      "kappa_hat": 0.9575,
+      "dchi2_k6": -8.14,
+      "dchi2_k5": 0.16,
+      "H0_k5": 67.5
+    }
+  ],
+  "seven_histories_9wff": [
+    {
+      "history": "Walther",
+      "kappa_hat": 0.9672,
+      "dchi2_k6": -10.57,
+      "dchi2_k5": -5.92,
+      "H0_k5": 67.98
+    },
+    {
+      "history": "Cold_AtomicCool",
+      "kappa_hat": 0.9998,
+      "dchi2_k6": -10.59,
+      "dchi2_k5": -10.58,
+      "H0_k5": 67.29
+    },
+    {
+      "history": "ColdVbc_AtomicCool",
+      "kappa_hat": 0.9992,
+      "dchi2_k6": -10.59,
+      "dchi2_k5": -10.59,
+      "H0_k5": 67.3
+    },
+    {
+      "history": "Okamoto08_AtomicCool",
+      "kappa_hat": 0.9923,
+      "dchi2_k6": -10.17,
+      "dchi2_k5": -9.91,
+      "H0_k5": 67.25
+    },
+    {
+      "history": "CAMELS_TNG_AC",
+      "kappa_hat": 0.9798,
+      "dchi2_k6": -10.11,
+      "dchi2_k5": -8.36,
+      "H0_k5": 67.44
+    },
+    {
+      "history": "CAMELS_Astrid_AC",
+      "kappa_hat": 0.9963,
+      "dchi2_k6": -10.46,
+      "dchi2_k5": -10.4,
+      "H0_k5": 67.29
+    },
+    {
+      "history": "CAMELS_SIMBA_AC",
+      "kappa_hat": 0.9983,
+      "dchi2_k6": -10.59,
+      "dchi2_k5": -10.57,
+      "H0_k5": 67.56
+    }
+  ]
+}

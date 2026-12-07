@@ -1,0 +1,671 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-07T16:59:15Z",
+    "assembler_script": "scripts/v4_build_receipts.py",
+    "script_sha256": "528b039e11428e24e32942a14ad2b2e436eae83d77d06b2775ed767e28aa4123",
+    "git_head": "ba498f9",
+    "git_dirty": true,
+    "sf_mode": 14,
+    "pert_variables": 9,
+    "qb_class_scalefree_sha256": "2bbf1753ecc0db00cf27643646b7d1e1fa710f4aa5e32db28c6f35497ba530ba",
+    "gr_class_sha256": "a43faf7bf438459b132b2f31d5a695d0281ed3f6f1bb535cb205c870dd83bf3b",
+    "input_sha256": {
+      "V40_K6_OPT3_CANON_CONVERGENCE.json": "cbc1c98b852bf37760f2057a7ddcdd1ea8db3349e3631303ec0714f6ad072929",
+      "V40_K6_OPT3_LOCKED_AND_B1.json": "1f19cba4e60052d2e855ddb49b6f84bf0f20c0dcc8ffb91c051f1e8c9852f358",
+      "V40_K6_OPT3_UNIFIED_ALIGN.json": "ee077e637b27c7659feb832d8b86d071049d2a6dda8261f97107d436a1bb1c82",
+      "V40_K6_OPT3_CMB_PROFILE.json": "4919cc6282bf3a97c5c2dfed51ecef6a3283473d447d4fcdf389a53f5057d47a",
+      "V40_K6_OPT3_VARIANTS_AND_SWAPS.json": "3c9cb835f989dd5863fc55a79b6aa5c7aa7fc02dbaa049555a69698f17784710",
+      "V40_K6_PHASE_B_PSIS_EVIDENCE.json": "7ecb221ce7cbf7b68f8c8a9e9a9ff5e561174d243d284d22c7b1afc925ccd6f3",
+      "V40_K6_PHASE_B_LOCKED_CAL.json": "7d7e6a6da9b0b1e3e3e177b01c52b0e2f3881c3d37f5bc234685d2ebfc70275b",
+      "V40_K6_CANONICAL_RSD.json": "0d94388ffe7642deecefb6af781c8e9f611ffd4a76ff4ef8de5c12085fee4da7"
+    }
+  },
+  "model": "V40_K6_ConservedFlux_sf14_Rta",
+  "physical": {
+    "wb": 0.02224340179591309,
+    "wc": 0.11889826403782858,
+    "logA": 3.041893839719535,
+    "ns": 0.9641407620421132,
+    "tau": 0.05450987147705244,
+    "kappa": 0.7681432230166442
+  },
+  "physical_LCDM": {
+    "wb": 0.02230624955037642,
+    "wc": 0.11791388177553981,
+    "logA": 3.0527312794509376,
+    "ns": 0.9668348968619153,
+    "tau": 0.05967388423851751,
+    "h": 0.6809773691949473
+  },
+  "physical_w0wa": {
+    "wb": 0.022248117326492865,
+    "wc": 0.11892608834981583,
+    "logA": 3.042597401453284,
+    "ns": 0.964123675138646,
+    "tau": 0.05449992857120543,
+    "h": 0.6729436843721728,
+    "w0": -0.8116707642126344,
+    "wa": -0.6742756020616858
+  },
+  "convergence_record": {
+    "OPT_LCDM_BAO_s0": {
+      "model": "LCDM",
+      "target_key": "Q6_bao",
+      "optimizer": "COBYQA",
+      "converged": true,
+      "start_u_shift": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "init_target": 12686.7137,
+      "best_target": 12686.7117,
+      "total_nfev": 66,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.5,
+          "nfev": 38,
+          "nit": 20,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12686.7123,
+          "gain": 0.0014
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.175,
+          "nfev": 28,
+          "nit": 13,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12686.7117,
+          "gain": 0.0006
+        }
+      ]
+    },
+    "OPT_w0wa_BAO_s0": {
+      "model": "w0wa",
+      "target_key": "Q6_bao",
+      "optimizer": "COBYQA",
+      "converged": true,
+      "start_u_shift": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "init_target": 12673.7812,
+      "best_target": 12673.4307,
+      "total_nfev": 101,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.55,
+          "nfev": 65,
+          "nit": 37,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12673.4372,
+          "gain": 0.344
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.275,
+          "nfev": 36,
+          "nit": 16,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12673.4307,
+          "gain": 0.0065
+        }
+      ]
+    },
+    "OPT_w0wa_BAO_s1": {
+      "model": "w0wa",
+      "target_key": "Q6_bao",
+      "optimizer": "COBYQA",
+      "converged": true,
+      "start_u_shift": [
+        0.5,
+        -0.5,
+        0.4,
+        0.4,
+        0.4,
+        0.5,
+        0.6,
+        -0.6
+      ],
+      "init_target": 12706.1136,
+      "best_target": 12673.3611,
+      "total_nfev": 108,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.75,
+          "nfev": 70,
+          "nit": 34,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12673.3618,
+          "gain": 32.7518
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.375,
+          "nfev": 38,
+          "nit": 16,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12673.3611,
+          "gain": 0.0007
+        }
+      ]
+    },
+    "OPT_LCDM_BAO_s1": {
+      "model": "LCDM",
+      "target_key": "Q6_bao",
+      "optimizer": "COBYQA",
+      "converged": true,
+      "start_u_shift": [
+        0.8,
+        -0.8,
+        0.6,
+        0.6,
+        0.6,
+        0.8
+      ],
+      "init_target": 12689.7558,
+      "best_target": 12686.7267,
+      "total_nfev": 112,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.8,
+          "nfev": 55,
+          "nit": 38,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12686.7606,
+          "gain": 2.9952
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.4,
+          "nfev": 31,
+          "nit": 16,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12686.7325,
+          "gain": 0.0281
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.2,
+          "nfev": 27,
+          "nit": 13,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12686.7267,
+          "gain": 0.0058
+        }
+      ]
+    },
+    "OPT_CL_BAO_s0": {
+      "model": "CL",
+      "target_key": "Q6_bao",
+      "optimizer": "COBYQA",
+      "converged": true,
+      "start_u_shift": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "init_target": 12674.3008,
+      "best_target": 12673.8508,
+      "total_nfev": 65,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.5,
+          "nfev": 39,
+          "nit": 22,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12673.8508,
+          "gain": 0.45
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.175,
+          "nfev": 26,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12673.8508,
+          "gain": 0.0
+        }
+      ]
+    },
+    "OPT_CL_BAO_s2": {
+      "model": "CL",
+      "target_key": "Q6_bao",
+      "optimizer": "COBYQA",
+      "converged": true,
+      "start_u_shift": [
+        -0.5,
+        0.5,
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.5
+      ],
+      "init_target": 12675.1656,
+      "best_target": 12673.8391,
+      "total_nfev": 73,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.75,
+          "nfev": 45,
+          "nit": 28,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12673.8419,
+          "gain": 1.3237
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.262,
+          "nfev": 28,
+          "nit": 13,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12673.8391,
+          "gain": 0.0028
+        }
+      ]
+    },
+    "OPT_CL_BAO_s1": {
+      "model": "CL",
+      "target_key": "Q6_bao",
+      "optimizer": "COBYQA",
+      "converged": true,
+      "start_u_shift": [
+        0.5,
+        -0.5,
+        0.4,
+        0.4,
+        0.4,
+        0.5
+      ],
+      "init_target": 12675.6239,
+      "best_target": 12673.8313,
+      "total_nfev": 110,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.75,
+          "nfev": 55,
+          "nit": 35,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12673.8816,
+          "gain": 1.7423
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.375,
+          "nfev": 29,
+          "nit": 14,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12673.8503,
+          "gain": 0.0313
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.188,
+          "nfev": 27,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12673.8313,
+          "gain": 0.019
+        }
+      ]
+    }
+  },
+  "canonical_locked": {
+    "Q6": 12673.8522,
+    "Q6_fast": 12673.8313,
+    "dQ6_locked_minus_fast": 0.0209,
+    "Q6_marginal": 12723.2948,
+    "Q8": 12684.2148,
+    "dQ6": -12.8664,
+    "dQ8": -7.1448,
+    "eq_param_dBIC6": -12.8664,
+    "blocks": {
+      "CamSpec_PR4": 10542.6879,
+      "lowTT": 24.2667,
+      "lowEE": 396.057,
+      "ThreeXTwoACTPlanck": 72.1331,
+      "DESI": 8.4197,
+      "SN": 1630.2878
+    },
+    "H0": 67.205,
+    "rd_Mpc": 147.5449,
+    "S8": 0.8269,
+    "sigma8": 0.8083,
+    "DM_233": 38.9371,
+    "DH_233": 8.703,
+    "AP_233": 4.474
+  },
+  "LCDM_locked": {
+    "Q6": 12686.7186,
+    "Q6_fast": 12686.7117,
+    "dQ6_locked_minus_fast": 0.0069,
+    "Q6_marginal": 12736.0337,
+    "Q8": 12691.3596,
+    "blocks": {
+      "CamSpec_PR4": 10545.8956,
+      "lowTT": 22.9937,
+      "lowEE": 397.333,
+      "ThreeXTwoACTPlanck": 72.7106,
+      "DESI": 13.2342,
+      "SN": 1634.5514
+    },
+    "H0": 68.098,
+    "rd_Mpc": 147.7383,
+    "S8": 0.8149,
+    "sigma8": 0.8098
+  },
+  "w0waCDM_locked": {
+    "Q6": 12673.3642,
+    "Q6_fast": 12673.3611,
+    "dQ6_locked_minus_fast": 0.0031,
+    "Q6_marginal": 12722.9823,
+    "Q8": 12683.6008,
+    "dQ6": -13.3544,
+    "dQ8": -7.7588,
+    "raw_dBIC6": 5.41,
+    "dBIC6_CL_minus_w0wa": -18.2764,
+    "blocks": {
+      "CamSpec_PR4": 10542.8799,
+      "lowTT": 23.313,
+      "lowEE": 396.0572,
+      "ThreeXTwoACTPlanck": 72.2221,
+      "DESI": 9.325,
+      "SN": 1629.567
+    },
+    "H0": 67.294,
+    "rd_Mpc": 147.5322,
+    "S8": 0.8266,
+    "sigma8": 0.8091
+  },
+  "background_diagnostics": {
+    "H0": 67.2054,
+    "w_eff0": -0.85642,
+    "z_w_minus1": 0.511,
+    "z_w_eq_m1": 0.511,
+    "z_pk_susceptibility": 1.9107,
+    "rho_de_peak_over_today_pct": 9.766,
+    "rho_eff_peak_pct": 9.766,
+    "delta_M0": -0.262043,
+    "c_M0": -0.52409,
+    "weyl_cons_err": 4.22796253563007e-09,
+    "bianchi_res": 8.306831205517359e-11,
+    "Xi_table2": {
+      "z=0.0": 1.0,
+      "z=0.1": 0.976296,
+      "z=0.3": 0.941026,
+      "z=0.5": 0.917188,
+      "z=0.8": 0.89482,
+      "z=1.0": 0.885508,
+      "z=1.5": 0.872663,
+      "z=2.0": 0.867132,
+      "z=3.0": 0.863462,
+      "z=5.0": 0.86248,
+      "z=10.0": 0.862427
+    }
+  },
+  "future_radau": {
+    "min_one_plus_deltaM": 0.66988,
+    "min_three_plus_2deltaM": 2.33976,
+    "max_eps_H": -0.0187,
+    "deltaM_a1000": -0.01135,
+    "w_eff_a1000": -0.98755
+  },
+  "table5_mg": {
+    "max_identity_err": 2.220446049250313e-16,
+    "omp_max_dTk": 0.0,
+    "mg_grid": {
+      "z=0.0": [
+        {
+          "k_Mpc_inv": 0.001,
+          "mu_abs_cE0p25": 0.821721,
+          "Sigma_abs_cE0p25": 0.985256,
+          "eta_abs_cE0p25": 1.398031,
+          "mu_abs_cE0p00": 0.906352,
+          "Sigma_abs_cE0p00": 1.025578,
+          "eta_abs_cE0p00": 1.26309,
+          "mu_abs_GR": 1.000021,
+          "Sigma_abs_GR": 1.000022
+        },
+        {
+          "k_Mpc_inv": 0.003,
+          "mu_abs_cE0p25": 0.99081,
+          "Sigma_abs_cE0p25": 0.999153,
+          "eta_abs_cE0p25": 1.01684,
+          "mu_abs_cE0p00": 0.989681,
+          "Sigma_abs_cE0p00": 0.997481,
+          "eta_abs_cE0p00": 1.015761,
+          "mu_abs_GR": 1.000002,
+          "Sigma_abs_GR": 1.000002
+        },
+        {
+          "k_Mpc_inv": 0.01,
+          "mu_abs_cE0p25": 0.999183,
+          "Sigma_abs_cE0p25": 0.999789,
+          "eta_abs_cE0p25": 1.001213,
+          "mu_abs_cE0p00": 0.999055,
+          "Sigma_abs_cE0p00": 0.999855,
+          "eta_abs_cE0p00": 1.001601,
+          "mu_abs_GR": 1.0,
+          "Sigma_abs_GR": 1.0
+        },
+        {
+          "k_Mpc_inv": 0.05,
+          "mu_abs_cE0p25": 0.999968,
+          "Sigma_abs_cE0p25": 0.999992,
+          "eta_abs_cE0p25": 1.000048,
+          "mu_abs_cE0p00": 0.999972,
+          "Sigma_abs_cE0p00": 0.999995,
+          "eta_abs_cE0p00": 1.000045,
+          "mu_abs_GR": 1.0,
+          "Sigma_abs_GR": 1.0
+        },
+        {
+          "k_Mpc_inv": 0.1,
+          "mu_abs_cE0p25": 0.999992,
+          "Sigma_abs_cE0p25": 0.999998,
+          "eta_abs_cE0p25": 1.000012,
+          "mu_abs_cE0p00": 0.999993,
+          "Sigma_abs_cE0p00": 0.999999,
+          "eta_abs_cE0p00": 1.000011,
+          "mu_abs_GR": 1.0,
+          "Sigma_abs_GR": 1.0
+        },
+        {
+          "k_Mpc_inv": 0.2,
+          "mu_abs_cE0p25": 0.999997,
+          "Sigma_abs_cE0p25": 0.999999,
+          "eta_abs_cE0p25": 1.000003,
+          "mu_abs_cE0p00": 0.999998,
+          "Sigma_abs_cE0p00": 0.999999,
+          "eta_abs_cE0p00": 1.000003,
+          "mu_abs_GR": 1.0,
+          "Sigma_abs_GR": 1.0
+        }
+      ]
+    }
+  },
+  "table_b1_regulators": {
+    "B1_cE0p25_aD0p50": {
+      "Q6": 12673.8313,
+      "dQ6_vs_canon": 0.0,
+      "ThreeXTwo": 72.1467,
+      "lowTT": 24.2888,
+      "CamSpec": 10542.741
+    },
+    "B1_cE0p00_aD0p50": {
+      "Q6": 12673.9842,
+      "dQ6_vs_canon": 0.1529,
+      "ThreeXTwo": 72.1483,
+      "lowTT": 24.4365,
+      "CamSpec": 10542.7414
+    },
+    "B1_cE0p10_aD0p50": {
+      "Q6": 12673.9311,
+      "dQ6_vs_canon": 0.0998,
+      "ThreeXTwo": 72.1478,
+      "lowTT": 24.3872,
+      "CamSpec": 10542.7413
+    },
+    "B1_cE0p50_aD0p50": {
+      "Q6": 12673.6021,
+      "dQ6_vs_canon": -0.2292,
+      "ThreeXTwo": 72.1434,
+      "lowTT": 24.0346,
+      "CamSpec": 10542.7717
+    },
+    "B1_cE1p00_aD0p50": {
+      "Q6": 12674.4801,
+      "dQ6_vs_canon": 0.6488,
+      "ThreeXTwo": 75.6333,
+      "lowTT": 22.2325,
+      "CamSpec": 10541.9105
+    },
+    "B1_cE0p25_aD0p25": {
+      "Q6": 12674.1535,
+      "dQ6_vs_canon": 0.3222,
+      "ThreeXTwo": 72.1592,
+      "lowTT": 24.5938,
+      "CamSpec": 10542.7458
+    },
+    "B1_cE0p25_aD1p00": {
+      "Q6": 12673.5546,
+      "dQ6_vs_canon": -0.2767,
+      "ThreeXTwo": 72.1403,
+      "lowTT": 24.0206,
+      "CamSpec": 10542.7388
+    },
+    "B1_homog": {
+      "Q6": 12673.0902,
+      "dQ6_vs_canon": -0.7411,
+      "ThreeXTwo": 72.1339,
+      "lowTT": 23.5238,
+      "CamSpec": 10542.7359
+    }
+  },
+  "unified_align_c_omega": [
+    {
+      "c_omega": 4.0,
+      "kappa_aligned": 0.8942,
+      "Q6": 12679.8095,
+      "dQ6_vs_LCDM": -6.9022
+    },
+    {
+      "c_omega": 4.5,
+      "kappa_aligned": 0.86159,
+      "Q6": 12677.0916,
+      "dQ6_vs_LCDM": -9.6201
+    },
+    {
+      "c_omega": 5.0,
+      "kappa_aligned": 0.83785,
+      "Q6": 12675.4418,
+      "dQ6_vs_LCDM": -11.2699
+    },
+    {
+      "c_omega": 5.5,
+      "kappa_aligned": 0.81998,
+      "Q6": 12674.4727,
+      "dQ6_vs_LCDM": -12.239
+    },
+    {
+      "c_omega": 6.0,
+      "kappa_aligned": 0.80617,
+      "Q6": 12673.9474,
+      "dQ6_vs_LCDM": -12.7643
+    },
+    {
+      "c_omega": 6.5,
+      "kappa_aligned": 0.79524,
+      "Q6": 12673.6881,
+      "dQ6_vs_LCDM": -13.0236
+    },
+    {
+      "c_omega": 8.0,
+      "kappa_aligned": 0.77312,
+      "Q6": 12673.7008,
+      "dQ6_vs_LCDM": -13.0109
+    },
+    {
+      "c_omega": 8.4853,
+      "kappa_aligned": 0.76814,
+      "Q6": 12673.8352,
+      "dQ6_vs_LCDM": -12.8765
+    },
+    {
+      "c_omega": 10.0,
+      "kappa_aligned": 0.75654,
+      "Q6": 12674.3739,
+      "dQ6_vs_LCDM": -12.3378
+    },
+    {
+      "c_omega": 12.0,
+      "kappa_aligned": 0.74672,
+      "Q6": 12675.1028,
+      "dQ6_vs_LCDM": -11.6089
+    },
+    {
+      "c_omega": 16.0,
+      "kappa_aligned": 0.73568,
+      "Q6": 12676.2563,
+      "dQ6_vs_LCDM": -10.4554
+    },
+    {
+      "c_omega": 24.0,
+      "kappa_aligned": 0.72585,
+      "Q6": 12677.6949,
+      "dQ6_vs_LCDM": -9.0168
+    }
+  ]
+}

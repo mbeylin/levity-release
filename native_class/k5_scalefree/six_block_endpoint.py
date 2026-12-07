@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Standalone, zero-private-path six-block locked endpoint evaluator for Cosmic Levity v3.1.
+"""Standalone, zero-private-path six-block locked endpoint evaluator for Cosmic Levity v4.0.
 
 Independently reproduces the full six-block cosmological likelihood comparison (N = 11,875)
-for the two Table 7 locked endpoints (Cosmic Levity k=5 vs. Flat LCDM k=6):
-  1. Planck PR4 CamSpec NPIPE TTTEEE (9,915 bins) + exact 9-nuisance L-BFGS-B profiling
+for the Table 9 locked endpoints (Cosmic Levity k=6 vs. Flat LCDM k=6 & Flat w0waCDM k=8;
+pass --v3-legacy for historical v3.1 k=5):
+  1. Planck PR4 CamSpec NPIPE TTTEEE (9,915 bins) + 9-nuisance L-BFGS-B profiling
   2. Planck 2018 Commander low-ell TT (28 multipoles)
-  3. Planck 2018 SimAll low-ell EE (28 multipoles, exact step-plateau calibration scan)
+  3. Planck 2018 SimAll low-ell EE (28 multipoles, step-plateau calibration scan)
   4. ACT DR6 + Planck PR4 CMB lensing x unWISE 3x2pt (71 bandpowers, 36-nuisance profiling
-     + optional 4-replica SMC marginalization with --marginal)
+     + optional 4-replica SMC lensing-nuisance marginalization with --marginal)
   5. DESI DR2 BAO (13 measurements, bundled in data/desi_bao_dr2/)
   6. DES-Dovekie Type Ia supernovae (1,820 SNe, analytically M_B-marginalized, bundled in data/des_dovekie/)
 
@@ -95,7 +96,6 @@ def resolve_external_paths(args):
 
     unwise_cands = ([Path(unwise_env)] if unwise_env else []) + [
         REPO / 'external/unWISExLens_lklh',
-        REPO.parent / 'btg_s_native_v1/.native_cache/unWISExLens_lklh',
     ]
     unwise_dir = next((p.resolve() for p in unwise_cands if (p / 'unWISExLens_lklh').is_dir()), None)
 
@@ -103,13 +103,11 @@ def resolve_external_paths(args):
         [cobaya_path / 'data/planck_NPIPE_highl_CamSpec'] if cobaya_path else []
     ) + [
         REPO / 'external/CamSpec',
-        REPO.parent / 'btg_s_native_v1/.native_cache/CamSpec',
     ]
     camspec_path = next((p.resolve() for p in camspec_cands if p.is_dir() and any(p.glob('*CamSpec*'))), None)
 
     healpix_cands = ([Path(healpix_env)] if healpix_env else []) + [
         REPO / 'external/healpix',
-        REPO.parent / 'btg_s_native_v1/.native_cache',
     ]
     healpix_path = next(
         (p.resolve() for p in healpix_cands if (p / 'pixel_window_functions/pixel_window_n2048.fits').exists()),
@@ -660,6 +658,31 @@ def evaluate_endpoint(label, spec, manifest, backends, exe_sf, exe_gr, work_dir:
     if spec['model'] == 'LCDM':
         cfg['h'] = phys['h']
         exe = exe_gr
+    elif spec['model'] == 'w0waCDM':
+        cfg['h'] = phys['h']
+        cfg['Omega_Lambda'] = 0
+        cfg['fluid_equation_of_state'] = 'CLP'
+        cfg['w0_fld'] = phys['w0']
+        cfg['wa_fld'] = phys['wa']
+        cfg['cs2_fld'] = 1.0
+        cfg['use_ppf'] = 'yes'
+        exe = exe_gr
+    elif spec['model'] == 'V40_K6_ConservedFlux':
+        from v4_history import build_v4_native
+        hist = run_dir / 'history'
+        meta = build_v4_native(
+            hist, phys, locked_precision=(precision == 'locked'),
+            c_omega=spec.get('c_omega', 6.0 * math.sqrt(2.0)),
+            alpha_D=spec.get('alpha_D', 0.5),
+            c_E=spec.get('c_E', 0.25),
+            causal_pert=spec.get('causal_pert', True),
+        )
+        cfg['h'] = meta['h']
+        cfg['Omega_Lambda'] = 0
+        exe = exe_sf
+        env['RT_BIND_BIAS'] = '-1.0'
+        env['RT_BIND_TABLE'] = str(hist / 'table.bin')
+        bg_py = np.load(hist / 'background.npz')
     else:
         hist = run_dir / 'history'
         meta = build_native(
@@ -677,7 +700,7 @@ def evaluate_endpoint(label, spec, manifest, backends, exe_sf, exe_gr, work_dir:
     ini.write_text('\n'.join(f'{k} = {v}' for k, v in cfg.items()) + '\n')
     subprocess.run([str(exe), str(ini)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
 
-    if spec['model'] != 'LCDM':
+    if spec['model'] not in ('LCDM', 'w0waCDM'):
         bg_cl = read_class_table(next(full.glob('*background.dat')))
         z_cl = bg_cl['z'][::-1]
         H_cl_100 = bg_cl['H [1/Mpc]'][::-1] * 299792.458 / 100.0
@@ -835,11 +858,13 @@ def evaluate_endpoint(label, spec, manifest, backends, exe_sf, exe_gr, work_dir:
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Standalone six-block locked endpoint evaluator (Cosmic Levity v3.1).')
-    ap.add_argument('--endpoint-only', action='store_true', default=True, help='Evaluate the two locked Table 7 endpoints.')
+    ap = argparse.ArgumentParser(description='Standalone six-block locked endpoint evaluator (Cosmic Levity v4.0).')
+    ap.add_argument('--endpoint-only', action='store_true', default=False, help='Evaluate only the locked Table 3/9 endpoints (default behavior; kept for CLI compatibility).')
+    ap.add_argument('--v3-legacy', action='store_true', help='Evaluate legacy v3.1 k=5 endpoint instead of canonical v4.0 k=6.')
+    ap.add_argument('--include-w0wa', action='store_true', help='Also evaluate the 8-parameter flat w0waCDM benchmark.')
     ap.add_argument('--marginal', action='store_true', help='Also run 4-replica SMC lensing nuisance marginalization.')
     ap.add_argument('--precision', choices=['locked', 'fast'], default='locked', help='CLASS precision level (default: locked).')
-    ap.add_argument('--threads', type=int, default=4, help='OpenMP threads for CLASS (default: 4; thread-safe in v3.1).')
+    ap.add_argument('--threads', type=int, default=4, help='OpenMP threads for CLASS (default: 4; thread-safe in v4.0).')
     ap.add_argument('--cobaya-path', default=None)
     ap.add_argument('--camspec-path', default=None)
     ap.add_argument('--unwise-dir', default=None)
@@ -856,48 +881,63 @@ def main():
             'Run: MOCHI_CLASS_DIR=... python native_class/k5_scalefree/build_scalefree_pert_engine.py'
         )
     paths = resolve_external_paths(args)
-    print(f'=== Cosmic Levity v3.1: Standalone Six-Block Endpoint Evaluation (N = 11,875, precision={args.precision}) ===', flush=True)
+    rel_tag = 'v3.1' if args.v3_legacy else 'v4.0'
+    ep_map = manifest['table7_locked_endpoints'] if args.v3_legacy else manifest['v40_locked_endpoints']
+    cl_key = 'Cosmic_Levity_k5' if args.v3_legacy else 'Cosmic_Levity_k6'
+    print(f'=== Cosmic Levity {rel_tag}: Standalone Six-Block Endpoint Evaluation (N = 11,875, precision={args.precision}) ===', flush=True)
     backends = load_likelihood_backends(paths)
 
-    with tempfile.TemporaryDirectory(prefix='levity_v31_ep_') as td:
+    with tempfile.TemporaryDirectory(prefix='levity_v40_ep_') as td:
         td_p = Path(td)
         res_cl = evaluate_endpoint(
-            'Cosmic_Levity_k5', manifest['table7_locked_endpoints']['Cosmic_Levity_k5'],
+            cl_key, ep_map[cl_key],
             manifest, backends, exe_sf, exe_gr, td_p, run_marginal=args.marginal, threads=args.threads, precision=args.precision,
         )
         res_lc = evaluate_endpoint(
-            'Flat_LCDM_k6', manifest['table7_locked_endpoints']['Flat_LCDM_k6'],
+            'Flat_LCDM_k6', ep_map['Flat_LCDM_k6'],
             manifest, backends, exe_sf, exe_gr, td_p, run_marginal=args.marginal, threads=args.threads, precision=args.precision,
         )
+        res_wa = None
+        if args.include_w0wa and 'Flat_w0waCDM_k8' in ep_map:
+            res_wa = evaluate_endpoint(
+                'Flat_w0waCDM_k8', ep_map['Flat_w0waCDM_k8'],
+                manifest, backends, exe_sf, exe_gr, td_p, run_marginal=args.marginal, threads=args.threads, precision=args.precision,
+            )
 
     dQ6 = res_cl['Q6'] - res_lc['Q6']
     lnN = math.log(res_cl['N_total'])
-    dBIC6 = dQ6 - lnN
+    dk = res_cl['k_params'] - res_lc['k_params']
+    dBIC6 = dQ6 + dk * lnN
     print('\n--- Six-Block Profile Comparison (Unified 3 x 0.02 eV Neutrinos, N_eff = 3.044) ---')
     for bk in ('CamSpec_PR4', 'lowTT', 'lowEE', 'ThreeXTwoACTPlanck', 'DESI', 'SN'):
         v_c = res_cl['blocks_profile'][bk]
         v_l = res_lc['blocks_profile'][bk]
         print(f'  {bk:20s}: CL={v_c:10.3f} | LCDM={v_l:10.3f} | dQ={v_c - v_l:+7.3f}')
     print(f'  {"TOTAL Q6":20s}: CL={res_cl["Q6"]:10.3f} | LCDM={res_lc["Q6"]:10.3f} | dQ6={dQ6:+7.3f} | raw dBIC6={dBIC6:+7.3f}')
+    if res_wa is not None:
+        dQ_wa = res_wa['Q6'] - res_lc['Q6']
+        print(f'  {"w0waCDM (k=8)":20s}: Q6={res_wa["Q6"]:10.3f} | dQ6={dQ_wa:+7.3f} | raw dBIC6={dQ_wa + 2 * lnN:+7.3f}')
     bc = res_cl['background_consistency']
     print(f'  Background consistency (Python vs CLASS, z=0..100): H0_py={bc["H0_python"]:.5f}, H0_class={bc["H0_class"]:.5f}, max rel diff={bc["max_rel_H_diff_z0_to_100"]:.2e}')
     if args.marginal:
         dQm = res_cl['Q6_marginal'] - res_lc['Q6_marginal']
-        print(f'  {"MARGINALIZED Q6":20s}: CL={res_cl["Q6_marginal"]:10.3f} (SE {res_cl["marginal_se"]:.3f}) | LCDM={res_lc["Q6_marginal"]:10.3f} (SE {res_lc["marginal_se"]:.3f}) | dQ6_marg={dQm:+7.3f} | dBIC_marg={dQm - lnN:+7.3f}')
+        print(f'  {"MARGINALIZED Q6":20s}: CL={res_cl["Q6_marginal"]:10.3f} (SE {res_cl["marginal_se"]:.3f}) | LCDM={res_lc["Q6_marginal"]:10.3f} (SE {res_lc["marginal_se"]:.3f}) | dQ6_marg={dQm:+7.3f} | dBIC_marg={dQm + dk * lnN:+7.3f}')
 
     summary = dict(
-        release='v3.1',
+        release=rel_tag,
         neutrino_prescription=manifest['neutrino_prescription'],
         N_total=res_cl['N_total'],
         ln_N=lnN,
-        Cosmic_Levity_k5=res_cl,
         Flat_LCDM_k6=res_lc,
         dQ6=dQ6,
         raw_dBIC6=dBIC6,
     )
+    summary[cl_key] = res_cl
+    if res_wa is not None:
+        summary['Flat_w0waCDM_k8'] = res_wa
     if args.marginal:
         summary['dQ6_marginal'] = res_cl['Q6_marginal'] - res_lc['Q6_marginal']
-        summary['raw_dBIC6_marginal'] = summary['dQ6_marginal'] - lnN
+        summary['raw_dBIC6_marginal'] = summary['dQ6_marginal'] + dk * lnN
     if args.out:
         Path(args.out).write_text(json.dumps(summary, indent=2) + '\n')
         print(f'Wrote endpoint evaluation receipt -> {args.out}')

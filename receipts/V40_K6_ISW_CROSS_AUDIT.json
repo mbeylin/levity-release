@@ -1,0 +1,89 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-07T06:40:47Z",
+    "script_sha256": "32edb3be4a8697c3e7916a2a91cb84274cf3e664ff729b84d216117dd564c9c9",
+    "sf_mode": 14,
+    "columns_matched": {
+      "Tg_z06": "T-dens[1]",
+      "Tg_z11": "T-dens[2]",
+      "gg_z06": "dens[1]-dens[1]",
+      "gg_z11": "dens[2]-dens[2]"
+    }
+  },
+  "windows": {
+    "z06_unWISE_Blue_DESI_LRG": {
+      "z_mean": 0.6,
+      "z_width": 0.25,
+      "bias": 1.6
+    },
+    "z11_unWISE_Green_Quaia": {
+      "z_mean": 1.1,
+      "z_width": 0.35,
+      "bias": 2.2
+    }
+  },
+  "A_ISW_vs_LCDM": {
+    "CL_cE0p25": {
+      "z06_unWISE_Blue_LRG": {
+        "ell_2_10": 1.0582,
+        "ell_11_30": 1.0457,
+        "ell_31_100": 1.044,
+        "ell_10_100_unWISE": 1.0452,
+        "ell_2_100_all": 1.0496
+      },
+      "z11_unWISE_Green_Quaia": {
+        "ell_2_10": 1.0836,
+        "ell_11_30": 1.0131,
+        "ell_31_100": 0.997,
+        "ell_10_100_unWISE": 1.0077,
+        "ell_2_100_all": 1.0303
+      }
+    },
+    "CL_cE0p00": {
+      "z06_unWISE_Blue_LRG": {
+        "ell_2_10": 1.0551,
+        "ell_11_30": 1.0452,
+        "ell_31_100": 1.0439,
+        "ell_10_100_unWISE": 1.0449,
+        "ell_2_100_all": 1.0484
+      },
+      "z11_unWISE_Green_Quaia": {
+        "ell_2_10": 1.0813,
+        "ell_11_30": 1.0126,
+        "ell_31_100": 0.997,
+        "ell_10_100_unWISE": 1.0074,
+        "ell_2_100_all": 1.0294
+      }
+    },
+    "CL_homog_bg_only": {
+      "z06_unWISE_Blue_LRG": {
+        "ell_2_10": 1.0495,
+        "ell_11_30": 1.0454,
+        "ell_31_100": 1.044,
+        "ell_10_100_unWISE": 1.045,
+        "ell_2_100_all": 1.0465
+      },
+      "z11_unWISE_Green_Quaia": {
+        "ell_2_10": 1.0247,
+        "ell_11_30": 1.01,
+        "ell_31_100": 0.9966,
+        "ell_10_100_unWISE": 1.0053,
+        "ell_2_100_all": 1.0109
+      }
+    }
+  },
+  "reference_observations": {
+    "Krolewski_Ferraro_2022_unWISE": {
+      "A_ISW_all": 0.96,
+      "sigma": 0.3,
+      "A_ISW_blue": 0.98,
+      "sigma_blue": 0.35,
+      "A_ISW_green": 0.94,
+      "sigma_green": 0.37
+    },
+    "Planck_2015_XXI_NVSS_WISE": {
+      "A_ISW_comb": 1.0,
+      "sigma": 0.25
+    }
+  }
+}

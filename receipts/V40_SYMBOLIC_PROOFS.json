@@ -1,0 +1,16 @@
+{
+  "proof1_cycloid_energy_residual": "0",
+  "proof1_S_vir_U": "3*sqrt(2)*pi*sqrt(G)*M_F**(3/2)*sqrt(R_F)/20",
+  "proof1_S_ff_K": "3*sqrt(2)*pi*sqrt(G)*M_F**(3/2)*sqrt(R_F)/20",
+  "proof2_action_ratio": "sqrt(2)*pi*sqrt(G)*sqrt(M_F)/(4*sqrt(R_F)*c*sigma_R)",
+  "proof2_three_fifths_cancellation": "EXACT (3/5 in |U_G| cancels 3/5 in Phi_prim = (3/5) R)",
+  "proof3_rg_slope": "-alpha_s*(beta + 6)/2 + beta/3",
+  "proof3_beta_star": "-18*alpha_s/(3*alpha_s - 2)",
+  "proof3_alpha_s_at_beta1": "2/21 = 0.095238",
+  "proof3_n_eff_at_beta1": "-17/7 = -2.428571",
+  "proof4_causal_kernel": "c_w**2*tau*exp(-c_w*tau)",
+  "proof4_kernel_ode_residual": "0",
+  "proof4_kernel_total_charge_integral": "1",
+  "proof5_smoothstep_dO_dp": "6*p*(1 - p)",
+  "proof5_smoothstep_unit_integral": "1"
+}

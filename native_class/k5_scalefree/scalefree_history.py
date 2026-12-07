@@ -16,6 +16,7 @@ import json
 import math
 import sys
 import numpy as np
+from scipy.integrate import cumulative_trapezoid
 from scipy.interpolate import CubicHermiteSpline, CubicSpline
 from scipy.optimize import brentq
 
@@ -31,13 +32,39 @@ if str(NATIVE / 'k6_jeans') not in sys.path:
 from scalefree_models import MODEL_SPEC
 from causal_history import classy_sigma_table_cold, filtering_mass_cold_prereio
 from jeans_history import (
-    H100, RHO_CRIT100_MSUN_MPC3, gbar_and_pdf, filtering_mass_spline,
-    classy_sigma_table, lcdm_D0, thermal_grid,
+    H100, G_SI, KB_SI, MP_SI, MSUN_SI, RHO_CRIT100_SI, RHO_CRIT100_MSUN_MPC3,
+    gbar_and_pdf, igm_T_and_mu, filtering_mass_spline, classy_sigma_table, lcdm_D0, thermal_grid,
 )
 
 M2_REF = 12.0  # Arbitrary unit-scaling reference for W = (3 a / M2_REF) A_0; cancels identically in all observables
 C_H100 = 2997.92458  # c / H100 in Mpc
 V_ATOM_OVER_C = math.sqrt(13.605693122994 / 938.27208816e6)  # Exact CODATA sqrt(Ry / m_p c^2) = 1.204193e-4
+PI_OVER_2SQRT2 = math.pi / (2.0 * math.sqrt(2.0))  # Exact Oppenheimer-Snyder cycloid action factor
+
+
+def _cold_atomic_M_fine_v4(a_fine, wm_tot, z_re, mass_mult=1.0):
+    """Exact Compton+adiabatic cold pre-reionization Gnedin M_F floored by Barkana-Loeb T_vir=1e4 K M_atom."""
+    z_f = 1.0 / a_fine - 1.0
+    T_wal, _ = igm_T_and_mu(z_f, temp_mode='walther')
+    T_pre = np.minimum(2.7255 * (1.0 + z_f), 2.7255 * ((1.0 + z_f) ** 2) / 151.0)
+    f_ion = 0.5 * (1.0 - np.tanh((z_f - float(z_re)) / 0.8))
+    T_cold = f_ion * T_wal + (1.0 - f_ion) * T_pre
+    mu_cold = f_ion * 0.59 + (1.0 - f_ion) * 1.22
+    cs_cold = np.sqrt((5.0 / 3.0) * KB_SI * T_cold / (mu_cold * MP_SI))
+    denom = 4.0 * np.pi * G_SI * RHO_CRIT100_SI * wm_tot
+    invkJ2 = (a_fine * cs_cold * cs_cold) / denom
+    I0 = cumulative_trapezoid(invkJ2, a_fine, initial=0.0)
+    I1 = cumulative_trapezoid(invkJ2 * np.sqrt(a_fine), a_fine, initial=0.0)
+    invkF2 = np.maximum(1e-60, (3.0 / a_fine) * np.maximum(0.0, I0 - I1 / np.sqrt(a_fine)))
+    RF_m = np.pi * np.sqrt(invkF2)
+    M_cold = np.maximum(1e3, (4.0 * np.pi / 3.0) * (RHO_CRIT100_SI * wm_tot) * (RF_m ** 3) / MSUN_SI)
+    M_cold[0] = M_cold[1]
+    rho_m = RHO_CRIT100_SI * wm_tot * (a_fine ** -3)
+    Delta_c = 18.0 * (math.pi ** 2)
+    M_atom_n = (((2.0 * KB_SI * 1.0e4) / (1.22 * MP_SI * G_SI)) ** 1.5) / np.sqrt((4.0 * math.pi / 3.0) * Delta_c * rho_m) / MSUN_SI
+    M_atom_i = (((2.0 * KB_SI * 1.0e4) / (0.59 * MP_SI * G_SI)) ** 1.5) / np.sqrt((4.0 * math.pi / 3.0) * Delta_c * rho_m) / MSUN_SI
+    M_atom = np.exp(f_ion * np.log(M_atom_i) + (1.0 - f_ion) * np.log(M_atom_n))
+    return mass_mult * ((M_cold ** 4 + M_atom ** 4) ** 0.25)
 
 
 def dump(path, obj):
@@ -69,6 +96,9 @@ def _integrate_scalefree_bg(model, pars, sig_sp, wm_tot, D_lcdm0, live_D_spline=
 
     if M_fine_override is not None:
         M_fine = np.asarray(M_fine_override, dtype=np.float64)
+        lnM_fine = np.log(np.clip(M_fine, 1e3, 1e16))
+    elif spec['temp_mode'] == 'cold_prereio_atomic_v4':
+        M_fine = _cold_atomic_M_fine_v4(a_fine, wm_tot, z_re=float(z_re), mass_mult=spec['mass_mult'])
         lnM_fine = np.log(np.clip(M_fine, 1e3, 1e16))
     elif spec['temp_mode'] in ('cold_prereio', 'cold_prereio_vbc', 'cold_prereio_atomic'):
         M_fine = filtering_mass_cold_prereio(
@@ -106,67 +136,126 @@ def _integrate_scalefree_bg(model, pars, sig_sp, wm_tot, D_lcdm0, live_D_spline=
     step = float(N_sub[1] - N_sub[0])
     step_full = float(N_full[1] - N_full[0])
 
-    def eval_rhs(y, i):
-        W, Wp, P, Pp, D, Dp, q_bg = y
-        aa = float(a_fine[i])
-        a2 = aa * aa
-        D_use = float(live_D_spline(fine[i])) if live_D_spline is not None else D
-        Dp_use = float(live_D_spline(fine[i], 1)) if live_D_spline is not None else Dp
+    if mode == 'weyl3_action_v4':
+        dln_sig_dN_fine = np.gradient(np.log(np.maximum(sig_unitD_fine, 1e-30)), fine)
+        sqrt_As = math.sqrt(1e-10 * math.exp(float(pars['logA'])))
+        ns_val = float(pars['ns'])
+        cw_wff = float(spec.get('cw_wff', 6.0 * math.sqrt(2.0)))
 
-        s_val = float(sig_unitD_fine[i]) * max(D_use, 1e-30)
-        nu = 1.0 / max(s_val, 1e-30)
-        p_src, pdf_val = gbar_and_pdf(nu)
-        dp_ddelta = nu * pdf_val / 3.0
+        def eval_rhs(y, i):
+            W, Wp, D, Dp, q_bg, lnPhi, FW, FWN = y
+            aa = float(a_fine[i])
+            a2 = aa * aa
+            D_use = float(live_D_spline(fine[i])) if live_D_spline is not None else D
+            Dp_use = float(live_D_spline(fine[i], 1)) if live_D_spline is not None else Dp
+            s_val = float(sig_unitD_fine[i]) * max(D_use, 1e-30)
+            nu = 1.0 / max(s_val, 1e-30)
+            p_src, pdf_val = gbar_and_pdf(nu)
+            dp_ddelta = nu * pdf_val / 3.0
+            dpF_dN = nu * pdf_val * (float(dln_sig_dN_fine[i]) + Dp_use / max(D_use, 1e-30))
+            dN_on = float(fine[i] - N_full[0])
+            tap = 0.0 if dN_on <= 0.0 else (1.0 if dN_on >= 0.25 else ((dN_on / 0.25) ** 3) * (10.0 - 15.0 * (dN_on / 0.25) + 6.0 * ((dN_on / 0.25) ** 2)))
 
-        chi = 4.0 * P * (1.0 - P)
-        dN_on = float(fine[i] - N_full[0])
-        if dN_on <= 0.0:
-            tap = 0.0
-        elif dN_on < 0.25:
-            t = dN_on / 0.25
-            tap = (t ** 3) * (10.0 - 15.0 * t + 6.0 * t * t)
-        else:
-            tap = 1.0
+            b = mass * W
+            disc = b * b + a2 * (wm / (aa * a2) + float(rho_r[i]) / 3.0 + max(0.0, q_bg)) + 2.0 * mass * Wp
+            if not np.isfinite(disc) or disc <= 0.0:
+                raise ArithmeticError(f'Negative Hc discriminant at fine node {i} (a={aa:.3e})')
+            hc = math.sqrt(disc) - b
+            H = hc / aa
+            phi = -(M2_REF * W * inv_cap) / (3.0 * hc)
+            dM = -phi / inv_cap
+            rho_de = q_bg + mass * 2.0 * (Wp - hc * W) / a2
+            p_de = -q_bg - mass * 2.0 * hc * (1.0 - phi) * W / a2
+            hcp = -0.5 * (hc * hc + a2 * (float(p_r[i]) + 3.0 * p_de))
+            eps_H = hcp / (hc * hc) - 1.0
+            Om_a = (wm / (aa * a2)) / (H * H)
+            rhob = wb / (aa * a2)
 
-        b = mass * W
-        disc = b * b + a2 * (wm / (aa * a2) + float(rho_r[i]) / 3.0 + max(0.0, q_bg)) + 2.0 * mass * Wp
-        if not np.isfinite(disc) or disc <= 0.0:
-            raise ArithmeticError(f'Negative Hc discriminant at fine node {i} (a={aa:.3e})')
-        hc = math.sqrt(disc) - b
-        if not np.isfinite(hc) or hc <= 0.0:
-            raise ArithmeticError(f'Non-positive hc at fine node {i}')
-        H = hc / aa
+            kH_Mpc = (aa * H) / C_H100
+            v_circ_c = math.sqrt(max(0.5 * Om_a, 1e-12)) * kH_Mpc * float(RF_comov_fine[i])
+            sigR_kH = sqrt_As * ((max(kH_Mpc, 1e-12) / 0.05) ** (0.5 * (ns_val - 1.0)))
+            W_F = 0.5 * PI_OVER_2SQRT2 * (v_circ_c / sigR_kH)
+            dO_dN = 6.0 * p_src * (1.0 - p_src) * max(0.0, dpF_dN)
+            S_N = tap * kappa_b * rhob * W_F * dO_dN
+            S_N_W = math.exp(-3.0 * lnPhi) * S_N
+            cw_eff = cw_wff * math.sqrt(max(Om_a, 1e-6))
+            q_N = math.exp(3.0 * lnPhi) * max(0.0, FW) + gamma_q * dM * q_bg
+            dFW = FWN
+            dFWN = -2.0 * cw_eff * FWN - (cw_eff * cw_eff) * (FW - S_N_W)
 
-        phi = -(M2_REF * W * inv_cap) / (3.0 * hc)
-        dM = -phi / inv_cap
-        rho_de = q_bg + mass * 2.0 * (Wp - hc * W) / a2
-        p_de = -q_bg - mass * 2.0 * hc * (1.0 - phi) * W / a2
-        hcp = -0.5 * (hc * hc + a2 * (float(p_r[i]) + 3.0 * p_de))
-        eps_H = hcp / (hc * hc) - 1.0
-        Om_a = (wm / (aa * a2)) / (H * H)
+            up_q = hc * q_N
+            wpp = (hcp + (4.0 - 3.0 * phi) * hc * hc) * W - 0.5 * a2 * (up_q / mass)
+            pn = -(
+                up_q + mass * (2.0 / a2) * ((hcp - 2.0 * (1.0 - phi) * hc * hc) * W + (1.0 - 2.0 * phi) * hc * Wp)
+            ) / hc
+            Dpp = -(2.0 + eps_H) * Dp + 1.5 * Om_a * D
+            dy = np.array([Wp / hc, wpp / hc, Dp, Dpp, q_N, dM, dFW, dFWN], dtype=np.float64)
+            extra = (q_bg, hc * max(0.0, dpF_dN), H, hc, hcp, rho_de, p_de, pn, p_src, nu, s_val, dp_ddelta, Om_a, D_use, Dp_use, p_src, q_N, W_F)
+            return dy, extra
 
-        rhob = wb / (aa * a2)
-        if mode == 'weyl3_atom':
-            W_F = 3.0 * (aa * H * float(RF_comov_fine[i]) / C_H100) / V_ATOM_OVER_C
-            q_N = tap * kappa_b * rhob * W_F * chi * max(0.0, Pp) - (-gamma_q * dM) * q_bg
-        else:
-            W_F = 1.0
-            q_N = tap * kappa_b * rhob * chi * max(0.0, Pp) - gamma_q * q_bg
+        y = np.array([0.0, 0.0, D0, Dp0, 0.0, 0.0, 0.0, 0.0], dtype=np.float64)
+    else:
+        def eval_rhs(y, i):
+            W, Wp, P, Pp, D, Dp, q_bg = y
+            aa = float(a_fine[i])
+            a2 = aa * aa
+            D_use = float(live_D_spline(fine[i])) if live_D_spline is not None else D
+            Dp_use = float(live_D_spline(fine[i], 1)) if live_D_spline is not None else Dp
 
-        Ppp = -(3.0 + eps_H + c1) * Pp - c2 * (P - p_src)
+            s_val = float(sig_unitD_fine[i]) * max(D_use, 1e-30)
+            nu = 1.0 / max(s_val, 1e-30)
+            p_src, pdf_val = gbar_and_pdf(nu)
+            dp_ddelta = nu * pdf_val / 3.0
 
-        up_q = hc * q_N
-        wpp = (hcp + (4.0 - 3.0 * phi) * hc * hc) * W - 0.5 * a2 * (up_q / mass)
-        pn = -(
-            up_q + mass * (2.0 / a2) * ((hcp - 2.0 * (1.0 - phi) * hc * hc) * W + (1.0 - 2.0 * phi) * hc * Wp)
-        ) / hc
-        Dpp = -(2.0 + eps_H) * Dp + 1.5 * Om_a * D
+            chi = 4.0 * P * (1.0 - P)
+            dN_on = float(fine[i] - N_full[0])
+            if dN_on <= 0.0:
+                tap = 0.0
+            elif dN_on < 0.25:
+                t = dN_on / 0.25
+                tap = (t ** 3) * (10.0 - 15.0 * t + 6.0 * t * t)
+            else:
+                tap = 1.0
 
-        dy = np.array([Wp / hc, wpp / hc, Pp, Ppp, Dp, Dpp, q_N], dtype=np.float64)
-        extra = (q_bg, hc * Pp, H, hc, hcp, rho_de, p_de, pn, P, nu, s_val, dp_ddelta, Om_a, D_use, Dp_use, p_src, q_N, W_F)
-        return dy, extra
+            b = mass * W
+            disc = b * b + a2 * (wm / (aa * a2) + float(rho_r[i]) / 3.0 + max(0.0, q_bg)) + 2.0 * mass * Wp
+            if not np.isfinite(disc) or disc <= 0.0:
+                raise ArithmeticError(f'Negative Hc discriminant at fine node {i} (a={aa:.3e})')
+            hc = math.sqrt(disc) - b
+            if not np.isfinite(hc) or hc <= 0.0:
+                raise ArithmeticError(f'Non-positive hc at fine node {i}')
+            H = hc / aa
 
-    y = np.array([0.0, 0.0, p_init, 0.0, D0, Dp0, 0.0], dtype=np.float64)
+            phi = -(M2_REF * W * inv_cap) / (3.0 * hc)
+            dM = -phi / inv_cap
+            rho_de = q_bg + mass * 2.0 * (Wp - hc * W) / a2
+            p_de = -q_bg - mass * 2.0 * hc * (1.0 - phi) * W / a2
+            hcp = -0.5 * (hc * hc + a2 * (float(p_r[i]) + 3.0 * p_de))
+            eps_H = hcp / (hc * hc) - 1.0
+            Om_a = (wm / (aa * a2)) / (H * H)
+
+            rhob = wb / (aa * a2)
+            if mode == 'weyl3_atom':
+                W_F = 3.0 * (aa * H * float(RF_comov_fine[i]) / C_H100) / V_ATOM_OVER_C
+                q_N = tap * kappa_b * rhob * W_F * chi * max(0.0, Pp) - (-gamma_q * dM) * q_bg
+            else:
+                W_F = 1.0
+                q_N = tap * kappa_b * rhob * chi * max(0.0, Pp) - gamma_q * q_bg
+
+            Ppp = -(3.0 + eps_H + c1) * Pp - c2 * (P - p_src)
+
+            up_q = hc * q_N
+            wpp = (hcp + (4.0 - 3.0 * phi) * hc * hc) * W - 0.5 * a2 * (up_q / mass)
+            pn = -(
+                up_q + mass * (2.0 / a2) * ((hcp - 2.0 * (1.0 - phi) * hc * hc) * W + (1.0 - 2.0 * phi) * hc * Wp)
+            ) / hc
+            Dpp = -(2.0 + eps_H) * Dp + 1.5 * Om_a * D
+
+            dy = np.array([Wp / hc, wpp / hc, Pp, Ppp, Dp, Dpp, q_N], dtype=np.float64)
+            extra = (q_bg, hc * Pp, H, hc, hcp, rho_de, p_de, pn, P, nu, s_val, dp_ddelta, Om_a, D_use, Dp_use, p_src, q_N, W_F)
+            return dy, extra
+
+        y = np.array([0.0, 0.0, p_init, 0.0, D0, Dp0, 0.0], dtype=np.float64)
     rows_sub = np.empty((n_sub, 20), dtype=np.float64)
     n_fine = len(fine)
     for r_idx in range(n_sub):
@@ -205,7 +294,7 @@ def _integrate_scalefree_bg(model, pars, sig_sp, wm_tot, D_lcdm0, live_D_spline=
 def trajectory(model, pars, live_D_spline=None, locked_precision=False, M_fine_override=None):
     wb, wc, logA, ns = float(pars['wb']), float(pars['wc']), float(pars['logA']), float(pars['ns'])
     spec = MODEL_SPEC[model]
-    is_cold = spec['temp_mode'] in ('cold_prereio', 'cold_prereio_vbc', 'cold_prereio_atomic')
+    is_cold = spec['temp_mode'] in ('cold_prereio', 'cold_prereio_vbc', 'cold_prereio_atomic', 'cold_prereio_atomic_v4')
     if is_cold:
         tau = float(pars['tau'])
         h0_g = 0.678
@@ -279,7 +368,8 @@ def build_native(folder, model, pars, live_D_spline=None, causal_pert=True, disa
     qbg_sp = CubicHermiteSpline(p['N_sub'], p['q_bg_sub'] * (H100 ** 2), p['q_N_sub'] * (H100 ** 2))
     qbg_force = np.column_stack([qbg_sp(N_half), qbg_sp(N_half, 1)])
 
-    kind_code = 12.0 if p['mode'] == 'weyl3_atom' else 11.0
+    is_weyl3 = p['mode'] in ('weyl3_atom', 'weyl3_action_v4')
+    kind_code = 12.0 if is_weyl3 else 11.0
     dh_flag = 2.0 if not causal_pert else (1.0 if disable_dH_term else 0.0)
 
     with (folder / 'table.bin').open('wb') as f:
@@ -293,7 +383,7 @@ def build_native(folder, model, pars, live_D_spline=None, causal_pert=True, disa
         force.astype('=f8').tofile(f)
         pfp_force.astype('=f8').tofile(f)
         qbg_force.astype('=f8').tofile(f)
-        if p['mode'] == 'weyl3_atom':
+        if is_weyl3:
             wf_sp = CubicSpline(p['N_sub'], p['W_F_sub'])
             wf_force = np.column_stack([wf_sp(N_half), wf_sp(N_half, 1)])
             rfln_sp = CubicSpline(p['N_sub'], p['dlnRF_sub'])

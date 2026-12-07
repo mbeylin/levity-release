@@ -51,6 +51,7 @@ summary = json.loads((RECEIPTS / "TRACKB_WEYL3_AND_CE_CERTIFICATION_SUMMARY.json
 audit = json.loads((RECEIPTS / "TRACKB_WEYL3_EXTERNAL_AUDIT.json").read_text())
 v3_checks = json.loads((RECEIPTS / "V3_VERIFICATION_CHECKS.json").read_text())
 v32_audit = json.loads((RECEIPTS / "V32_LENSING_PREREIO_HYDRO_AUDIT.json").read_text())
+v33_audit = json.loads((RECEIPTS / "V33_CAMELS_HYDRO_AND_LOCAL_GRAVITY_AUDIT.json").read_text())
 
 N_bg, rows_bg, _ = trajectory("K5_Weyl3_Atom_Walther", LOCKED_PARS, locked_precision=False)
 bg = dict(
@@ -232,17 +233,22 @@ def make_fig3():
 
 
 def make_fig4():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(10.8, 4.0), gridspec_kw={"width_ratios": [1.22, 1.0]}, constrained_layout=True
+    )
 
     hl = v32_audit["headline_summary_locked_precision"]
+    hl33 = v33_audit["headline_summary"]
     cats = [
-        "$0.5\\times M_F$\n($\\kappa\\equiv 1$)",
-        "$1.0\\times M_F$\n($\\kappa\\equiv 1$)",
-        "$2.0\\times M_F$\n($\\kappa\\equiv 1$)",
-        "Unheated\ncold IGM\n($\\kappa\\equiv 1$)",
-        "Cold +\n$v_{bc}$\n($\\kappa\\equiv 1$)",
-        "$10^4\\,\\mathrm{K}$\nAtomic cool\n($\\kappa\\equiv 1$)",
-        "Okamoto 08\nhydro $M_c$\n($\\kappa\\equiv 1$)",
+        "$0.5\\times$\n$M_F$",
+        "$1.0\\times$\n$M_F$",
+        "$2.0\\times$\n$M_F$",
+        "Cold\nIGM",
+        "Cold+\n$v_{bc}$",
+        "$10^4\\,\\mathrm{K}$\nAtom",
+        "Okam.\n2008",
+        "CAMELS\nTNG",
+        "CAMELS\nAstrid",
     ]
     dqs = [
         -13.09,
@@ -252,21 +258,25 @@ def make_fig4():
         float(hl["dQ6_ColdVbc_k5_locked"]),
         float(hl["dQ6_AtomicCool_k5_locked"]),
         float(hl["dQ6_PureOkamoto08_k5_locked"]),
+        float(hl33["CAMELS_IllustrisTNG_k5_locked_dQ6"]),
+        float(hl33["CAMELS_Astrid_k5_locked_dQ6"]),
     ]
-    cols = [NAVY, NAVY, NAVY, TEAL, TEAL, TEAL, CRIMSON]
+    cols = [NAVY, NAVY, NAVY, TEAL, TEAL, TEAL, CRIMSON, CRIMSON, CRIMSON]
     x = np.arange(len(cats))
     bars = ax1.bar(x, dqs, color=cols, width=0.64, alpha=0.92)
     ax1.axhline(0, color="black", lw=0.8)
-    ax1.axvline(2.5, color=SLATE, ls="--", lw=0.9)
+    ax1.axvline(2.5, color=SLATE, ls="--", lw=0.85)
+    ax1.axvline(5.5, color=SLATE, ls="--", lw=0.85)
     for b, v in zip(bars, dqs):
-        ax1.text(b.get_x() + b.get_width() / 2, v - 0.35, f"{v:+.2f}", ha="center", va="top", fontsize=7.5, fontweight="bold")
+        ax1.text(b.get_x() + b.get_width() / 2, v - 0.35, f"{v:+.2f}", ha="center", va="top", fontsize=7.0, fontweight="bold")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(cats, fontsize=7.1)
-    ax1.set_ylim(-15.5, 2.0)
+    ax1.set_xticklabels(cats, fontsize=7.2)
+    ax1.set_ylim(-15.5, 2.2)
     ax1.set_ylabel(r"$\Delta Q_6$ vs. Flat $\Lambda$CDM (Locked $k=5$)")
     ax1.set_title(r"All-Locked $k=5$ ($\kappa\equiv 1$) $M_F$, Pre-Reio & Hydro Suite")
-    ax1.text(1.0, 0.65, r"$M_F$ Bracket ($\kappa\equiv 1$)", ha="center", fontsize=7.9, fontweight="bold", color=NAVY)
-    ax1.text(4.5, 0.65, r"Pre-Reio & Hydro $M_c(z)$ ($\kappa\equiv 1$)", ha="center", fontsize=7.9, fontweight="bold", color=TEAL)
+    ax1.text(1.0, 0.72, r"$M_F$ Bracket", ha="center", fontsize=7.6, fontweight="bold", color=NAVY)
+    ax1.text(4.0, 0.72, r"Pre-Reio IGM", ha="center", fontsize=7.6, fontweight="bold", color=TEAL)
+    ax1.text(7.0, 0.72, r"Hydro $M_c(z)$", ha="center", fontsize=7.6, fontweight="bold", color=CRIMSON)
     ax1.grid(axis="y", alpha=0.22)
 
     snaps = audit["future_radau_stability_a1000"]["held_T6000"]["snapshots"]

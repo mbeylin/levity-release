@@ -100,14 +100,47 @@ def _classy_sigma_cold_cached(wb_r, wc_r, logA_r, ns_r, tau_r, h_r, kmax, kpd):
     return tuple(lnsig.tolist()), wm_tot, z_re
 
 
+_OFFLINE_CACHE_NOTICED = False
+
+
+def _load_offline_sigma_cache(wb, wc, logA, ns, tau):
+    """Offline fallback using bundled data/v40_sigma_cache.json when classy is unavailable (F9)."""
+    global _OFFLINE_CACHE_NOTICED
+    cache_path = NATIVE.parent / 'data' / 'v40_sigma_cache.json'
+    if not cache_path.is_file():
+        return None
+    data = json.loads(cache_path.read_text()).get('entries', {})
+    best_e, best_d, best_k = None, 1e9, None
+    for key, e in data.items():
+        parts = [float(x) for x in key.split('_')]
+        if len(parts) != 5:
+            continue
+        dist = abs(wb - parts[0]) / 1e-4 + abs(wc - parts[1]) / 1e-3 + abs(logA - parts[2]) / 1e-2 + abs(ns - parts[3]) / 1e-2 + abs(tau - parts[4]) / 1e-2
+        if dist < best_d:
+            best_d, best_e, best_k = dist, e, key
+    if best_e is not None and best_d < 0.05:
+        if not _OFFLINE_CACHE_NOTICED:
+            print(f"[offline] classy unavailable; using bundled data/v40_sigma_cache.json (nearest tuple {best_k}, dist={best_d:.4g}).", file=sys.stderr)
+            _OFFLINE_CACHE_NOTICED = True
+        sp = CubicSpline(np.array(best_e['lnM'], dtype=np.float64), np.array(best_e['ln_sigma'], dtype=np.float64))
+        return sp, float(best_e['wm_tot']), float(best_e['z_re'])
+    return None
+
+
 def classy_sigma_table_cold(wb, wc, logA, ns, tau, h_val, locked_precision=False):
-    kmax = 500.0 if locked_precision else 300.0
+    kmax = 500.0 if locked_precision else 40.0
     kpd = 20 if locked_precision else 15
-    lnsig_t, wm_tot, z_re = _classy_sigma_cold_cached(
-        round(float(wb), 7), round(float(wc), 7), round(float(logA), 6),
-        round(float(ns), 6), round(float(tau), 5), round(float(h_val), 4), kmax, kpd
-    )
-    return CubicSpline(_LNM_GRID_COLD, np.array(lnsig_t, dtype=np.float64)), wm_tot, z_re
+    try:
+        lnsig_t, wm_tot, z_re = _classy_sigma_cold_cached(
+            round(float(wb), 7), round(float(wc), 7), round(float(logA), 6),
+            round(float(ns), 6), round(float(tau), 5), round(float(h_val), 4), kmax, kpd
+        )
+        return CubicSpline(_LNM_GRID_COLD, np.array(lnsig_t, dtype=np.float64)), wm_tot, z_re
+    except ImportError:
+        cached = _load_offline_sigma_cache(float(wb), float(wc), float(logA), float(ns), float(tau))
+        if cached is not None:
+            return cached
+        raise
 
 
 def filtering_mass_cold_prereio(a_fine, wm_tot, z_re, include_vbc=False, mass_mult=1.0):

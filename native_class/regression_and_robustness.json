@@ -319,8 +319,8 @@
   },
   "B9": {
     "status": "missing local likelihood wrappers",
-    "DES_Y3_data": "archive/btg_s_native_v1/.native_cache/des_y3.fits",
-    "KiDS_data": "archive/btg_s_native_v1/.native_cache/KiDS_Legacy_cosmic_shear_data_release",
+    "DES_Y3_data": "external/des_y3.fits",
+    "KiDS_data": "external/KiDS_Legacy_cosmic_shear_data_release",
     "missing": [
       "DES Y3 shear 2-point scale cuts + nuisance likelihood pipeline",
       "KiDS-Legacy band-power theory/windows + likelihood pipeline"

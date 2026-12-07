@@ -1,5 +1,5 @@
 {
-  "release_version": "v3.1",
+  "release_version": "v4.0",
   "authoritative_six_block_counts": {
     "CamSpec_PR4": 9915,
     "lowTT": 28,
@@ -43,10 +43,55 @@
       "physical": {
         "wb": 0.02230581,
         "wc": 0.11792241,
-        "logA": 3.05276050,
+        "logA": 3.0527605,
         "ns": 0.96676915,
         "tau": 0.05970264,
         "h": 0.68093
+      }
+    }
+  },
+  "v40_locked_endpoints": {
+    "Cosmic_Levity_k6": {
+      "k_params": 6,
+      "model": "V40_K6_ConservedFlux",
+      "sf_mode": 14,
+      "c_omega": 8.485281374238571,
+      "weyl_weight": 3.0,
+      "c_E": 0.25,
+      "alpha_D": 0.5,
+      "physical": {
+        "wb": 0.02224340179591309,
+        "wc": 0.11889826403782858,
+        "logA": 3.041893839719535,
+        "ns": 0.9641407620421132,
+        "tau": 0.05450987147705244,
+        "kappa": 0.7681432230166442
+      }
+    },
+    "Flat_LCDM_k6": {
+      "k_params": 6,
+      "model": "LCDM",
+      "physical": {
+        "wb": 0.02230624955037642,
+        "wc": 0.11791388177553981,
+        "logA": 3.0527312794509376,
+        "ns": 0.9668348968619153,
+        "tau": 0.05967388423851751,
+        "h": 0.6809773691949473
+      }
+    },
+    "Flat_w0waCDM_k8": {
+      "k_params": 8,
+      "model": "w0waCDM",
+      "physical": {
+        "wb": 0.022248117326492865,
+        "wc": 0.11892608834981583,
+        "logA": 3.042597401453284,
+        "ns": 0.964123675138646,
+        "tau": 0.05449992857120543,
+        "h": 0.6729436843721728,
+        "w0": -0.8116707642126344,
+        "wa": -0.6742756020616858
       }
     }
   },
@@ -100,16 +145,36 @@
   },
   "nuisance_accounting": {
     "cmb_profiled_params": [
-      "A_planck", "calTE", "calEE",
-      "amp_143", "amp_217", "amp_143x217",
-      "n_143", "n_217", "n_143x217"
+      "A_planck",
+      "calTE",
+      "calEE",
+      "amp_143",
+      "amp_217",
+      "amp_143x217",
+      "n_143",
+      "n_217",
+      "n_143x217"
     ],
     "cmb_gaussian_priors": {
-      "A_planck": [1.0, 0.0025],
-      "calTE": [1.0, 0.01],
-      "calEE": [1.0, 0.01]
+      "A_planck": [
+        1.0,
+        0.0025
+      ],
+      "calTE": [
+        1.0,
+        0.01
+      ],
+      "calEE": [
+        1.0,
+        0.01
+      ]
     },
-    "lensing_3x2pt_smc_seeds": [611211, 611212, 611213, 611214],
+    "lensing_3x2pt_smc_seeds": [
+      611211,
+      611212,
+      611213,
+      611214
+    ],
     "lensing_3x2pt_smc_particles": 2048,
     "sn_MB_marginalization": "exact analytic Gaussian marginalization over uninformative flat M_B offset"
   },
@@ -118,11 +183,13 @@
     "data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
     "data/des_dovekie/DES-Dovekie_HD.csv": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf",
     "data/des_dovekie/STAT+SYS.npz": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b",
-    "data/pantheon_plus/Pantheon+SH0ES.dat": "1cb0fc379ef066afdc2ffd1857681cc4780245775198cf8",
+    "data/pantheon_plus/Pantheon+SH0ES.dat": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
     "data/pantheon_plus/Pantheon+SH0ES_STAT+SYS.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
-    "data/union3/union3_lcparam_full.txt": "a840fe71c606bda11b9964041e614ad330d2ee8cad289e4c",
+    "data/union3/union3_lcparam_full.txt": "a840fe71c606bda11b869dbfcacc21c0199a5dc393f3790d10a7b58de97deae7",
     "data/union3/union3_mag_covmat.txt": "64c79abd24bf5154bc1e38ad0c031e31dd6247cdcc5ca930829698169809a146",
-    "native_class/seeds/thermal.npz": "f4018d4c743f8aac24ed9d7bc9d0888c817fef92fb18a4c3c72f6872e6af1adc"
+    "native_class/seeds/thermal.npz": "f4018d4c743f8aac24ed9d7bc9d0888c817fef92fb18a4c3c72f6872e6af1adc",
+    "data/camels_hydro_summary.json": "4c69523fe958b914cce861d7b1780757fd6ff69b27a6d05f7661c4900f82b7d5",
+    "data/v40_sigma_cache.json": "ab3628312393c9704ac8a5e615920de4778d0ace078b3f42a69f1614b0274ef7"
   },
   "external_public_archives": {
     "planck_camspec_pr4": "cobaya-install planck_NPIPE_highl_CamSpec.TTTEEE",

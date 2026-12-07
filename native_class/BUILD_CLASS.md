@@ -1,6 +1,6 @@
 # Building the Native Causal Perturbation Boltzmann Solver (`qb_class_scalefree`)
 
-This guide builds the exact thread-safe native `CLASS` binaries (`qb_class_scalefree` and `gr_class`) used for the locked six-block CMB + LSS + BAO + SN likelihood (`N = 11,875`) and the exact field-interpolated $(\mu_{\rm abs}, \Sigma_{\rm abs}, \eta_{\rm abs})$ perturbation transfer audit (Table 5 of the v3.1 paper).
+This guide builds the exact thread-safe native `CLASS` binaries (`qb_class_scalefree` and `gr_class`) used for the locked six-block CMB + LSS + BAO + SN likelihood (`N = 11,875`) and the exact field-interpolated $(\mu_{\rm abs}, \Sigma_{\rm abs}, \eta_{\rm abs})$ perturbation transfer audit (Table 5 of the `v4.0` paper).
 
 Note that **`python reproduce.py quick` and `python reproduce.py receipts` do NOT require compiling `CLASS`**: they run out of the box from a clean checkout using `numpy`, `scipy`, and `classy` together with the bundled public BAO and SN datasets in `data/`.
 
@@ -22,13 +22,13 @@ Ensure a C/C++11 compiler (`clang`/`clang++` on macOS, or `gcc`/`g++` on Linux v
 
 ---
 
-## 2. Compile Thread-Safe `qb_class_scalefree` (v3.1 Primary, `sf_mode == 12`) and `gr_class`
+## 2. Compile Thread-Safe `qb_class_scalefree` (`v4.0` Primary `sf_mode == 14` & Legacy `sf_mode == 12`) and `gr_class`
 
 All custom C/C++ hooks are included in `native_class/`:
 - `native_class/rt.h`: transverse-projected nonlocal background/perturbation response definitions.
 - `native_class/table.h`: thread-safe (`pthread_once`) binary Hermite spline reader for `table.bin` (`RT_BIND_TABLE`).
 - `native_class/tensor.h`: modified tensor-propagation friction term $2\mathcal{H}(1 + \delta_M)h'$ (`levity_tensor_rhs`).
-- `native_class/k5_scalefree/build_scalefree_pert_engine.py`: patches `source/input.c`, `source/background.c`, and `source/perturbations.c` with the exact thread-safe eight-variable synchronous-gauge perturbation system (Appendix A: `sf_mode == 12`, Weyl-electric regulator $c_E = 1/4$, causal Maxwell–Cattaneo flux $\alpha_D = 1/2$, explicit active/inactive switch $\mathbf{1}_{\bar{P}'>0}$, and `pthread_once` Hermite table loading), compiles the modified object files, and links `native_class/k5_scalefree/pert_engine/qb_class_scalefree` and `gr_class`.
+- `native_class/k5_scalefree/build_scalefree_pert_engine.py`: patches `source/input.c`, `source/background.c`, and `source/perturbations.c` with the exact thread-safe nine-variable synchronous-gauge conserved-flux perturbation system (Appendix A: `sf_mode == 14`, Weyl-electric regulator $c_E = 1/4$, causal Maxwell–Cattaneo flux $\alpha_D = 1/2$, exact $\delta\ln\Phi_W$ evolution, local-$R_{\rm ta}$ turnaround scaling, and `pthread_once` Hermite table loading, while retaining `sf_mode == 12` for historical `v3.x` reproduction), compiles the modified object files, and links `native_class/k5_scalefree/pert_engine/qb_class_scalefree` and `gr_class`.
 
 Run:
 
@@ -85,10 +85,10 @@ External public archives required only for the full six-block endpoint evaluator
 6. **ACT DR6 + Planck PR4 CMB lensing $\times$ unWISE $3\times 2$pt (`71` bandpowers):** clone `https://github.com/ACTCollaboration/unWISExLens_lklh` (Farren et al. 2025, `arXiv:2409.02109`) and point `UNWISE_LKLH_DIR` to the checkout (and `HEALPIX_DATA_PATH` if `pixel_window_n2048.fits` is stored outside default `healpy` paths).
 7. **LVK GWTC-4.0 v2 standard-siren chains (`~145 MB`, DOI `10.5281/zenodo.22284039`):** run `bash scripts/fetch_gwtc4_v2.sh && node scripts/verify_gwtc4_v2_audit.mjs`.
 
-Once the external public Planck/unWISE archives and compiled `CLASS` binaries are in place, reproduce both locked Table 7 endpoints directly:
+Once the external public Planck/unWISE archives and compiled `CLASS` binaries are in place, reproduce the locked Table 9 endpoints directly:
 
 ```bash
-python reproduce.py likelihood --endpoint-only
+python reproduce.py likelihood --endpoint-only --include-w0wa
 # Optional: also run 4-replica SMC lensing nuisance marginalization
-python reproduce.py likelihood --endpoint-only --marginal
+python reproduce.py likelihood --endpoint-only --include-w0wa --marginal
 ```
