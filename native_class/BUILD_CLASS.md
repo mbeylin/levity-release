@@ -1,8 +1,8 @@
 # Building the Native Causal Perturbation Boltzmann Solver (`qb_class_scalefree`)
 
-This guide builds the exact thread-safe native `CLASS` binaries (`qb_class_scalefree` and `gr_class`) used for the locked six-block CMB + LSS + BAO + SN likelihood (`N = 11,875`) and the exact field-interpolated $(\mu_{\rm abs}, \Sigma_{\rm abs}, \eta_{\rm abs})$ perturbation transfer audit (Table 5 of the `v4.0` paper).
+This guide builds the exact thread-safe native `CLASS` binaries (`qb_class_scalefree` and `gr_class`) used for the locked six-block CMB + LSS + BAO + SN likelihood (`N = 11,875`) and the exact field-interpolated $(\mu_{\rm abs}, \Sigma_{\rm abs}, \eta_{\rm abs})$ perturbation transfer audit (Table 5 of the `v5.0` paper).
 
-Note that **`python reproduce.py quick` and `python reproduce.py receipts` do NOT require compiling `CLASS`**: they run out of the box from a clean checkout using `numpy`, `scipy`, and `classy` together with the bundled public BAO and SN datasets in `data/`.
+Note that **`python reproduce.py quick` and `python reproduce.py receipts` do NOT require compiling `CLASS`** (and run cleanly offline even without `classy` via bundled `data/v50_sigma_cache.json`).
 
 ---
 
@@ -22,13 +22,13 @@ Ensure a C/C++11 compiler (`clang`/`clang++` on macOS, or `gcc`/`g++` on Linux v
 
 ---
 
-## 2. Compile Thread-Safe `qb_class_scalefree` (`v4.0` Primary `sf_mode == 14` & Legacy `sf_mode == 12`) and `gr_class`
+## 2. Compile Thread-Safe `qb_class_scalefree` (`v5.0` Primary `sf_mode == 14, flags = 4` + `RT_BIND_CPERP`, Legacy `v4.0` & `v3.x`) and `gr_class`
 
 All custom C/C++ hooks are included in `native_class/`:
 - `native_class/rt.h`: transverse-projected nonlocal background/perturbation response definitions.
 - `native_class/table.h`: thread-safe (`pthread_once`) binary Hermite spline reader for `table.bin` (`RT_BIND_TABLE`).
 - `native_class/tensor.h`: modified tensor-propagation friction term $2\mathcal{H}(1 + \delta_M)h'$ (`levity_tensor_rhs`).
-- `native_class/k5_scalefree/build_scalefree_pert_engine.py`: patches `source/input.c`, `source/background.c`, and `source/perturbations.c` with the exact thread-safe nine-variable synchronous-gauge conserved-flux perturbation system (Appendix A: `sf_mode == 14`, Weyl-electric regulator $c_E = 1/4$, causal Maxwell–Cattaneo flux $\alpha_D = 1/2$, exact $\delta\ln\Phi_W$ evolution, local-$R_{\rm ta}$ turnaround scaling, and `pthread_once` Hermite table loading, while retaining `sf_mode == 12` for historical `v3.x` reproduction), compiles the modified object files, and links `native_class/k5_scalefree/pert_engine/qb_class_scalefree` and `gr_class`.
+- `native_class/k5_scalefree/build_scalefree_pert_engine.py`: patches `source/input.c`, `source/background.c`, and `source/perturbations.c` with the exact thread-safe nine-variable synchronous-gauge conserved-flux perturbation system (Appendix A: `sf_mode == 14`, `flags = 4` peak-background-split Sheth–Tormen bias $b_L(z)$ + synchronous-gauge covariance, Weyl-electric regulator $c_E = 1/4$, causal Maxwell–Cattaneo flux $\alpha_D = 1/2$, optional covariant transverse-vector damping `RT_BIND_CPERP` $= c_\perp$, and `pthread_once` Hermite table loading, while retaining full backward compatibility for `v4.0` and `v3.x`), compiles the modified object files, and links `native_class/k5_scalefree/pert_engine/qb_class_scalefree` and `gr_class`.
 
 Run:
 

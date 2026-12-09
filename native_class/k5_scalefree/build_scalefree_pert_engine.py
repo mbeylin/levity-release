@@ -217,7 +217,9 @@ static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw
         double w_q     = pars[6];
         double cE      = pars[8];
         double alpha_D = pars[9];
-        int homog_mode = (pars[10] > 1.5);
+        int flag_bits   = (int)llround(pars[10]);
+        int homog_mode  = (flag_bits & 2) != 0;
+        int v5_hmf_mode = (flag_bits & 4) != 0;
         double phi     = (h > 0.0) ? (-b.m2 * b.W / (3.0 * h)) : 0.0;
         double hPhi_p  = -(b.m2 / 3.0) * b.Wp;
 
@@ -260,7 +262,15 @@ static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw
           double dp_p = h * b.wn * Dm + b.w * Dm_p + h * (dPbarp_dN - Pbarp) * (tm / k2);
 
           double dY = 0.0;
-          if(Y_bg > 1e-35 && Pbarp > 1e-30 && Pbar > 1e-6 && Pbar < (1.0 - 1e-6)){
+          if(v5_hmf_mode){
+            if(Y_bg > 1e-35){
+              /* Exact v5.0 peak-background-split linearization:
+                   Y = Phi_W^3 * rho_b * F_cov(N),
+                 with b.w = b_L^{ST}(N) (SFR-weighted Sheth-Tormen Lagrangian halo bias)
+                 and dlnW_dN = d(ln F_cov)/dN (exact synchronous-gauge time-shift covariance). */
+              dY = Y_bg * (3.0 * dlnPhiW + db + b.w * Dm + h * dlnW_dN * (tm / k2));
+            }
+          } else if(Y_bg > 1e-35 && Pbarp > 1e-30 && Pbar > 1e-6 && Pbar < (1.0 - 1e-6)){
             double chi_log_deriv = (1.0 - 2.0 * Pbar) / (Pbar * (1.0 - Pbar));
             dY = Y_bg * (3.0 * dlnPhiW + db - (1.0 / 3.0) * dm + h * dlnW_dN * (tm / k2) + chi_log_deriv * dp + dp_p / Pbarp);
           }
@@ -298,6 +308,27 @@ static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw
         t.spp   = (2.*b.hp - 2.*hPhi_p + 4.*h*h*(1. - phi) - 2.*k2)*m.s
                   - 2.*h*phi*m.sp - m.vp - 4.*(1. - phi)*h*m.v - a2*df_eq
                   - (hp + 4.*k2*alpha)*b.W/3.;
+
+        double c_perp = 0.0;
+        {
+          const char *ep = getenv("RT_BIND_CPERP");
+          if(ep && ep[0]) c_perp = atof(ep);
+        }
+        if(c_perp != 0.0){
+          /* Exact covariant transverse-vector damping:
+               Delta T^perp_{mu nu} = c_perp * Theta * (u_{m,mu} A^perp_nu + u_{m,nu} A^perp_mu)
+             with synchronous-gauge-invariant comoving spatial vector potential
+               s_comov  = s - W_bar * (theta_m / k^2),
+               s_comov' = s' - (W_bar' - H W_bar) * (theta_m / k^2)
+             (using dust matter-era theta_m' = -H theta_m, accurate wherever W_bar != 0 at a >= a_ini). */
+          double s_comov  = m.s - b.W * (tm / k2);
+          double sp_comov = m.sp - (b.Wp - h * b.W) * (tm / k2);
+          double V_perp   = 3.0 * c_perp * h * s_comov;
+          double Vp_perp  = 3.0 * c_perp * (b.hp * s_comov + h * sp_comov);
+          t.mom += mm * k2 / a2 * V_perp;
+          t.vpp -= 0.5 * k2 * V_perp;
+          t.spp -= (Vp_perp + 2.0 * h * V_perp);
+        }
 
         if(cE > 0.0){
           t.mom += mm * k2 / a2 * cE * (m.sp - m.v);

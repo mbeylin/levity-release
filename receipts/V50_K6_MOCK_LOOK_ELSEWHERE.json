@@ -1,0 +1,143 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-09T20:53:40Z",
+    "script_sha256": "186fb6506b80ac62748b0b7b9fc9850fc77c03d59535d71b791446829c00133f",
+    "seed": 20261208,
+    "n_mocks": 20000
+  },
+  "pr4act_compression": {
+    "source": "Exact 4-block Planck PR4 (CamSpec + lowTT + lowEE) + ACT/Planck 3x2pt lensing Schur-complement Gaussian compression",
+    "zero_cl_draws_used": true,
+    "n_lcdm_draws": 993,
+    "n_w0wa_draws": 994,
+    "n_fit_draws_dQ4_lt_40": 1656,
+    "mean_R_lA_wb": [
+      1.749563,
+      302.241393,
+      0.022201
+    ],
+    "std_R_lA_wb": [
+      0.003122,
+      0.069826,
+      0.000131
+    ],
+    "corr_R_lA_wb": [
+      [
+        1.0,
+        0.3904,
+        -0.5596
+      ],
+      [
+        0.3904,
+        1.0,
+        -0.2769
+      ],
+      [
+        -0.5596,
+        -0.2769,
+        1.0
+      ]
+    ]
+  },
+  "BAO": {
+    "tag": "PR4ACT_BAO",
+    "M_menu": 123,
+    "N_mocks": 20000,
+    "chi2_lcdm": 31.387,
+    "dchi2_v5_nl": 11.712,
+    "T_v5_linear": 11.725,
+    "T_menu_max": 11.725,
+    "best_menu_template": "v5_canon_HegdeE",
+    "at_v5_nl": {
+      "threshold": 11.712,
+      "k_exceed": 69,
+      "p_local": 0.0006208936466003633,
+      "sigma_local": 3.42,
+      "p_global": 0.00345,
+      "p_global_plus1": 0.0034998250087495625,
+      "sigma_global": 2.92,
+      "N_eff_trials": 5.56
+    },
+    "at_v5_linear": {
+      "threshold": 11.725,
+      "k_exceed": 69,
+      "p_local": 0.0006167345539270235,
+      "sigma_local": 3.42,
+      "p_global": 0.00345,
+      "p_global_plus1": 0.0034998250087495625,
+      "sigma_global": 2.92,
+      "N_eff_trials": 5.59
+    },
+    "at_full_dQ6": {
+      "threshold": 12.499,
+      "k_exceed": 42,
+      "p_local": 0.00040719169988909107,
+      "sigma_local": 3.54,
+      "p_global": 0.0021,
+      "p_global_plus1": 0.0021498925053747312,
+      "sigma_global": 3.08,
+      "N_eff_trials": 5.16
+    },
+    "at_full_dQ8": {
+      "threshold": 5.769,
+      "k_exceed": 1456,
+      "p_local": 0.016311313712046645,
+      "sigma_local": 2.4,
+      "p_global": 0.0728,
+      "p_global_plus1": 0.07284635768211589,
+      "sigma_global": 1.79,
+      "N_eff_trials": 4.46
+    }
+  },
+  "AP": {
+    "tag": "PR4ACT_AP",
+    "M_menu": 123,
+    "N_mocks": 20000,
+    "chi2_lcdm": 32.798,
+    "dchi2_v5_nl": 8.907,
+    "T_v5_linear": 9.254,
+    "T_menu_max": 9.625,
+    "best_menu_template": "shape_w0_-0.79_wa_-0.73",
+    "at_v5_nl": {
+      "threshold": 8.907,
+      "k_exceed": 297,
+      "p_local": 0.0028413169114213117,
+      "sigma_local": 2.98,
+      "p_global": 0.01485,
+      "p_global_plus1": 0.014899255037248137,
+      "sigma_global": 2.44,
+      "N_eff_trials": 5.23
+    },
+    "at_v5_linear": {
+      "threshold": 9.254,
+      "k_exceed": 249,
+      "p_local": 0.0023492449780852793,
+      "sigma_local": 3.04,
+      "p_global": 0.01245,
+      "p_global_plus1": 0.012499375031248438,
+      "sigma_global": 2.5,
+      "N_eff_trials": 5.3
+    },
+    "at_full_dQ6": {
+      "threshold": 9.471,
+      "k_exceed": 224,
+      "p_local": 0.002087227926686556,
+      "sigma_local": 3.08,
+      "p_global": 0.0112,
+      "p_global_plus1": 0.011249437528123594,
+      "sigma_global": 2.54,
+      "N_eff_trials": 5.37
+    },
+    "at_full_dQ8": {
+      "threshold": 3.949,
+      "k_exceed": 3532,
+      "p_local": 0.04691037982492933,
+      "sigma_local": 1.99,
+      "p_global": 0.1766,
+      "p_global_plus1": 0.17664116794160292,
+      "sigma_global": 1.35,
+      "N_eff_trials": 3.76
+    }
+  },
+  "elapsed_s": 350.7
+}

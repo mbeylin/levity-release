@@ -1,4 +1,4 @@
-# Authoritative Six-Block Likelihood Specification (`v4.0`, `N = 11,875`)
+# Authoritative Six-Block Likelihood Specification (`v5.0`, `N = 11,875`)
 
 This document summarizes the exact six-block likelihood executed by the standalone endpoint evaluator [`native_class/k5_scalefree/six_block_endpoint.py`](k5_scalefree/six_block_endpoint.py) (invoked via `python reproduce.py likelihood --endpoint-only --include-w0wa`). Machine-readable precision settings, neutrino parameters, nuisance priors, and dataset SHA-256 hashes are frozen in [`native_class/k5_scalefree/likelihood_manifest.json`](k5_scalefree/likelihood_manifest.json).
 
@@ -20,7 +20,7 @@ This document summarizes the exact six-block likelihood executed by the standalo
 
 ## 2. Unified Cosmological & Neutrino Prescription
 
-Every component of the `v4.0` pipeline—the bundled radiation/neutrino background table (`native_class/seeds/thermal.npz`), live `classy` linear $\sigma(M)$ calculation, `v4_history.py`, `reproduce.py quick`, `reproduce.py mg`, and `reproduce.py likelihood`—uses one shared neutrino prescription (`native_class/k5_scalefree/neutrino_config.py`):
+Every component of the `v5.0` pipeline—the bundled radiation/neutrino background table (`native_class/seeds/thermal.npz`), live `classy` linear $\sigma(M)$ calculation, `v5_history.py`, `reproduce.py quick`, `reproduce.py mg`, and `reproduce.py likelihood`—uses one shared neutrino prescription (`native_class/k5_scalefree/neutrino_config.py`):
 
 - $N_{\rm ur} = 0$, $N_{\rm ncdm} = 1$, $\mathrm{deg}_{\rm ncdm} = 3$, $m_{\rm ncdm} = 0.02\,\mathrm{eV}$ ($\sum m_\nu = 0.06\,\mathrm{eV}$),
 - $T_{\rm ncdm} = (4/11)^{1/3}(3.044/3)^{1/4} = 0.7164863646133482$, $T_{\rm cmb} = 2.7255\,\mathrm{K}$ (exact $N_{\rm eff} = 3.04400$),
@@ -31,8 +31,11 @@ Every component of the `v4.0` pipeline—the bundled radiation/neutrino backgrou
 ## 3. Running the Standalone Endpoint Evaluator
 
 ```bash
-# Profiled six-block comparison on Table 9 locked endpoints (v4.0 Cosmic Levity k=6 vs. Flat LCDM k=6 & w0waCDM k=8):
+# Profiled six-block comparison on Table 9 locked endpoints (v5.0 Cosmic Levity k=6 vs. Flat LCDM k=6 & w0waCDM k=8):
 python reproduce.py likelihood --endpoint-only --include-w0wa
+
+# Optional: enable covariant transverse-vector damping c_perp = 0.50 (global Bianchi I stabilization):
+python reproduce.py likelihood --endpoint-only --c-perp 0.50
 
 # Including 4-replica SMC lensing nuisance marginalization:
 python reproduce.py likelihood --endpoint-only --include-w0wa --marginal

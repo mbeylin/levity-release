@@ -1,0 +1,178 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-09T17:27:42Z",
+    "sf_mode": 14,
+    "v5_flags": 4
+  },
+  "canonical_pars_CL": {
+    "wb": 0.022207637589237716,
+    "wc": 0.11934174159143998,
+    "logA": 3.0371214362479337,
+    "ns": 0.9629925994373412,
+    "tau": 0.05192940983352775,
+    "kappa": 1.6128281903577761
+  },
+  "canonical_pars_LCDM": {
+    "wb": 0.02230624955037642,
+    "wc": 0.11791388177553981,
+    "logA": 3.0527312794509376,
+    "ns": 0.9668348968619153,
+    "tau": 0.05967388423851751,
+    "h": 0.6809773691949473
+  },
+  "all12_v5": 22.339,
+  "all12_LCDM": 20.301,
+  "all12_dchi2": 2.038,
+  "spec8_v5": 6.528,
+  "spec8_LCDM": 6.868,
+  "spec8_dchi2": -0.34,
+  "boss_cov7_v5": 6.688,
+  "boss_cov7_LCDM": 6.515,
+  "boss_cov7_dchi2": 0.173,
+  "per_datum": [
+    {
+      "name": "2M++ SNe Ia PV (Boruah+ 2020)",
+      "z": 0.02,
+      "obs": 0.4,
+      "err": 0.017,
+      "in_spec": false,
+      "fs8_v5": 0.42814,
+      "fs8_LCDM": 0.42239,
+      "chi2_v5": 2.741,
+      "chi2_LCDM": 1.734,
+      "dchi2": 1.007
+    },
+    {
+      "name": "6dFGSv+SDSS FP (Said+ 2020)",
+      "z": 0.035,
+      "obs": 0.338,
+      "err": 0.027,
+      "in_spec": false,
+      "fs8_v5": 0.43108,
+      "fs8_LCDM": 0.4262,
+      "chi2_v5": 11.886,
+      "chi2_LCDM": 10.671,
+      "dchi2": 1.215
+    },
+    {
+      "name": "6dFGS PV+clust (Turner+ 2023)",
+      "z": 0.037,
+      "obs": 0.357,
+      "err": 0.075,
+      "in_spec": false,
+      "fs8_v5": 0.43147,
+      "fs8_LCDM": 0.42669,
+      "chi2_v5": 0.986,
+      "chi2_LCDM": 0.863,
+      "dchi2": 0.123
+    },
+    {
+      "name": "6dFGS RSD (Beutler+ 2012)",
+      "z": 0.067,
+      "obs": 0.423,
+      "err": 0.055,
+      "in_spec": true,
+      "fs8_v5": 0.43695,
+      "fs8_LCDM": 0.43372,
+      "chi2_v5": 0.064,
+      "chi2_LCDM": 0.038,
+      "dchi2": 0.026
+    },
+    {
+      "name": "SDSS PV (Lai+ 2023)",
+      "z": 0.073,
+      "obs": 0.405,
+      "err": 0.074,
+      "in_spec": false,
+      "fs8_v5": 0.43798,
+      "fs8_LCDM": 0.43504,
+      "chi2_v5": 0.199,
+      "chi2_LCDM": 0.165,
+      "dchi2": 0.034
+    },
+    {
+      "name": "SDSS MGS (Howlett+ 2015)",
+      "z": 0.15,
+      "obs": 0.49,
+      "err": 0.145,
+      "in_spec": true,
+      "fs8_v5": 0.44962,
+      "fs8_LCDM": 0.44955,
+      "chi2_v5": 0.078,
+      "chi2_LCDM": 0.078,
+      "dchi2": -0.0
+    },
+    {
+      "name": "BOSS DR12 z1 (Alam+ 2017)",
+      "z": 0.38,
+      "obs": 0.497,
+      "err": 0.045,
+      "in_spec": true,
+      "fs8_v5": 0.46741,
+      "fs8_LCDM": 0.46953,
+      "chi2_v5": 0.432,
+      "chi2_LCDM": 0.373,
+      "dchi2": 0.059
+    },
+    {
+      "name": "BOSS DR12 z2 (Alam+ 2017)",
+      "z": 0.51,
+      "obs": 0.458,
+      "err": 0.038,
+      "in_spec": true,
+      "fs8_v5": 0.4681,
+      "fs8_LCDM": 0.46903,
+      "chi2_v5": 0.071,
+      "chi2_LCDM": 0.084,
+      "dchi2": -0.013
+    },
+    {
+      "name": "BOSS DR12 z3 (Alam+ 2017)",
+      "z": 0.61,
+      "obs": 0.436,
+      "err": 0.034,
+      "in_spec": true,
+      "fs8_v5": 0.46509,
+      "fs8_LCDM": 0.46473,
+      "chi2_v5": 0.732,
+      "chi2_LCDM": 0.714,
+      "dchi2": 0.018
+    },
+    {
+      "name": "eBOSS DR16 LRG (Alam+ 2021)",
+      "z": 0.7,
+      "obs": 0.473,
+      "err": 0.041,
+      "in_spec": true,
+      "fs8_v5": 0.4603,
+      "fs8_LCDM": 0.45869,
+      "chi2_v5": 0.096,
+      "chi2_LCDM": 0.122,
+      "dchi2": -0.026
+    },
+    {
+      "name": "eBOSS DR16 ELG (Alam+ 2021)",
+      "z": 0.85,
+      "obs": 0.315,
+      "err": 0.095,
+      "in_spec": true,
+      "fs8_v5": 0.44903,
+      "fs8_LCDM": 0.44554,
+      "chi2_v5": 1.99,
+      "chi2_LCDM": 1.888,
+      "dchi2": 0.102
+    },
+    {
+      "name": "eBOSS DR16 QSO (Alam+ 2021)",
+      "z": 1.48,
+      "obs": 0.462,
+      "err": 0.045,
+      "in_spec": true,
+      "fs8_v5": 0.38322,
+      "fs8_LCDM": 0.37697,
+      "chi2_v5": 3.065,
+      "chi2_LCDM": 3.571,
+      "dchi2": -0.506
+    }
+  ]
+}

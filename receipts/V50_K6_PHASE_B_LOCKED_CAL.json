@@ -1,0 +1,31 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-08T20:29:09Z",
+    "script": "scripts/v5_finalize_evidence.py",
+    "workers": 4,
+    "threads_per_worker": 2,
+    "elapsed_s": 6278.6
+  },
+  "n_draws": 16,
+  "mean_dQ_locked_minus_fast": -0.0109,
+  "se_dQ": 0.014,
+  "dlogZ_locked_reweight": 0.0058,
+  "draws": [
+    {"idx": 454, "ok": true, "Q6_locked": 12679.468, "Q6_fast": 12679.433, "dQ": 0.0354},
+    {"idx": 1036, "ok": true, "Q6_locked": 12681.09, "Q6_fast": 12681.096, "dQ": -0.0053},
+    {"idx": 682, "ok": true, "Q6_locked": 12681.263, "Q6_fast": 12681.36, "dQ": -0.0969},
+    {"idx": 1386, "ok": true, "Q6_locked": 12676.189, "Q6_fast": 12676.193, "dQ": -0.0046},
+    {"idx": 112, "ok": true, "Q6_locked": 12689.122, "Q6_fast": 12689.197, "dQ": -0.0742},
+    {"idx": 1069, "ok": true, "Q6_locked": 12678.005, "Q6_fast": 12677.994, "dQ": 0.0106},
+    {"idx": 774, "ok": true, "Q6_locked": 12679.978, "Q6_fast": 12680.013, "dQ": -0.0355},
+    {"idx": 212, "ok": true, "Q6_locked": 12676.578, "Q6_fast": 12676.604, "dQ": -0.0252},
+    {"idx": 581, "ok": true, "Q6_locked": 12679.122, "Q6_fast": 12679.16, "dQ": -0.0375},
+    {"idx": 551, "ok": true, "Q6_locked": 12682.766, "Q6_fast": 12682.717, "dQ": 0.0489},
+    {"idx": 890, "ok": true, "Q6_locked": 12677.652, "Q6_fast": 12677.66, "dQ": -0.0084},
+    {"idx": 1155, "ok": true, "Q6_locked": 12681.105, "Q6_fast": 12681.149, "dQ": -0.0439},
+    {"idx": 861, "ok": true, "Q6_locked": 12681.94, "Q6_fast": 12681.905, "dQ": 0.0344},
+    {"idx": 189, "ok": true, "Q6_locked": 12678.99, "Q6_fast": 12679.102, "dQ": -0.1116},
+    {"idx": 954, "ok": true, "Q6_locked": 12683.017, "Q6_fast": 12682.975, "dQ": 0.0416},
+    {"idx": 1062, "ok": true, "Q6_locked": 12686.246, "Q6_fast": 12686.148, "dQ": 0.0983}
+  ]
+}

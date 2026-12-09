@@ -1,0 +1,1980 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-09T10:51:57Z",
+    "git_head": "3b8bfd3",
+    "git_dirty": true,
+    "script_sha256": "0c9950b959f648c48edcea7ab2f4d0dbfaf799eb020179d8b90a8740925a4986",
+    "v5_history_sha256": "8fcfe0603d9160a946a69b413827e2b5bd9b213f858c4a8fca6dacee719a3f6b",
+    "sf_mode": 14,
+    "v5_flags": 4,
+    "pert_variables": 9,
+    "qb_class_scalefree_sha256": "5d4cb3833989ea3a4669bfdf974f2c740e11fdd1584d3b6f932b32b6243c08d8",
+    "gr_class_sha256": "a43faf7bf438459b132b2f31d5a695d0281ed3f6f1bb535cb205c870dd83bf3b"
+  },
+  "robustness_fits": {
+    "SFE_Hegde_b06_BAO": {
+      "tag": "SFE_Hegde_b06_BAO",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 46,
+          "nit": 21,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.6671,
+          "gain": 1.6655
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.245,
+          "nfev": 28,
+          "nit": 13,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.6671,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 5151.2,
+      "fast": {
+        "Q6_bao": 12674.6671,
+        "Q6_ap": 12679.4081,
+        "Q8_bao": 12685.8276,
+        "Q8_ap": 12690.5687,
+        "Q6_pp": 12447.9186,
+        "Q6_u3": 11068.3519,
+        "Q5_nosn": 11045.0,
+        "Q_cmb": 10962.6647,
+        "chi2_desi_bao": 9.6839,
+        "chi2_desi_ap": 14.4249,
+        "chi2_pp": 1402.9187,
+        "chi2_u3": 23.3519,
+        "chi2_des_y6": 10.6539,
+        "chi2_kids": 0.5067,
+        "blocks": {
+          "CamSpec_PR4": 10542.4287,
+          "lowTT": 24.5697,
+          "lowEE": 395.6663,
+          "ThreeXTwoACTPlanck": 72.6514,
+          "DESI": 9.6839,
+          "SN": 1629.6671
+        },
+        "H0": 67.748,
+        "rd_Mpc": 147.4704,
+        "S8": 0.8282,
+        "sigma8": 0.815,
+        "DM_233": 38.9659,
+        "DH_233": 8.7205,
+        "AP_233": 4.4683,
+        "w0": -0.8651,
+        "z_w_eq_m1": 0.4065,
+        "peak_pct": 7.477,
+        "Xi1": 0.8822,
+        "bE_z0": 1.0295,
+        "bE_z2": 2.0051,
+        "weyl_cons_err": 7.430654647144763e-09,
+        "bianchi_res": 1.567287988142985e-10,
+        "weyl_src_pct_lt6": 78.26,
+        "weyl_src_pct_gt6": 21.74,
+        "weyl_dep_pct_lt6": 89.19,
+        "weyl_dep_pct_gt10": 1.21,
+        "bg_consistency": {
+          "H0_python": 67.74773135890663,
+          "H0_class": 67.74773135908302,
+          "max_rel_H_diff_z0_to_100": 8.333233742005941e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022205364170811787,
+          "wc": 0.11933629350607393,
+          "logA": 3.037083426989277,
+          "ns": 0.9638653078901267,
+          "tau": 0.05200007558917646,
+          "kappa": 1.5759263082180863
+        }
+      },
+      "bg_kw": {
+        "beta_hi": 0.6
+      }
+    },
+    "SFE_Hegde_b06_AP": {
+      "tag": "SFE_Hegde_b06_AP",
+      "target_key": "Q6_ap",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 55,
+          "nit": 28,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12679.1257,
+          "gain": 2.1998
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.35,
+          "nfev": 30,
+          "nit": 15,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12679.1019,
+          "gain": 0.0238
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 32,
+          "nit": 16,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12679.0681,
+          "gain": 0.0338
+        },
+        {
+          "round": 4,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 26,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12679.0681,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 9833.4,
+      "fast": {
+        "Q6_bao": 12674.7498,
+        "Q6_ap": 12679.0681,
+        "Q8_bao": 12687.3781,
+        "Q8_ap": 12691.6965,
+        "Q6_pp": 12448.0221,
+        "Q6_u3": 11068.3272,
+        "Q5_nosn": 11045.0788,
+        "Q_cmb": 10962.5547,
+        "chi2_desi_bao": 9.5855,
+        "chi2_desi_ap": 13.9039,
+        "chi2_pp": 1402.9433,
+        "chi2_u3": 23.2484,
+        "chi2_des_y6": 11.9309,
+        "chi2_kids": 0.6974,
+        "blocks": {
+          "CamSpec_PR4": 10542.1922,
+          "lowTT": 24.7067,
+          "lowEE": 395.6558,
+          "ThreeXTwoACTPlanck": 72.9386,
+          "DESI": 9.5855,
+          "SN": 1629.671
+        },
+        "H0": 67.645,
+        "rd_Mpc": 147.4146,
+        "S8": 0.8304,
+        "sigma8": 0.8153,
+        "DM_233": 38.9917,
+        "DH_233": 8.7173,
+        "AP_233": 4.4729,
+        "w0": -0.8659,
+        "z_w_eq_m1": 0.4048,
+        "peak_pct": 7.404,
+        "Xi1": 0.8827,
+        "bE_z0": 1.0285,
+        "bE_z2": 2.004,
+        "weyl_cons_err": 7.4274177919164686e-09,
+        "bianchi_res": 1.6224605656847135e-10,
+        "weyl_src_pct_lt6": 78.24,
+        "weyl_src_pct_gt6": 21.76,
+        "weyl_dep_pct_lt6": 89.18,
+        "weyl_dep_pct_gt10": 1.21,
+        "bg_consistency": {
+          "H0_python": 67.64504260116153,
+          "H0_class": 67.64504260132072,
+          "max_rel_H_diff_z0_to_100": 8.332460729011527e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022192166849191373,
+          "wc": 0.11960154698879363,
+          "logA": 3.035954945911601,
+          "ns": 0.9630953935755936,
+          "tau": 0.05146140809555016,
+          "kappa": 1.5636624855103654
+        }
+      },
+      "bg_kw": {
+        "beta_hi": 0.6
+      }
+    },
+    "SFE_Hegde_Mom_BAO": {
+      "tag": "SFE_Hegde_Mom_BAO",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 55,
+          "nit": 28,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12676.0493,
+          "gain": 650.5762
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.35,
+          "nfev": 50,
+          "nit": 27,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12675.9408,
+          "gain": 0.1085
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 26,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12675.9408,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 9105.7,
+      "fast": {
+        "Q6_bao": 12675.9408,
+        "Q6_ap": 12679.7042,
+        "Q8_bao": 12682.7709,
+        "Q8_ap": 12686.5342,
+        "Q6_pp": 12449.0381,
+        "Q6_u3": 11068.2775,
+        "Q5_nosn": 11045.6293,
+        "Q_cmb": 10964.797,
+        "chi2_desi_bao": 8.3907,
+        "chi2_desi_ap": 12.1541,
+        "chi2_pp": 1403.4088,
+        "chi2_u3": 22.6482,
+        "chi2_des_y6": 6.7516,
+        "chi2_kids": 0.0784,
+        "blocks": {
+          "CamSpec_PR4": 10544.3632,
+          "lowTT": 24.6801,
+          "lowEE": 395.7537,
+          "ThreeXTwoACTPlanck": 72.4416,
+          "DESI": 8.3907,
+          "SN": 1630.3115
+        },
+        "H0": 67.096,
+        "rd_Mpc": 147.6646,
+        "S8": 0.8202,
+        "sigma8": 0.8019,
+        "DM_233": 38.9238,
+        "DH_233": 8.6865,
+        "AP_233": 4.4809,
+        "w0": -0.8647,
+        "z_w_eq_m1": 0.5604,
+        "peak_pct": 9.829,
+        "Xi1": 0.8932,
+        "bE_z0": 0.9926,
+        "bE_z2": 1.7813,
+        "weyl_cons_err": 3.880952670343163e-09,
+        "bianchi_res": 1.6439689796788665e-10,
+        "weyl_src_pct_lt6": 54.74,
+        "weyl_src_pct_gt6": 45.26,
+        "weyl_dep_pct_lt6": 71.2,
+        "weyl_dep_pct_gt10": 6.34,
+        "bg_consistency": {
+          "H0_python": 67.0960173574642,
+          "H0_class": 67.09601735763793,
+          "max_rel_H_diff_z0_to_100": 7.910431305632317e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.02225786707699886,
+          "wc": 0.11838908431776227,
+          "logA": 3.039430337434975,
+          "ns": 0.963466917131969,
+          "tau": 0.05311150078359169,
+          "kappa": 0.5649875441961173
+        }
+      },
+      "bg_kw": {
+        "alpha_lo": 0.3333333333333333,
+        "beta_hi": 0.6
+      }
+    },
+    "SFE_Hegde_Zev_BAO": {
+      "tag": "SFE_Hegde_Zev_BAO",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 55,
+          "nit": 31,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12675.4933,
+          "gain": 182.0668
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.35,
+          "nfev": 35,
+          "nit": 18,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12675.415,
+          "gain": 0.0783
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 26,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12675.415,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 8067.0,
+      "fast": {
+        "Q6_bao": 12675.415,
+        "Q6_ap": 12679.4123,
+        "Q8_bao": 12684.2075,
+        "Q8_ap": 12688.2048,
+        "Q6_pp": 12448.5922,
+        "Q6_u3": 11067.7723,
+        "Q5_nosn": 11045.1469,
+        "Q_cmb": 10964.8193,
+        "chi2_desi_bao": 8.4304,
+        "chi2_desi_ap": 12.4276,
+        "chi2_pp": 1403.4453,
+        "chi2_u3": 22.6254,
+        "chi2_des_y6": 8.551,
+        "chi2_kids": 0.2415,
+        "blocks": {
+          "CamSpec_PR4": 10543.6116,
+          "lowTT": 25.2531,
+          "lowEE": 395.9546,
+          "ThreeXTwoACTPlanck": 71.8973,
+          "DESI": 8.4304,
+          "SN": 1630.2681
+        },
+        "H0": 67.167,
+        "rd_Mpc": 147.5717,
+        "S8": 0.8241,
+        "sigma8": 0.8056,
+        "DM_233": 38.9371,
+        "DH_233": 8.6959,
+        "AP_233": 4.4776,
+        "w0": -0.8614,
+        "z_w_eq_m1": 0.5299,
+        "peak_pct": 9.663,
+        "Xi1": 0.8896,
+        "bE_z0": 1.1223,
+        "bE_z2": 2.0174,
+        "weyl_cons_err": 4.379531404197223e-09,
+        "bianchi_res": 1.3228095386029302e-10,
+        "weyl_src_pct_lt6": 62.95,
+        "weyl_src_pct_gt6": 37.05,
+        "weyl_dep_pct_lt6": 79.01,
+        "weyl_dep_pct_gt10": 3.35,
+        "bg_consistency": {
+          "H0_python": 67.16655334585722,
+          "H0_class": 67.16655334603927,
+          "max_rel_H_diff_z0_to_100": 7.942174262765267e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022267090186857512,
+          "wc": 0.11869847277732415,
+          "logA": 3.042374991064986,
+          "ns": 0.9622756157475962,
+          "tau": 0.05440942880800802,
+          "kappa": 0.9059686235887519
+        }
+      },
+      "bg_kw": {
+        "beta_hi": 0.6,
+        "z_evol_gamma": 1.0
+      }
+    },
+    "SFE_Tacchella18_BAO": {
+      "tag": "SFE_Tacchella18_BAO",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 42,
+          "nit": 17,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.2572,
+          "gain": 0.7782
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.245,
+          "nfev": 29,
+          "nit": 15,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.2475,
+          "gain": 0.0097
+        }
+      ],
+      "elapsed_s": 4923.3,
+      "fast": {
+        "Q6_bao": 12674.2475,
+        "Q6_ap": 12678.826,
+        "Q8_bao": 12685.148,
+        "Q8_ap": 12689.7265,
+        "Q6_pp": 12447.5204,
+        "Q6_u3": 11067.6807,
+        "Q5_nosn": 11044.5373,
+        "Q_cmb": 10962.8422,
+        "chi2_desi_bao": 9.2496,
+        "chi2_desi_ap": 13.8281,
+        "chi2_pp": 1402.9831,
+        "chi2_u3": 23.1434,
+        "chi2_des_y6": 10.4258,
+        "chi2_kids": 0.4747,
+        "blocks": {
+          "CamSpec_PR4": 10542.3762,
+          "lowTT": 24.778,
+          "lowEE": 395.688,
+          "ThreeXTwoACTPlanck": 72.4455,
+          "DESI": 9.2496,
+          "SN": 1629.7102
+        },
+        "H0": 67.605,
+        "rd_Mpc": 147.4934,
+        "S8": 0.8277,
+        "sigma8": 0.8131,
+        "DM_233": 38.9617,
+        "DH_233": 8.7159,
+        "AP_233": 4.4702,
+        "w0": -0.8642,
+        "z_w_eq_m1": 0.4282,
+        "peak_pct": 7.87,
+        "Xi1": 0.883,
+        "bE_z0": 1.2805,
+        "bE_z2": 1.9801,
+        "weyl_cons_err": 6.443824251967101e-09,
+        "bianchi_res": 1.6918532014463858e-10,
+        "weyl_src_pct_lt6": 77.29,
+        "weyl_src_pct_gt6": 22.71,
+        "weyl_dep_pct_lt6": 89.76,
+        "weyl_dep_pct_gt10": 0.62,
+        "bg_consistency": {
+          "H0_python": 67.6047550649731,
+          "H0_class": 67.60475506515165,
+          "max_rel_H_diff_z0_to_100": 8.233708161281556e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.02220500408361632,
+          "wc": 0.11925138280563091,
+          "logA": 3.0377768132062797,
+          "ns": 0.9630987222613073,
+          "tau": 0.052169165365895144,
+          "kappa": 0.7953022593307191
+        }
+      },
+      "bg_kw": {
+        "M_peak": 71000000000.0,
+        "alpha_lo": 1.09,
+        "beta_hi": 0.16
+      }
+    },
+    "SFE_Tacchella18_AP": {
+      "tag": "SFE_Tacchella18_AP",
+      "target_key": "Q6_ap",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 52,
+          "nit": 23,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12678.5932,
+          "gain": 1.0627
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.245,
+          "nfev": 28,
+          "nit": 18,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12678.5864,
+          "gain": 0.0068
+        }
+      ],
+      "elapsed_s": 5560.4,
+      "fast": {
+        "Q6_bao": 12674.4333,
+        "Q6_ap": 12678.5864,
+        "Q8_bao": 12687.2498,
+        "Q8_ap": 12691.4029,
+        "Q6_pp": 12447.7178,
+        "Q6_u3": 11067.7344,
+        "Q5_nosn": 11044.6889,
+        "Q_cmb": 10962.7411,
+        "chi2_desi_bao": 9.2717,
+        "chi2_desi_ap": 13.4248,
+        "chi2_pp": 1403.0288,
+        "chi2_u3": 23.0454,
+        "chi2_des_y6": 12.0935,
+        "chi2_kids": 0.723,
+        "blocks": {
+          "CamSpec_PR4": 10542.0804,
+          "lowTT": 24.9353,
+          "lowEE": 395.7254,
+          "ThreeXTwoACTPlanck": 72.6761,
+          "DESI": 9.2717,
+          "SN": 1629.7444
+        },
+        "H0": 67.506,
+        "rd_Mpc": 147.4176,
+        "S8": 0.8307,
+        "sigma8": 0.814,
+        "DM_233": 38.9883,
+        "DH_233": 8.7126,
+        "AP_233": 4.4749,
+        "w0": -0.8649,
+        "z_w_eq_m1": 0.4269,
+        "peak_pct": 7.802,
+        "Xi1": 0.8835,
+        "bE_z0": 1.2793,
+        "bE_z2": 1.9781,
+        "weyl_cons_err": 6.427408050235783e-09,
+        "bianchi_res": 1.7479402398386266e-10,
+        "weyl_src_pct_lt6": 77.19,
+        "weyl_src_pct_gt6": 22.81,
+        "weyl_dep_pct_lt6": 89.7,
+        "weyl_dep_pct_gt10": 0.62,
+        "bg_consistency": {
+          "H0_python": 67.50645259344891,
+          "H0_class": 67.50645259362659,
+          "max_rel_H_diff_z0_to_100": 8.231554777667487e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022204237921911462,
+          "wc": 0.11953966774588277,
+          "logA": 3.038136277337669,
+          "ns": 0.9624226413197166,
+          "tau": 0.05234497311054748,
+          "kappa": 0.7855722450966096
+        }
+      },
+      "bg_kw": {
+        "M_peak": 71000000000.0,
+        "alpha_lo": 1.09,
+        "beta_hi": 0.16
+      }
+    },
+    "SFE_Moster18_inst": {
+      "tag": "SFE_Moster18_inst",
+      "target_key": "Q6_bao",
+      "converged": false,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 55,
+          "nit": 36,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12674.8978,
+          "gain": 28.2591
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.35,
+          "nfev": 32,
+          "nit": 16,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.7894,
+          "gain": 0.1084
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 27,
+          "nit": 8,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.7542,
+          "gain": 0.0352
+        },
+        {
+          "round": 4,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 33,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.7229,
+          "gain": 0.0313
+        },
+        {
+          "round": 5,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 29,
+          "nit": 14,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.6879,
+          "gain": 0.035
+        },
+        {
+          "round": 6,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 30,
+          "nit": 11,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.6676,
+          "gain": 0.0203
+        }
+      ],
+      "elapsed_s": 13934.2,
+      "fast": {
+        "Q6_bao": 12674.6676,
+        "Q6_ap": 12678.8618,
+        "Q8_bao": 12688.1806,
+        "Q8_ap": 12692.3748,
+        "Q6_pp": 12447.9385,
+        "Q6_u3": 11066.9242,
+        "Q5_nosn": 11044.3685,
+        "Q_cmb": 10963.579,
+        "chi2_desi_bao": 8.6352,
+        "chi2_desi_ap": 12.8294,
+        "chi2_pp": 1403.57,
+        "chi2_u3": 22.5558,
+        "chi2_des_y6": 12.693,
+        "chi2_kids": 0.82,
+        "blocks": {
+          "CamSpec_PR4": 10542.1686,
+          "lowTT": 24.9742,
+          "lowEE": 396.4362,
+          "ThreeXTwoACTPlanck": 72.1542,
+          "DESI": 8.6352,
+          "SN": 1630.2991
+        },
+        "H0": 67.193,
+        "rd_Mpc": 147.465,
+        "S8": 0.8318,
+        "sigma8": 0.812,
+        "DM_233": 38.9636,
+        "DH_233": 8.7074,
+        "AP_233": 4.4748,
+        "w0": -0.8571,
+        "z_w_eq_m1": 0.4988,
+        "peak_pct": 9.533,
+        "Xi1": 0.8851,
+        "bE_z0": 1.0517,
+        "bE_z2": 2.1439,
+        "weyl_cons_err": 0.0,
+        "bianchi_res": 8.505460024342573e-11,
+        "weyl_src_pct_lt6": 88.92,
+        "weyl_src_pct_gt6": 11.08,
+        "weyl_dep_pct_lt6": 88.92,
+        "weyl_dep_pct_gt10": 0.76,
+        "bg_consistency": {
+          "H0_python": 67.19289156347143,
+          "H0_class": 67.19289156366062,
+          "max_rel_H_diff_z0_to_100": 7.964715629783483e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.0222386806272038,
+          "wc": 0.11921868854394913,
+          "logA": 3.0462934110915576,
+          "ns": 0.9632845651942232,
+          "tau": 0.05650802837012025,
+          "kappa": 2.3118355437837916
+        }
+      },
+      "bg_kw": {
+        "M_peak": 1000000000000.0,
+        "alpha_lo": 1.0,
+        "beta_hi": 0.6,
+        "instantaneous": true
+      }
+    },
+    "ABL_zcut6_BAO": {
+      "tag": "ABL_zcut6_BAO",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 55,
+          "nit": 33,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12676.4491,
+          "gain": 50.6977
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.35,
+          "nfev": 30,
+          "nit": 15,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12676.4274,
+          "gain": 0.0217
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 29,
+          "nit": 14,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12676.3895,
+          "gain": 0.0379
+        },
+        {
+          "round": 4,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 26,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12676.3895,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 11905.5,
+      "fast": {
+        "Q6_bao": 12676.3895,
+        "Q6_ap": 12681.882,
+        "Q8_bao": 12691.1229,
+        "Q8_ap": 12696.6153,
+        "Q6_pp": 12449.7106,
+        "Q6_u3": 11070.207,
+        "Q5_nosn": 11046.7109,
+        "Q_cmb": 10962.5427,
+        "chi2_desi_bao": 11.0862,
+        "chi2_desi_ap": 16.5786,
+        "chi2_pp": 1402.9997,
+        "chi2_u3": 23.4961,
+        "chi2_des_y6": 13.7361,
+        "chi2_kids": 0.9973,
+        "blocks": {
+          "CamSpec_PR4": 10541.8773,
+          "lowTT": 25.0832,
+          "lowEE": 395.5821,
+          "ThreeXTwoACTPlanck": 73.082,
+          "DESI": 11.0862,
+          "SN": 1629.6787
+        },
+        "H0": 67.942,
+        "rd_Mpc": 147.3501,
+        "S8": 0.8335,
+        "sigma8": 0.8208,
+        "DM_233": 38.9994,
+        "DH_233": 8.7445,
+        "AP_233": 4.4599,
+        "w0": -0.8599,
+        "z_w_eq_m1": 0.3738,
+        "peak_pct": 7.27,
+        "Xi1": 0.8754,
+        "bE_z0": 0.8952,
+        "bE_z2": 1.8294,
+        "weyl_cons_err": 0.00034825704919527745,
+        "bianchi_res": 6.599720257276753e-11,
+        "weyl_src_pct_lt6": 100.0,
+        "weyl_src_pct_gt6": -0.0,
+        "weyl_dep_pct_lt6": 100.0,
+        "weyl_dep_pct_gt10": -0.0,
+        "bg_consistency": {
+          "H0_python": 67.94164075130588,
+          "H0_class": 67.94164075149402,
+          "max_rel_H_diff_z0_to_100": 8.440902862461343e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022155902637077306,
+          "wc": 0.11999639446658351,
+          "logA": 3.0345545903039866,
+          "ns": 0.9610161329307305,
+          "tau": 0.05064316911104361,
+          "kappa": 2.182670226418298
+        }
+      },
+      "bg_kw": {
+        "z_cut": 6.0
+      }
+    },
+    "CW_4": {
+      "tag": "CW_4",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 55,
+          "nit": 36,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12682.5294,
+          "gain": 450.6687
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.35,
+          "nfev": 55,
+          "nit": 30,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12681.5286,
+          "gain": 1.0008
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 30,
+          "nit": 15,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12681.4707,
+          "gain": 0.0579
+        },
+        {
+          "round": 4,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 26,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12681.4707,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 10809.2,
+      "fast": {
+        "Q6_bao": 12681.4707,
+        "Q6_ap": 12686.1155,
+        "Q8_bao": 12696.0119,
+        "Q8_ap": 12700.6568,
+        "Q6_pp": 12453.6994,
+        "Q6_u3": 11075.868,
+        "Q5_nosn": 11049.9167,
+        "Q_cmb": 10962.1042,
+        "chi2_desi_bao": 14.0495,
+        "chi2_desi_ap": 18.6944,
+        "chi2_pp": 1403.7827,
+        "chi2_u3": 25.9513,
+        "chi2_des_y6": 13.5725,
+        "chi2_kids": 0.9688,
+        "blocks": {
+          "CamSpec_PR4": 10542.0136,
+          "lowTT": 24.4894,
+          "lowEE": 395.6012,
+          "ThreeXTwoACTPlanck": 73.763,
+          "DESI": 14.0495,
+          "SN": 1631.554
+        },
+        "H0": 68.654,
+        "rd_Mpc": 147.2986,
+        "S8": 0.8332,
+        "sigma8": 0.8284,
+        "DM_233": 39.0411,
+        "DH_233": 8.7365,
+        "AP_233": 4.4687,
+        "w0": -0.8875,
+        "z_w_eq_m1": 0.269,
+        "peak_pct": 4.237,
+        "Xi1": 0.877,
+        "bE_z0": 0.894,
+        "bE_z2": 1.8289,
+        "weyl_cons_err": 1.9686616670178125e-08,
+        "bianchi_res": 4.928936603929506e-10,
+        "weyl_src_pct_lt6": 77.12,
+        "weyl_src_pct_gt6": 22.88,
+        "weyl_dep_pct_lt6": 93.79,
+        "weyl_dep_pct_gt10": 0.58,
+        "bg_consistency": {
+          "H0_python": 68.65426110042307,
+          "H0_class": 68.65426110057204,
+          "max_rel_H_diff_z0_to_100": 9.084005875462678e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022133316887548087,
+          "wc": 0.12028571572333044,
+          "logA": 3.0332264427568414,
+          "ns": 0.9603889893677072,
+          "tau": 0.05003183240359967,
+          "kappa": 1.85649095767368
+        }
+      },
+      "bg_kw": {
+        "cw_wff": 4.0
+      }
+    },
+    "CW_6": {
+      "tag": "CW_6",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 53,
+          "nit": 31,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12675.5745,
+          "gain": 11.1925
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.245,
+          "nfev": 33,
+          "nit": 18,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12675.5136,
+          "gain": 0.0609
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 33,
+          "nit": 18,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12675.4611,
+          "gain": 0.0525
+        },
+        {
+          "round": 4,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 27,
+          "nit": 8,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12675.4611,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 9701.6,
+      "fast": {
+        "Q6_bao": 12675.4611,
+        "Q6_ap": 12680.0472,
+        "Q8_bao": 12688.9051,
+        "Q8_ap": 12693.4912,
+        "Q6_pp": 12448.6121,
+        "Q6_u3": 11069.5268,
+        "Q5_nosn": 11045.737,
+        "Q_cmb": 10962.3364,
+        "chi2_desi_bao": 10.5342,
+        "chi2_desi_ap": 15.1203,
+        "chi2_pp": 1402.8751,
+        "chi2_u3": 23.7898,
+        "chi2_des_y6": 12.6337,
+        "chi2_kids": 0.8103,
+        "blocks": {
+          "CamSpec_PR4": 10541.8422,
+          "lowTT": 24.7651,
+          "lowEE": 395.7291,
+          "ThreeXTwoACTPlanck": 72.8664,
+          "DESI": 10.5342,
+          "SN": 1629.7241
+        },
+        "H0": 67.929,
+        "rd_Mpc": 147.396,
+        "S8": 0.8317,
+        "sigma8": 0.8195,
+        "DM_233": 39.0007,
+        "DH_233": 8.7255,
+        "AP_233": 4.4697,
+        "w0": -0.8698,
+        "z_w_eq_m1": 0.3641,
+        "peak_pct": 6.522,
+        "Xi1": 0.8805,
+        "bE_z0": 0.8961,
+        "bE_z2": 1.8321,
+        "weyl_cons_err": 1.1507861330528613e-08,
+        "bianchi_res": 2.1247254277979446e-10,
+        "weyl_src_pct_lt6": 77.18,
+        "weyl_src_pct_gt6": 22.82,
+        "weyl_dep_pct_lt6": 91.23,
+        "weyl_dep_pct_gt10": 0.9,
+        "bg_consistency": {
+          "H0_python": 67.92881989669621,
+          "H0_class": 67.928819896847,
+          "max_rel_H_diff_z0_to_100": 8.529750735165985e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022175621348798868,
+          "wc": 0.11974132504726712,
+          "logA": 3.037809818661904,
+          "ns": 0.9614107012505744,
+          "tau": 0.05238909897302931,
+          "kappa": 1.6811288597696266
+        }
+      },
+      "bg_kw": {
+        "cw_wff": 6.0
+      }
+    },
+    "CW_12": {
+      "tag": "CW_12",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 46,
+          "nit": 25,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.5934,
+          "gain": 1.7804
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.245,
+          "nfev": 27,
+          "nit": 13,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.5666,
+          "gain": 0.0268
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.18,
+          "nfev": 26,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.5666,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 6793.8,
+      "fast": {
+        "Q6_bao": 12674.5666,
+        "Q6_ap": 12679.1114,
+        "Q8_bao": 12684.4887,
+        "Q8_ap": 12689.0336,
+        "Q6_pp": 12447.8475,
+        "Q6_u3": 11067.2431,
+        "Q5_nosn": 11044.5199,
+        "Q_cmb": 10963.5463,
+        "chi2_desi_bao": 8.6161,
+        "chi2_desi_ap": 13.1609,
+        "chi2_pp": 1403.3276,
+        "chi2_u3": 22.7232,
+        "chi2_des_y6": 9.5617,
+        "chi2_kids": 0.3604,
+        "blocks": {
+          "CamSpec_PR4": 10542.8551,
+          "lowTT": 24.9359,
+          "lowEE": 395.7552,
+          "ThreeXTwoACTPlanck": 72.3576,
+          "DESI": 8.6161,
+          "SN": 1630.0467
+        },
+        "H0": 67.349,
+        "rd_Mpc": 147.5427,
+        "S8": 0.8261,
+        "sigma8": 0.8092,
+        "DM_233": 38.9399,
+        "DH_233": 8.7097,
+        "AP_233": 4.4709,
+        "w0": -0.8586,
+        "z_w_eq_m1": 0.4863,
+        "peak_pct": 9.218,
+        "Xi1": 0.8852,
+        "bE_z0": 0.8995,
+        "bE_z2": 1.8383,
+        "weyl_cons_err": 3.874192189279313e-09,
+        "bianchi_res": 8.69376463992954e-11,
+        "weyl_src_pct_lt6": 77.22,
+        "weyl_src_pct_gt6": 22.78,
+        "weyl_dep_pct_lt6": 86.37,
+        "weyl_dep_pct_gt10": 1.61,
+        "bg_consistency": {
+          "H0_python": 67.34901291636568,
+          "H0_class": 67.34901291655702,
+          "max_rel_H_diff_z0_to_100": 8.023014788636438e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022231484552868865,
+          "wc": 0.11895577946409136,
+          "logA": 3.039143753054327,
+          "ns": 0.964424307775728,
+          "tau": 0.05309600598795518,
+          "kappa": 1.573158752866349
+        }
+      },
+      "bg_kw": {
+        "cw_wff": 12.0
+      }
+    },
+    "CW_24": {
+      "tag": "CW_24",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 55,
+          "nit": 33,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12676.2322,
+          "gain": 27.2791
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.35,
+          "nfev": 28,
+          "nit": 13,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12676.2322,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 5752.9,
+      "fast": {
+        "Q6_bao": 12676.2322,
+        "Q6_ap": 12680.4302,
+        "Q8_bao": 12685.5708,
+        "Q8_ap": 12689.7689,
+        "Q6_pp": 12449.4045,
+        "Q6_u3": 11068.1888,
+        "Q5_nosn": 11045.6993,
+        "Q_cmb": 10965.1381,
+        "chi2_desi_bao": 8.3101,
+        "chi2_desi_ap": 12.5082,
+        "chi2_pp": 1403.7052,
+        "chi2_u3": 22.4895,
+        "chi2_des_y6": 9.0416,
+        "chi2_kids": 0.2971,
+        "blocks": {
+          "CamSpec_PR4": 10543.3431,
+          "lowTT": 25.8228,
+          "lowEE": 395.9722,
+          "ThreeXTwoACTPlanck": 72.251,
+          "DESI": 8.3101,
+          "SN": 1630.5329
+        },
+        "H0": 67.095,
+        "rd_Mpc": 147.5813,
+        "S8": 0.8251,
+        "sigma8": 0.8058,
+        "DM_233": 38.9276,
+        "DH_233": 8.6984,
+        "AP_233": 4.4753,
+        "w0": -0.8572,
+        "z_w_eq_m1": 0.5503,
+        "peak_pct": 10.346,
+        "Xi1": 0.8884,
+        "bE_z0": 0.9004,
+        "bE_z2": 1.8396,
+        "weyl_cons_err": 1.475245148263582e-09,
+        "bianchi_res": 9.095340296551621e-11,
+        "weyl_src_pct_lt6": 77.2,
+        "weyl_src_pct_gt6": 22.8,
+        "weyl_dep_pct_lt6": 82.44,
+        "weyl_dep_pct_gt10": 2.33,
+        "bg_consistency": {
+          "H0_python": 67.09503114422914,
+          "H0_class": 67.09503114441912,
+          "max_rel_H_diff_z0_to_100": 7.854190309893418e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022260191174790753,
+          "wc": 0.11869162097350704,
+          "logA": 3.041983347639184,
+          "ns": 0.965175404587271,
+          "tau": 0.054593140854650626,
+          "kappa": 1.5270193661335507
+        }
+      },
+      "bg_kw": {
+        "cw_wff": 24.0
+      }
+    },
+    "OML_m005": {
+      "tag": "OML_m005",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 41,
+          "nit": 16,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.3772,
+          "gain": 0.2693
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.245,
+          "nfev": 26,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.3772,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 4650.9,
+      "fast": {
+        "Q6_bao": 12674.3772,
+        "Q6_ap": 12679.3303,
+        "Q8_bao": 12686.2175,
+        "Q8_ap": 12691.1706,
+        "Q6_pp": 12447.9696,
+        "Q6_u3": 11066.8045,
+        "Q5_nosn": 11044.2719,
+        "Q_cmb": 10962.8246,
+        "chi2_desi_bao": 9.0188,
+        "chi2_desi_ap": 13.972,
+        "chi2_pp": 1403.6977,
+        "chi2_u3": 22.5326,
+        "chi2_des_y6": 11.2474,
+        "chi2_kids": 0.5929,
+        "blocks": {
+          "CamSpec_PR4": 10542.2671,
+          "lowTT": 24.8898,
+          "lowEE": 395.6677,
+          "ThreeXTwoACTPlanck": 72.4285,
+          "DESI": 9.0188,
+          "SN": 1630.1053
+        },
+        "H0": 67.388,
+        "rd_Mpc": 147.4688,
+        "S8": 0.8292,
+        "sigma8": 0.8117,
+        "DM_233": 38.9574,
+        "DH_233": 8.7231,
+        "AP_233": 4.466,
+        "w0": -0.8432,
+        "z_w_eq_m1": 0.4518,
+        "peak_pct": 9.616,
+        "Xi1": 0.8762,
+        "bE_z0": 0.8981,
+        "bE_z2": 1.8352,
+        "weyl_cons_err": 6.621510229010141e-09,
+        "bianchi_res": 8.6701397892805e-11,
+        "weyl_src_pct_lt6": 77.25,
+        "weyl_src_pct_gt6": 22.75,
+        "weyl_dep_pct_lt6": 88.79,
+        "weyl_dep_pct_gt10": 1.23,
+        "bg_consistency": {
+          "H0_python": 67.38799834245481,
+          "H0_class": 67.38799834264815,
+          "max_rel_H_diff_z0_to_100": 8.168426821468112e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022210049558384987,
+          "wc": 0.11932271766865434,
+          "logA": 3.037243966258831,
+          "ns": 0.9631675785130863,
+          "tau": 0.052028791887144675,
+          "kappa": 1.7409846095439199
+        }
+      },
+      "bg_kw": {
+        "OmL_bare": -0.05
+      }
+    },
+    "OML_p005": {
+      "tag": "OML_p005",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 44,
+          "nit": 18,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.4846,
+          "gain": 0.5845
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.245,
+          "nfev": 28,
+          "nit": 13,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12674.4831,
+          "gain": 0.0015
+        }
+      ],
+      "elapsed_s": 4767.9,
+      "fast": {
+        "Q6_bao": 12674.4831,
+        "Q6_ap": 12678.7065,
+        "Q8_bao": 12684.9828,
+        "Q8_ap": 12689.2063,
+        "Q6_pp": 12447.4718,
+        "Q6_u3": 11068.3483,
+        "Q5_nosn": 11044.737,
+        "Q_cmb": 10962.6454,
+        "chi2_desi_bao": 9.4269,
+        "chi2_desi_ap": 13.6504,
+        "chi2_pp": 1402.7348,
+        "chi2_u3": 23.6113,
+        "chi2_des_y6": 10.073,
+        "chi2_kids": 0.4268,
+        "blocks": {
+          "CamSpec_PR4": 10542.3166,
+          "lowTT": 24.6407,
+          "lowEE": 395.688,
+          "ThreeXTwoACTPlanck": 72.6648,
+          "DESI": 9.4269,
+          "SN": 1629.7461
+        },
+        "H0": 67.721,
+        "rd_Mpc": 147.4833,
+        "S8": 0.8271,
+        "sigma8": 0.8138,
+        "DM_233": 38.9749,
+        "DH_233": 8.7109,
+        "AP_233": 4.4743,
+        "w0": -0.8799,
+        "z_w_eq_m1": 0.4132,
+        "peak_pct": 6.741,
+        "Xi1": 0.8901,
+        "bE_z0": 0.8986,
+        "bE_z2": 1.8383,
+        "weyl_cons_err": 6.686476372586014e-09,
+        "bianchi_res": 1.3388954878405582e-10,
+        "weyl_src_pct_lt6": 77.23,
+        "weyl_src_pct_gt6": 22.77,
+        "weyl_dep_pct_lt6": 88.79,
+        "weyl_dep_pct_gt10": 1.23,
+        "bg_consistency": {
+          "H0_python": 67.72130388938525,
+          "H0_class": 67.7213038895295,
+          "max_rel_H_diff_z0_to_100": 8.252570972389482e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022207357898259623,
+          "wc": 0.11927952775962354,
+          "logA": 3.0372236621012347,
+          "ns": 0.9630955855623555,
+          "tau": 0.052136814999972886,
+          "kappa": 1.4900725200030969
+        }
+      },
+      "bg_kw": {
+        "OmL_bare": 0.05
+      }
+    },
+    "OML_p010": {
+      "tag": "OML_p010",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 46,
+          "nit": 19,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12675.0278,
+          "gain": 0.6478
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.245,
+          "nfev": 28,
+          "nit": 13,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12675.0278,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 4329.0,
+      "fast": {
+        "Q6_bao": 12675.0278,
+        "Q6_ap": 12678.9572,
+        "Q8_bao": 12685.0902,
+        "Q8_ap": 12689.0196,
+        "Q6_pp": 12447.6879,
+        "Q6_u3": 11069.2413,
+        "Q5_nosn": 11045.0097,
+        "Q_cmb": 10962.6895,
+        "chi2_desi_bao": 9.6858,
+        "chi2_desi_ap": 13.6151,
+        "chi2_pp": 1402.6782,
+        "chi2_u3": 24.2316,
+        "chi2_des_y6": 9.6862,
+        "chi2_kids": 0.3762,
+        "blocks": {
+          "CamSpec_PR4": 10542.3911,
+          "lowTT": 24.5275,
+          "lowEE": 395.7709,
+          "ThreeXTwoACTPlanck": 72.6344,
+          "DESI": 9.6858,
+          "SN": 1630.0181
+        },
+        "H0": 67.882,
+        "rd_Mpc": 147.4705,
+        "S8": 0.8263,
+        "sigma8": 0.815,
+        "DM_233": 38.9807,
+        "DH_233": 8.7053,
+        "AP_233": 4.4778,
+        "w0": -0.8965,
+        "z_w_eq_m1": 0.3933,
+        "peak_pct": 5.537,
+        "Xi1": 0.8973,
+        "bE_z0": 0.8986,
+        "bE_z2": 1.8385,
+        "weyl_cons_err": 6.704443555882733e-09,
+        "bianchi_res": 1.4227370006798407e-10,
+        "weyl_src_pct_lt6": 77.17,
+        "weyl_src_pct_gt6": 22.83,
+        "weyl_dep_pct_lt6": 88.76,
+        "weyl_dep_pct_gt10": 1.24,
+        "bg_consistency": {
+          "H0_python": 67.88164919662385,
+          "H0_class": 67.88164919674317,
+          "max_rel_H_diff_z0_to_100": 8.280970720013285e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022228261657259055,
+          "wc": 0.11924021843595213,
+          "logA": 3.0388172926315904,
+          "ns": 0.9632473740933194,
+          "tau": 0.05288441896501918,
+          "kappa": 1.3629871110329448
+        }
+      },
+      "bg_kw": {
+        "OmL_bare": 0.1
+      }
+    },
+    "OML_p020": {
+      "tag": "OML_p020",
+      "target_key": "Q6_bao",
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.7,
+          "nfev": 55,
+          "nit": 28,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 12676.9114,
+          "gain": 3.9517
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.35,
+          "nfev": 28,
+          "nit": 13,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 12676.9114,
+          "gain": 0.0
+        }
+      ],
+      "elapsed_s": 4667.4,
+      "fast": {
+        "Q6_bao": 12676.9114,
+        "Q6_ap": 12680.2977,
+        "Q8_bao": 12685.9139,
+        "Q8_ap": 12689.3002,
+        "Q6_pp": 12448.915,
+        "Q6_u3": 11071.2914,
+        "Q5_nosn": 11045.7738,
+        "Q_cmb": 10963.0423,
+        "chi2_desi_bao": 10.2207,
+        "chi2_desi_ap": 13.607,
+        "chi2_pp": 1403.1412,
+        "chi2_u3": 25.5175,
+        "chi2_des_y6": 8.7401,
+        "chi2_kids": 0.2624,
+        "blocks": {
+          "CamSpec_PR4": 10542.5392,
+          "lowTT": 24.5161,
+          "lowEE": 395.987,
+          "ThreeXTwoACTPlanck": 72.5108,
+          "DESI": 10.2207,
+          "SN": 1631.1375
+        },
+        "H0": 68.121,
+        "rd_Mpc": 147.5205,
+        "S8": 0.8245,
+        "sigma8": 0.8165,
+        "DM_233": 38.9886,
+        "DH_233": 8.6934,
+        "AP_233": 4.4848,
+        "w0": -0.9263,
+        "z_w_eq_m1": 0.349,
+        "peak_pct": 3.511,
+        "Xi1": 0.9121,
+        "bE_z0": 0.8993,
+        "bE_z2": 1.8416,
+        "weyl_cons_err": 6.773890670608296e-09,
+        "bianchi_res": 1.3613312280939897e-10,
+        "weyl_src_pct_lt6": 77.2,
+        "weyl_src_pct_gt6": 22.8,
+        "weyl_dep_pct_lt6": 88.79,
+        "weyl_dep_pct_gt10": 1.23,
+        "bg_consistency": {
+          "H0_python": 68.12084279083786,
+          "H0_class": 68.12084279092363,
+          "max_rel_H_diff_z0_to_100": 8.318536492494025e-07
+        },
+        "pert_fallback_homog": false,
+        "pars": {
+          "wb": 0.022221929325462474,
+          "wc": 0.11907961207152286,
+          "logA": 3.0418268391264878,
+          "ns": 0.9625903570615753,
+          "tau": 0.054279786568024194,
+          "kappa": 1.1260698159628775
+        }
+      },
+      "bg_kw": {
+        "OmL_bare": 0.2
+      }
+    }
+  },
+  "cmb_only_profile": {
+    "CMB_k_1.313": {
+      "kappa": 1.3128,
+      "Q_cmb": 10972.9202,
+      "H0": 66.213,
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.8,
+          "nfev": 55,
+          "nit": 34,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 10972.9202,
+          "gain": 2629.6736
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.4,
+          "nfev": 24,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10972.9202,
+          "gain": 0.0
+        }
+      ],
+      "pars": {
+        "wb": 0.022021457140739126,
+        "wc": 0.1224899075473588,
+        "logA": 3.0573408783422695,
+        "ns": 0.9594258941926409,
+        "tau": 0.05870851430990422,
+        "kappa": 1.312828190357776
+      }
+    },
+    "CMB_k_1.399": {
+      "kappa": 1.3985,
+      "Q_cmb": 10968.065,
+      "H0": 66.719,
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.8,
+          "nfev": 55,
+          "nit": 31,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 10968.1526,
+          "gain": 1297.3917
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.4,
+          "nfev": 30,
+          "nit": 20,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10968.0789,
+          "gain": 0.0737
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.2,
+          "nfev": 25,
+          "nit": 14,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10968.065,
+          "gain": 0.0139
+        }
+      ],
+      "pars": {
+        "wb": 0.022081982712576713,
+        "wc": 0.12119969242102381,
+        "logA": 3.057145657619212,
+        "ns": 0.9612187140412838,
+        "tau": 0.060008982829648214,
+        "kappa": 1.3985424760720617
+      }
+    },
+    "CMB_k_1.484": {
+      "kappa": 1.4843,
+      "Q_cmb": 10964.5573,
+      "H0": 66.92,
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.8,
+          "nfev": 55,
+          "nit": 33,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 10964.5816,
+          "gain": 452.5646
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.4,
+          "nfev": 27,
+          "nit": 15,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10964.5588,
+          "gain": 0.0228
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.2,
+          "nfev": 24,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10964.5573,
+          "gain": 0.0015
+        }
+      ],
+      "pars": {
+        "wb": 0.022099025787203977,
+        "wc": 0.1208182667014287,
+        "logA": 3.0406016964137064,
+        "ns": 0.9611881436632099,
+        "tau": 0.052986627606367416,
+        "kappa": 1.4842567617863476
+      }
+    },
+    "CMB_k_1.570": {
+      "kappa": 1.57,
+      "Q_cmb": 10963.1818,
+      "H0": 67.283,
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.8,
+          "nfev": 42,
+          "nit": 21,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10963.1818,
+          "gain": 49.5576
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.28,
+          "nfev": 24,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10963.1818,
+          "gain": 0.0
+        }
+      ],
+      "pars": {
+        "wb": 0.022160417264943985,
+        "wc": 0.119981949816304,
+        "logA": 3.036525432926369,
+        "ns": 0.9615769137738693,
+        "tau": 0.05184433255560091,
+        "kappa": 1.5699710475006332
+      }
+    },
+    "CMB_k_1.656": {
+      "kappa": 1.6557,
+      "Q_cmb": 10963.2432,
+      "H0": 67.579,
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.8,
+          "nfev": 46,
+          "nit": 22,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10963.2432,
+          "gain": 45.5638
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.28,
+          "nfev": 24,
+          "nit": 12,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10963.2432,
+          "gain": 0.0
+        }
+      ],
+      "pars": {
+        "wb": 0.02217497332463089,
+        "wc": 0.11926158867358543,
+        "logA": 3.029582445181037,
+        "ns": 0.9621808847735033,
+        "tau": 0.04963174228353707,
+        "kappa": 1.655685333214919
+      }
+    },
+    "CMB_k_1.741": {
+      "kappa": 1.7414,
+      "Q_cmb": 10964.7008,
+      "H0": 67.893,
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.8,
+          "nfev": 55,
+          "nit": 41,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 10964.7729,
+          "gain": 397.5197
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.4,
+          "nfev": 27,
+          "nit": 14,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10964.7008,
+          "gain": 0.0721
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.2,
+          "nfev": 23,
+          "nit": 16,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10964.7008,
+          "gain": 0.0
+        }
+      ],
+      "pars": {
+        "wb": 0.022212447447238437,
+        "wc": 0.1185363055786815,
+        "logA": 3.026747375451017,
+        "ns": 0.9620749367374088,
+        "tau": 0.049493927827888105,
+        "kappa": 1.7413996189292047
+      }
+    },
+    "CMB_k_1.827": {
+      "kappa": 1.8271,
+      "Q_cmb": 10966.9866,
+      "H0": 68.074,
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.8,
+          "nfev": 55,
+          "nit": 33,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 10967.0108,
+          "gain": 1066.2204
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.4,
+          "nfev": 25,
+          "nit": 11,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10966.9878,
+          "gain": 0.023
+        },
+        {
+          "round": 3,
+          "method": "COBYQA",
+          "init_radius": 0.2,
+          "nfev": 22,
+          "nit": 11,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10966.9866,
+          "gain": 0.0012
+        }
+      ],
+      "pars": {
+        "wb": 0.022226078927066184,
+        "wc": 0.11816323336067824,
+        "logA": 3.016422046905533,
+        "ns": 0.9616305241088356,
+        "tau": 0.0453998728254658,
+        "kappa": 1.8271139046434905
+      }
+    },
+    "CMB_k_1.913": {
+      "kappa": 1.9128,
+      "Q_cmb": 10970.0397,
+      "H0": 68.359,
+      "converged": true,
+      "rounds": [
+        {
+          "round": 1,
+          "method": "COBYQA",
+          "init_radius": 0.8,
+          "nfev": 55,
+          "nit": 32,
+          "success": false,
+          "message": "The maximum number of function evaluations has been exceeded",
+          "best_val": 10970.0566,
+          "gain": 2016.1941
+        },
+        {
+          "round": 2,
+          "method": "COBYQA",
+          "init_radius": 0.4,
+          "nfev": 27,
+          "nit": 19,
+          "success": true,
+          "message": "The lower bound for the trust-region radius has been reached",
+          "best_val": 10970.0397,
+          "gain": 0.0169
+        }
+      ],
+      "pars": {
+        "wb": 0.022254535788941363,
+        "wc": 0.11752005416169718,
+        "logA": 3.009925312994009,
+        "ns": 0.962657491249256,
+        "tau": 0.043201925278687096,
+        "kappa": 1.9128281903577762
+      }
+    }
+  }
+}

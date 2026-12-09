@@ -667,6 +667,22 @@ def evaluate_endpoint(label, spec, manifest, backends, exe_sf, exe_gr, work_dir:
         cfg['cs2_fld'] = 1.0
         cfg['use_ppf'] = 'yes'
         exe = exe_gr
+    elif spec['model'] == 'V50_K6_HMF_ConservedFlux':
+        from v5_history import build_v5_table
+        hist = run_dir / 'history'
+        meta = build_v5_table(
+            hist, phys, locked_precision=(precision == 'locked'),
+            cw_wff=spec.get('c_omega', 6.0 * math.sqrt(2.0)),
+            alpha_D=spec.get('alpha_D', 0.5),
+            c_E=spec.get('c_E', 0.25),
+        )
+        cfg['h'] = meta['h']
+        cfg['Omega_Lambda'] = 0
+        exe = exe_sf
+        env['RT_BIND_BIAS'] = '-1.0'
+        env['RT_BIND_CPERP'] = str(spec.get('c_perp', 0.0))
+        env['RT_BIND_TABLE'] = str(hist / 'table.bin')
+        bg_py = np.load(hist / 'background.npz')
     elif spec['model'] == 'V40_K6_ConservedFlux':
         from v4_history import build_v4_native
         hist = run_dir / 'history'
@@ -858,9 +874,11 @@ def evaluate_endpoint(label, spec, manifest, backends, exe_sf, exe_gr, work_dir:
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Standalone six-block locked endpoint evaluator (Cosmic Levity v4.0).')
+    ap = argparse.ArgumentParser(description='Standalone six-block locked endpoint evaluator (Cosmic Levity v5.0).')
     ap.add_argument('--endpoint-only', action='store_true', default=False, help='Evaluate only the locked Table 3/9 endpoints (default behavior; kept for CLI compatibility).')
-    ap.add_argument('--v3-legacy', action='store_true', help='Evaluate legacy v3.1 k=5 endpoint instead of canonical v4.0 k=6.')
+    ap.add_argument('--v4-legacy', action='store_true', help='Evaluate legacy v4.0 k=6 endpoint instead of canonical v5.0 k=6.')
+    ap.add_argument('--v3-legacy', action='store_true', help='Evaluate legacy v3.1 k=5 endpoint instead of canonical v5.0 k=6.')
+    ap.add_argument('--c-perp', type=float, default=0.0, help='Optional covariant transverse-vector damping c_perp (e.g., 0.50 for global Bianchi I stabilization).')
     ap.add_argument('--include-w0wa', action='store_true', help='Also evaluate the 8-parameter flat w0waCDM benchmark.')
     ap.add_argument('--marginal', action='store_true', help='Also run 4-replica SMC lensing nuisance marginalization.')
     ap.add_argument('--precision', choices=['locked', 'fast'], default='locked', help='CLASS precision level (default: locked).')
@@ -881,16 +899,19 @@ def main():
             'Run: MOCHI_CLASS_DIR=... python native_class/k5_scalefree/build_scalefree_pert_engine.py'
         )
     paths = resolve_external_paths(args)
-    rel_tag = 'v3.1' if args.v3_legacy else 'v4.0'
-    ep_map = manifest['table7_locked_endpoints'] if args.v3_legacy else manifest['v40_locked_endpoints']
+    rel_tag = 'v3.1' if args.v3_legacy else ('v4.0' if args.v4_legacy else 'v5.0')
+    ep_map = manifest['table7_locked_endpoints'] if args.v3_legacy else (manifest['v40_locked_endpoints'] if args.v4_legacy else manifest['v50_locked_endpoints'])
     cl_key = 'Cosmic_Levity_k5' if args.v3_legacy else 'Cosmic_Levity_k6'
-    print(f'=== Cosmic Levity {rel_tag}: Standalone Six-Block Endpoint Evaluation (N = 11,875, precision={args.precision}) ===', flush=True)
+    cl_spec = dict(ep_map[cl_key])
+    if rel_tag == 'v5.0':
+        cl_spec['c_perp'] = float(args.c_perp)
+    print(f'=== Cosmic Levity {rel_tag}: Standalone Six-Block Endpoint Evaluation (N = 11,875, precision={args.precision}, c_perp={args.c_perp}) ===', flush=True)
     backends = load_likelihood_backends(paths)
 
-    with tempfile.TemporaryDirectory(prefix='levity_v40_ep_') as td:
+    with tempfile.TemporaryDirectory(prefix='levity_v50_ep_') as td:
         td_p = Path(td)
         res_cl = evaluate_endpoint(
-            cl_key, ep_map[cl_key],
+            cl_key, cl_spec,
             manifest, backends, exe_sf, exe_gr, td_p, run_marginal=args.marginal, threads=args.threads, precision=args.precision,
         )
         res_lc = evaluate_endpoint(

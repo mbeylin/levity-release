@@ -305,12 +305,15 @@ def fit_pr4_act_4block_prior(z_grid: np.ndarray, data: dict) -> dict:
             idx += 1
     u_star = -np.linalg.solve(H, g)
     x_star = mu0 + sc * u_star
-    P6 = H / np.outer(sc, sc)
+    # Q4 = chi^2 = (x - mu)^T C^{-1} (x - mu) => Hessian of Q4 is 2 C^{-1}, so precision P6 = 0.5 * H
+    P6 = 0.5 * H / np.outer(sc, sc)
     C6 = np.linalg.inv(P6)
     x3 = x_star[:3]
     C3 = C6[:3, :3]
     P3 = np.linalg.inv(C3)
     sig3 = np.sqrt(np.diag(C3))
+    # Independent sanity guard: 4-block CMB+lensing compression cannot be tighter than 6-block LCDM posterior
+    assert sig3[1] >= 0.065 and sig3[2] >= 0.000115, f"CMB compression covariance under-scaled: sig3={sig3}"
     corr3 = C3 / np.outer(sig3, sig3)
     return dict(
         mean=x3,

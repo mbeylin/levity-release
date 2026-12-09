@@ -1,0 +1,89 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-09T17:27:41Z",
+    "script_sha256": "e51364280a4149b2e550399064b9f9dacd1632a0ec9dd52d90a5d11711b96bb4",
+    "qb_class_scalefree_sha256": "5d4cb3833989ea3a4669bfdf974f2c740e11fdd1584d3b6f932b32b6243c08d8",
+    "sf_mode": 14,
+    "v5_flags": 4
+  },
+  "A_ISW_vs_LCDM": {
+    "CL_cE0p25": {
+      "z06_unWISE_Blue_LRG": {
+        "ell_2_10": 1.0645,
+        "ell_11_30": 1.0413,
+        "ell_31_100": 1.0364,
+        "ell_10_100_unWISE": 1.0399,
+        "ell_2_100_all": 1.0482
+      },
+      "z11_unWISE_Green_Quaia": {
+        "ell_2_10": 1.1008,
+        "ell_11_30": 0.9913,
+        "ell_31_100": 0.9696,
+        "ell_10_100_unWISE": 0.9842,
+        "ell_2_100_all": 1.019
+      }
+    },
+    "CL_cE0p25_cp0p50": {
+      "z06_unWISE_Blue_LRG": {
+        "ell_2_10": 1.0671,
+        "ell_11_30": 1.041,
+        "ell_31_100": 1.0363,
+        "ell_10_100_unWISE": 1.0397,
+        "ell_2_100_all": 1.049
+      },
+      "z11_unWISE_Green_Quaia": {
+        "ell_2_10": 1.1235,
+        "ell_11_30": 0.9895,
+        "ell_31_100": 0.9693,
+        "ell_10_100_unWISE": 0.9828,
+        "ell_2_100_all": 1.0251
+      }
+    },
+    "CL_cE0p00": {
+      "z06_unWISE_Blue_LRG": {
+        "ell_2_10": 1.0614,
+        "ell_11_30": 1.0408,
+        "ell_31_100": 1.0363,
+        "ell_10_100_unWISE": 1.0396,
+        "ell_2_100_all": 1.0469
+      },
+      "z11_unWISE_Green_Quaia": {
+        "ell_2_10": 1.0989,
+        "ell_11_30": 0.9909,
+        "ell_31_100": 0.9696,
+        "ell_10_100_unWISE": 0.9839,
+        "ell_2_100_all": 1.0182
+      }
+    },
+    "CL_homog_bg_only": {
+      "z06_unWISE_Blue_LRG": {
+        "ell_2_10": 1.0486,
+        "ell_11_30": 1.0407,
+        "ell_31_100": 1.0362,
+        "ell_10_100_unWISE": 1.0395,
+        "ell_2_100_all": 1.0424
+      },
+      "z11_unWISE_Green_Quaia": {
+        "ell_2_10": 1.0024,
+        "ell_11_30": 0.9862,
+        "ell_31_100": 0.969,
+        "ell_10_100_unWISE": 0.9802,
+        "ell_2_100_all": 0.9865
+      }
+    }
+  },
+  "reference_observations": {
+    "Krolewski_Ferraro_2022_unWISE": {
+      "A_ISW_all": 0.96,
+      "sigma": 0.3,
+      "A_ISW_blue": 0.98,
+      "sigma_blue": 0.35,
+      "A_ISW_green": 0.94,
+      "sigma_green": 0.37
+    },
+    "Planck_2015_XXI_NVSS_WISE": {
+      "A_ISW_comb": 1.0,
+      "sigma": 0.25
+    }
+  }
+}
