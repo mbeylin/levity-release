@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Portable, self-contained verification entry point for Cosmic Levity (Public Release v5.0).
+Portable, self-contained verification entry point for Cosmic Levity (Public Release v5.3).
 
 Usage from any clean checkout (zero hardcoded host paths, zero private directories):
 
@@ -8,18 +8,18 @@ Usage from any clean checkout (zero hardcoded host paths, zero private directori
        Runs in ~30-45s with only numpy, scipy + bundled public data/ (works offline without classy!):
          [1/6] Integrates the locked six-parameter v5.0 Cosmic Levity background (Sheth-Tormen HMF,
                Fakhouri+10 accretion, Furlanetto/Hegde energy-regulated SNe & Birnboim-Dekel AGN
-               quenching, Barkana-Loeb atomic cooling, exact conserved Weyl charge, 3 x 0.02 eV
+               quenching, Barkana-Loeb atomic cooling, unit-gain worldline filter balance, 3 x 0.02 eV
                neutrinos, N_eff = 3.044).
-         [2/6] Runs pure synchronous-gauge residual time-shift tests directly on the v5.0
+         [2/6] Runs pure synchronous-gauge residual time-shift tests directly on the
                nine-variable sf_mode == 14 (flags = 4, peak-background-split bias) table.bin.
          [3/6] Verifies direct tensor.h propagation ODE vs exact Xi(z) integral (< 1e-6),
-               Xi(1) = 0.8830, Xi(10) = 0.8613, and c_M(0) = -0.543.
+               Xi(1) = 0.8832, Xi(10) = 0.8616, and c_M(0) = -0.542.
          [4/6] Runs stiff implicit Radau far-future FLRW evolution to a = 1000
-               (min(1+delta_M) = +0.6542 > 0, w_eff(1000) -> -1) AND verifies the exact nonlinear
+               (min(1+delta_M) = +0.6562 > 0, w_eff(1000) -> -1) AND verifies the exact nonlinear
                axisymmetric Bianchi I spatial-vector identities (dC/dt < 1e-12, rational fixed point
-               sigma/H = 5/9 residual < 1e-14, and global c_perp = 0.50 isotropic restoration).
-         [5/6] Verifies nonlinear Solar-System PPN & LLR screening directly on the v5.0
-               background (|gamma_PPN(1 AU) - 1| = 2.92e-31, |Gdot/(G H0)|_LLR = 2.74e-37).
+               sigma/H = 5/9 residual < 1e-14, and local c_perp = 0.50 isotropic restoration).
+         [5/6] Verifies quasi-static Solar-System patch & LLR screening directly on the background
+               ((A_0 * 1 AU)^2 = 8.78e-32, |dy_Cassini/y_GR| = 4.58e-35, |Gdot/(G H0)|_LLR = 2.76e-37).
          [6/6] Runs live 3-block bundled-data checks on DESI DR2 + DES-Dovekie, Union3,
                and No-SN vs flat LCDM, plus analytic c_omega = 6*sqrt(2).
 
@@ -128,7 +128,7 @@ def check_1_v5_background(work_dir: Path, pars_v5: dict, mod):
     print(
         f'[1/6] Locked v5.0 k=6 background (sf_mode=14, flags=4, HMF+Fakhouri+Hegde, 3x0.02eV): '
         f'H0={meta["H0"]:.3f}, w0={meta["w0"]:.4f}, z_(w=-1)={z_w1:.3f} (+{pk_pct:.2f}%), '
-        f'Xi(1)={xi1:.4f}, bE(0)={meta["bE_z0"]:.3f}, WeylCons={meta["weyl_cons_err"]:.2e}, Bianchi={meta["bianchi_res"]:.2e}',
+        f'Xi(1)={xi1:.4f}, bE(0)={meta["bE_z0"]:.3f}, FilterBal={meta["weyl_cons_err"]:.2e}, Bianchi={meta["bianchi_res"]:.2e}',
         flush=True,
     )
     assert abs(meta['H0'] - 67.547) < 0.05
@@ -551,10 +551,10 @@ def check_6_v5_3block_bundled(pars_v5: dict, bg, mod):
 
 def run_quick():
     t0 = time.time()
-    print('=== Cosmic Levity (Public Release v5.1): Clean-Checkout Quick Verification ===')
+    print('=== Cosmic Levity (Public Release v5.3): Clean-Checkout Quick Verification ===')
     mod = _import_numeric()
     pars_v5 = _load_v5_pars()
-    with tempfile.TemporaryDirectory(prefix='levity_v51_quick_') as td:
+    with tempfile.TemporaryDirectory(prefix='levity_v53_quick_') as td:
         td_p = Path(td)
         _, bg = check_1_v5_background(td_p, pars_v5, mod)
         check_2_v5_gauge_sf14(td_p, bg, mod)
@@ -562,7 +562,7 @@ def run_quick():
         check_4_v5_future_and_bianchi1(bg, pars_v5, mod)
         check_5_v5_ppn(bg, mod)
         check_6_v5_3block_bundled(pars_v5, bg, mod)
-    print(f'=== ALL 6 CLEAN-CHECKOUT v5.1 VERIFICATION CHECKS PASSED in {time.time() - t0:.1f}s ===')
+    print(f'=== ALL 6 CLEAN-CHECKOUT v5.3 VERIFICATION CHECKS PASSED in {time.time() - t0:.1f}s ===')
 
 
 def read_class_table(path: Path, np):
@@ -737,7 +737,7 @@ def _recompute_v5_psis_from_jsonl(ev5: dict):
     print(f'  [OK] Independently recomputed all {n_verified}/8 v5.0 PSIS k_hat, ESS, logZ_psis & Laplace cross-checks from raw JSONL draws.')
 
 
-def _verify_paper_markdown_against_v5_receipts(c5: dict, sw5: dict, rob5: dict, ev5: dict, m5: dict, ft5: dict, b1: dict):
+def _verify_paper_markdown_against_v5_receipts(c5: dict, sw5: dict, rob5: dict, ev5: dict, m5: dict, ft5: dict, b1: dict, a53: dict):
     """Parse actual printed table cells from paper/cosmic_levity_paper.md and verify
     two-sided agreement with machine-readable v5.0 receipts."""
     assert PAPER_MD.is_file(), f'Missing manuscript: {PAPER_MD}'
@@ -794,7 +794,7 @@ def _verify_paper_markdown_against_v5_receipts(c5: dict, sw5: dict, rob5: dict, 
     # Table 6A: verify 4-tier proxy sensitivity & negative-control entries under class-level lag rule
     t6a = extract_table_section('### Table 6A.')
     ft_map = {r['name']: r for r in ft5['results']}
-    for nm in ('T1_ST_M1e10_phys', 'T1_ST_M1e11_phys', 'T1_ST_M1e12_phys', 'T2_Martizzi_Web_phys', 'T3_Walter20_H2_phys', 'T4_UM19_JWST_SFRD', 'T4_v50_Canonical_phys', 'CTRL_GR_Croker_MF17'):
+    for nm in ('T1_ST_M1e10_phys', 'T1_ST_M1e11_phys', 'T1_ST_M1e12_phys', 'T2_TNG_THESAN_SFRD', 'T3_Walter20_H2_phys', 'T4_UM19_JWST_SFRD', 'T4_v50_Canonical_phys', 'CTRL_GR_Croker_MF17'):
         check_cell_in_section(t6a, f'T6A {nm}', ft_map[nm]['dchi2_bao'], '.2f')
 
     # Table 6B & 6C: robustness & bare-Lambda
@@ -805,10 +805,11 @@ def _verify_paper_markdown_against_v5_receipts(c5: dict, sw5: dict, rob5: dict, 
     for tag_o in ('OML_m005', 'OML_p005', 'OML_p010', 'OML_p020'):
         check_cell_in_section(t6c, f'T6C {tag_o} Q6', rob5['robustness_fits'][tag_o]['fast']['Q6_bao'], '.2f')
 
-    # Table 7: mock global sigma
+    # Table 7: 10^7-mock expanded M=161 global sigma
     t7 = extract_table_section('### Table 7.')
-    check_cell_in_section(t7, 'T7 BAO global sigma', m5['BAO']['at_v5_nl']['sigma_global'], '.2f')
-    check_cell_in_section(t7, 'T7 AP global sigma', m5['AP']['at_v5_nl']['sigma_global'], '.2f')
+    m161 = a53['w11_expanded_mock_look_elsewhere']['expanded_M161']
+    check_cell_in_section(t7, 'T7 BAO global sigma', m161['BAO']['at_v5_nl']['sigma_global'], '.2f')
+    check_cell_in_section(t7, 'T7 AP global sigma', m161['AP']['at_v5_nl']['sigma_global'], '.2f')
 
     # Table 8A: DESI chi2
     t8a = extract_table_section('### Table 8A.')
@@ -853,7 +854,7 @@ def _verify_paper_markdown_against_v5_receipts(c5: dict, sw5: dict, rob5: dict, 
 
 
 def run_receipts():
-    print('=== Cosmic Levity (Public Release v5.2): Machine-Readable Receipt & Manuscript Audit ===')
+    print('=== Cosmic Levity (Public Release v5.3): Machine-Readable Receipt & Manuscript Audit ===')
     v5_req = [
         'V50_K6_CANONICAL_CERTIFICATION.json',
         'V50_K6_SWAPS_AND_Q8.json',
@@ -867,6 +868,8 @@ def run_receipts():
         'V50_K6_CANONICAL_RSD.json',
         'V50_K6_LOCAL_AND_FUTURE.json',
         'V51_PERTURBATION_AND_NUISANCE_AUDIT.json',
+        'V53_EXPANDED_MOCK_AND_NUISANCE_AUDIT.json',
+        'V53_VALENCY_CLOSURE_AUDIT.json',
         'GWTC4_V2_REAL_DATA_AUDIT.json',
     ]
     for fn in v5_req:
@@ -901,15 +904,15 @@ def run_receipts():
     print(
         f'  [OK] v5.0 canonical k=6 (sf_mode=14, flags=4): Q6={cl5["Q6_cl"]:.2f} (dQ6={cl5["dQ6"]:+.2f}), '
         f'kappa={c5["physical"]["kappa"]:.4f}, H0={lr["H0"]:.3f}, w0={lr["w0"]:.4f}, Xi(1)={lr["Xi1"]:.4f}, '
-        f'Weyl cons err={lr["weyl_cons_err"]:.2e}'
+        f'filter balance err={lr["weyl_cons_err"]:.2e}'
     )
 
-    # 4-tier proxy sensitivity & S7 physical assertions check (all 21 unselected proxies + opposite-lag audit)
-    prim21 = [r for r in ft5['results'] if r.get('tier') in ('T1', 'T2', 'T3', 'T4', 'T4*')]
-    xis = [r['Xi_1'] for r in prim21]
+    # 4-tier proxy sensitivity & S7 physical assertions check (all 19 proxies + opposite-lag audit)
+    prim19 = [r for r in ft5['results'] if r.get('tier') in ('T1', 'T2', 'T3', 'T4', 'T4*')]
+    xis = [r['Xi_1'] for r in prim19]
     xi_m = sum(xis) / len(xis)
     xi_s = math.sqrt(sum((x - xi_m) ** 2 for x in xis) / (len(xis) - 1))
-    wf10 = [r for r in prim21 if r.get('dchi2_bao', -999) >= 10.0]
+    wf10 = [r for r in prim19 if r.get('dchi2_bao', -999) >= 10.0]
     pa = ft5['provenance']['physical_assertions']
     assert abs(float(pa['walter20_H2_D']) - 5.1) < 1e-12, f'Walter+20 D mismatch: {pa}'
     assert 0.30 <= float(pa['tier1_z0_collapsed_fractions']['M_gt_1e12']) <= 0.36, f'Tier-1 f_coll(>1e12) out of bounds: {pa}'
@@ -917,10 +920,11 @@ def run_receipts():
     assert 1.30 <= float(pa['croker_k3_proper_vol_pulse_ratio_z2_z05']) <= 1.55, f'Croker k=3 (1+z)^3 pulse ratio failed: {pa}'
     ft_by_name = {r['name']: r for r in ft5['results']}
     assert ft_by_name['CTRL_GR_Croker_MF17']['w0'] < -1.0, 'Croker k=3 control should have w0 < -1'
-    assert len(ft5.get('opposite_lag_all21', [])) == 21, 'Expected opposite-lag audit for all 21 proxies'
-    assert len(prim21) == 21 and xi_s < 0.015 and len(wf10) >= 12
+    opp19 = ft5.get('opposite_lag_all19', [])
+    assert len(opp19) == 19, f'Expected opposite-lag audit for all 19 proxies, got {len(opp19)}'
+    assert len(prim19) == 19 and xi_s < 0.015 and len(wf10) >= 10
     print(
-        f'  [OK] 4-tier proxy study & physical assertions verified across all {len(prim21)} unselected proxies: '
+        f'  [OK] 4-tier proxy study & physical assertions verified across all {len(prim19)} proxies: '
         f'Xi(1)={xi_m:.4f} +/- {xi_s:.4f} (range {min(xis):.4f}..{max(xis):.4f}; {len(wf10)} well-fitting >= +10.0; '
         f'f_coll(>1e12)={pa["tier1_z0_collapsed_fractions"]["M_gt_1e12"]:.3f}, D_H2={pa["walter20_H2_D"]:.1f}).'
     )
@@ -943,12 +947,15 @@ def run_receipts():
         for sub in ('at_v5_nl', 'at_v5_linear', 'at_full_dQ6', 'at_full_dQ8'):
             s = m5[blk][sub]
             assert abs(s['p_global'] - s['k_exceed'] / n_mocks) < 2e-5
-    print(f'  [OK] 20,000-mock look-elsewhere consistency verified (BAO {m5["BAO"]["at_v5_nl"]["sigma_global"]:.2f} sigma, AP {m5["AP"]["at_v5_nl"]["sigma_global"]:.2f} sigma).')
+    print(f'  [OK] Archived v5.0 20,000-mock receipt consistency verified (BAO {m5["BAO"]["at_v5_nl"]["sigma_global"]:.2f} sigma, AP {m5["AP"]["at_v5_nl"]["sigma_global"]:.2f} sigma).')
+
+    # Load v5.3 expanded 10^7-mock & 72-draw posterior CamSpec receipt before manuscript table check
+    a53 = json.loads((RECEIPTS / 'V53_EXPANDED_MOCK_AND_NUISANCE_AUDIT.json').read_text())
 
     # Section-scoped Markdown table cells & bundled data SHA-256 verification
-    _verify_paper_markdown_against_v5_receipts(c5, sw5, rob5, ev5, m5, ft5, b1)
+    _verify_paper_markdown_against_v5_receipts(c5, sw5, rob5, ev5, m5, ft5, b1, a53)
 
-    # v5.1 intrinsic spatial Laplacian & 9D CamSpec nuisance marginalization audit check
+    # v5.1 spatially projected operator & 9D CamSpec nuisance marginalization audit check
     a51 = json.loads((RECEIPTS / 'V51_PERTURBATION_AND_NUISANCE_AUDIT.json').read_text())
     w1a = a51['w1_intrinsic_laplacian_class_audit']
     w3a = a51['w3_camspec_9d_nuisance_marginalization']
@@ -957,13 +964,90 @@ def run_receipts():
     sh3 = w3a['delta_lnZ_nuisance_volume_shifts']['is_20k']
     ev3 = w3a['implied_nuisance_marginalized_dlnZ_BAO']
     cmp_b = ev5['comparisons_vs_certified_baselines']['Q6_bao']
+    cmp_ap = ev5['comparisons_vs_certified_baselines']['Q6_ap']
     assert abs((cmp_b['dlnZ_v5_vs_LCDM_locked'] + sh3['Levity_minus_LCDM']) - ev3['Levity_vs_LCDM_uniform']) < 1e-3
     assert abs((cmp_b['dlnZ_v5_vs_LCDM_logprior_locked'] + sh3['Levity_minus_LCDM']) - ev3['Levity_vs_LCDM_log_uniform']) < 1e-3
     assert abs((cmp_b['dlnZ_v5_vs_w0wa_locked'] + sh3['Levity_minus_w0wa']) - ev3['Levity_vs_w0wa_uniform']) < 1e-3
     print(
         f'  [OK] v5.1 perturbation & 9D CamSpec nuisance audit verified: '
         f'W1 Delta_Q_cmb={w1a["Delta_Q_cmb"]:+.2e}, W3 shifts=({sh3["Levity_minus_LCDM"]:+.3f}, {sh3["Levity_minus_w0wa"]:+.3f}), '
-        f'marg dlnZ=(+{ev3["Levity_vs_LCDM_uniform"]:.2f}, +{ev3["Levity_vs_LCDM_log_uniform"]:.2f} logU, +{ev3["Levity_vs_w0wa_uniform"]:.2f} vs w0wa).'
+        f'MAP-marg dlnZ=(+{ev3["Levity_vs_LCDM_uniform"]:.2f}, +{ev3["Levity_vs_LCDM_log_uniform"]:.2f} logU, +{ev3["Levity_vs_w0wa_uniform"]:.2f} vs w0wa).'
+    )
+
+    # v5.3 machine-written 10^7-mock M=161 & 72-draw posterior CamSpec nuisance audit (recomputed from per-draw records!)
+    w11 = a53['w11_expanded_mock_look_elsewhere']
+    m161 = w11['expanded_M161']
+    assert w11['n_mocks'] == 10_000_000
+    assert m161['BAO']['M_menu'] == 161 and abs(m161['BAO']['at_v5_nl']['p_global'] - m161['BAO']['at_v5_nl']['k_exceed'] / 1e7) < 1e-6
+    assert m161['AP']['M_menu'] == 161 and abs(m161['AP']['at_v5_nl']['p_global'] - m161['AP']['at_v5_nl']['k_exceed'] / 1e7) < 1e-6
+    p7 = a53['w7_posterior_averaged_camspec_nuisance']
+    # Independently re-derive ln E[e^v], SD[v], min ESS, and AP-reweighted ln E_AP[e^v] directly from saved per-draw records!
+    min_ess_map = {}
+    for lbl in ('Cosmic_Levity_k6', 'Flat_LCDM_k6', 'Flat_w0waCDM_k8'):
+        md_p = p7['models'][lbl]
+        drs = md_p['draws']
+        assert len(drs) == 24, (lbl, len(drs))
+        vs = [float(d['is_logvol']) for d in drs]
+        ess_min = min(float(d['ess']) for d in drs)
+        assert ess_min >= 500.0, f'Low 9D CamSpec IS ESS for {lbl}: {ess_min}'
+        min_ess_map[lbl] = ess_min
+        mv = max(vs)
+        lme = mv + math.log(sum(math.exp(v - mv) for v in vs) / len(vs))
+        vbar = sum(vs) / len(vs)
+        sdv = math.sqrt(sum((v - vbar) ** 2 for v in vs) / (len(vs) - 1))
+        assert abs(lme - md_p['post_log_mean_exp_is']) < 1e-4, (lbl, lme, md_p['post_log_mean_exp_is'])
+        assert abs(sdv - md_p['post_sd_v_is']) < 1e-4, (lbl, sdv, md_p['post_sd_v_is'])
+        lds = [-0.5 * (float(d['Q6_ap']) - float(d['Q6_bao'])) for d in drs]
+        mld = max(lds)
+        ws = [math.exp(x - mld) for x in lds]
+        sw = sum(ws)
+        ws = [x / sw for x in ws]
+        lme_ap = mv + math.log(sum(w * math.exp(v - mv) for w, v in zip(ws, vs)))
+        assert abs(lme_ap - md_p['ap_reweighted_log_mean_exp_is']) < 1e-4, (lbl, lme_ap, md_p['ap_reweighted_log_mean_exp_is'])
+    sh7 = p7['posterior_averaged_nuisance_shifts']
+    ev7 = p7['posterior_marginalized_dlnZ_BAO']
+    ev7_ap = p7['posterior_marginalized_dlnZ_AP']
+    assert abs((cmp_b['dlnZ_v5_vs_LCDM_locked'] + sh7['Levity_minus_LCDM']) - ev7['Levity_vs_LCDM_uniform']) < 1e-3
+    assert abs((cmp_b['dlnZ_v5_vs_LCDM_logprior_locked'] + sh7['Levity_minus_LCDM']) - ev7['Levity_vs_LCDM_log_uniform']) < 1e-3
+    assert abs((cmp_b['dlnZ_v5_vs_w0wa_locked'] + sh7['Levity_minus_w0wa']) - ev7['Levity_vs_w0wa_uniform']) < 1e-3
+    assert abs((cmp_ap['dlnZ_v5_vs_LCDM_locked'] + sh7['AP_Levity_minus_LCDM']) - ev7_ap['Levity_vs_LCDM_uniform']) < 1e-3
+    assert abs((cmp_ap['dlnZ_v5_vs_w0wa_locked'] + sh7['AP_Levity_minus_w0wa']) - ev7_ap['Levity_vs_w0wa_uniform']) < 1e-3
+    print(
+        f'  [OK] v5.3 10^7-mock M=161 & 72-draw posterior CamSpec audit independently verified from per-draw records '
+        f'(min ESS={min_ess_map["Cosmic_Levity_k6"]:.0f}/{min_ess_map["Flat_LCDM_k6"]:.0f}/{min_ess_map["Flat_w0waCDM_k8"]:.0f}): '
+        f'BAO={m161["BAO"]["at_v5_nl"]["sigma_global"]:.2f}sig, AP={m161["AP"]["at_v5_nl"]["sigma_global"]:.2f}sig, '
+        f'post-marg dlnZ=(BAO {ev7["Levity_vs_LCDM_uniform"]:+.2f}+/-{ev7["Levity_vs_LCDM_uniform_se"]:.2f}, '
+        f'vs w0wa {ev7["Levity_vs_w0wa_uniform"]:+.2f}+/-{ev7["Levity_vs_w0wa_uniform_se"]:.2f}, '
+        f'AP {ev7_ap["Levity_vs_LCDM_uniform"]:+.2f}+/-{ev7_ap["Levity_vs_LCDM_uniform_se"]:.2f}).'
+    )
+
+    # v5.3 closure audit (converged extension baselines, scale-dependent sigma_CLASS, -0.5*Delta_m bias, linear-lensing refit)
+    vc53 = json.loads((RECEIPTS / 'V53_VALENCY_CLOSURE_AUDIT.json').read_text())
+    w3_c = vc53['w3_extension_baseline_convergence']
+    for jname, jdat in w3_c['converged_jobs'].items():
+        assert jdat['converged'] is True, f'W3 baseline job did not converge: {jname}'
+    w3_s = w3_c['summary']
+    w5_c = vc53['w5_scale_dependent_sigma_audit']
+    assert w5_c['max_abs_rel_sigma_m_M8_14_z0_12'] < 1e-3 and w5_c['max_rel_H_z0_10_m_rekap'] < 1e-4
+    w1_c = vc53['w1_physical_source_bias_audit']
+    assert abs(w1_c['Delta_Q6_locked'] - (-0.1948)) < 1e-3
+    w12_c = vc53['w12_linear_vs_halofit_robustness']['summary']
+    assert w12_c['dQ5_linear_refit_CL_vs_LCDM'] < -10.5
+    t3_txt = PAPER_MD.read_text()
+    t3_idx = t3_txt.find('### Table 3.')
+    t3_sec = t3_txt[t3_idx : t3_txt.find('\n### ', t3_idx + 12)]
+    for lbl, v in [
+        ('T3 conv w0wa Q8', w3_s['Q8_bao']['w0wa_fast_converged']),
+        ('T3 conv LCDM Q8_ap', w3_s['Q8_ap']['LCDM_fast_converged']),
+        ('T3 conv w0wa Q8_ap', w3_s['Q8_ap']['w0wa_fast_converged']),
+        ('T3 conv dQ8_ap', w3_s['Q8_ap']['dQ_CL_vs_LCDM']),
+    ]:
+        s_v = format(abs(v), '.2f')
+        assert s_v in t3_sec, f'Table 3 drift vs V53_VALENCY_CLOSURE_AUDIT in {lbl}: expected {s_v}'
+    print(
+        f'  [OK] v5.3 closure audit verified (7/7 converged baselines): '
+        f'dQ8_AP={w3_s["Q8_ap"]["dQ_CL_vs_LCDM"]:+.2f}, max|dsigma_m/sigma|={w5_c["max_abs_rel_sigma_m_M8_14_z0_12"]:.5f}, '
+        f'W1 bias dQ6={w1_c["Delta_Q6_locked"]:+.3f}, linear-lensing refit dQ5={w12_c["dQ5_linear_refit_CL_vs_LCDM"]:+.2f}.'
     )
 
     # Preserved historical v4.0 & v3.x receipts intact
@@ -973,11 +1057,11 @@ def run_receipts():
     ):
         assert (RECEIPTS / fn).is_file(), f'Missing preserved historical receipt: {fn}'
     print('  [OK] Preserved historical v4.0 and v3.x receipts intact.')
-    print('=== ALL v5.2 RECEIPTS, LIVE JSONL PSIS CHECKS, MANUSCRIPT TABLES & BUNDLED HASHES VERIFIED ===')
+    print('=== ALL v5.3 RECEIPTS, LIVE JSONL PSIS CHECKS, MANUSCRIPT TABLES & BUNDLED HASHES VERIFIED ===')
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v5.2) clean-checkout verification.')
+    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v5.3) clean-checkout verification.')
     ap.add_argument('mode', choices=['quick', 'mg', 'likelihood', 'receipts'], default='quick', nargs='?')
     args, rest = ap.parse_known_args()
     if args.mode == 'quick':

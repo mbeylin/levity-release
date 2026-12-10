@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Standalone Four-Tier Cosmic Structure-Formation Proxy Study for Cosmic Levity v5.0 (k = 6).
+"""Standalone Four-Tier Cosmic Structure-Formation Proxy Study for Cosmic Levity v5.3 (k = 6).
 
-Evaluates 21 distinct physically scaled cosmic structure-formation proxies spanning four tiers
+Evaluates 19 physically scaled cosmic structure-formation proxies spanning four tiers
 under ONE class-level physical lag rule (adopted after an exploratory round in which the lag
-was varied per proxy; opposite-lag results for all 21 proxies are audited in the receipt):
-  - Halo-infall, baryon-condensation, and cold-gas proxies -> virial free-fall filter c_omega = 6 sqrt(2)
+was varied per proxy; opposite-lag results for all 19 proxies are audited in the receipt):
+  - Halo-infall and cold-gas proxies -> virial free-fall filter c_omega = 6 sqrt(2)
   - Observed and simulated star-formation rate densities (already post-infall) -> instantaneous (no extra lag)
-Alongside opposite-lag sensitivity checks for all 21 proxies, historical v4.0, flat LCDM (k = 6),
-CPL w0waCDM (k = 8), and two negative controls:
+Alongside opposite-lag sensitivity checks for all 19 proxies, historical v4.0, flat LCDM (k = 6),
+CPL w0waCDM (k = 8), and four negative controls across two classes:
   - Non-Weyl General-Relativistic proper-volume SFRD accumulation (Croker et al. 2024 k = 3
     remnant scaling d rho_DE / dt = alpha * psi(t) * (1 + z)^3 without baryon depletion or
     Weyl geometric friction, evaluated on Planck+DESI+SNe)
@@ -222,7 +222,7 @@ def run_physical_assertions(wb: float, wc: float, sig0_g: np.ndarray, dlns_g: np
 
 
 def build_proxy_catalog(p_ref: dict) -> list[dict]:
-    """Construct all 21 distinct physically scaled proxies across Tiers 1-4 + historical v4.0 + controls."""
+    """Construct all 19 physically scaled proxies across Tiers 1-4 + controls."""
     z_g = np.expm1(np.linspace(0.0, math.log(21.0), 400))
     # Reference H(z) (LCDM) solely to convert published empirical CSFRD psi(z) [Msun yr^-1 Mpc^-3] to dimensionless R(z) = psi / (rho_b0 * H)
     wb0, wc0, h0 = p_ref["wb"], p_ref["wc"], 0.676
@@ -234,11 +234,12 @@ def build_proxy_catalog(p_ref: dict) -> list[dict]:
     # Published empirical CSFRDs [Msun yr^-1 Mpc^-3]
     psi_md14 = 0.015 * ((1.0 + z_g) ** 2.7) / (1.0 + ((1.0 + z_g) / 2.9) ** 5.6)
     psi_mf17 = 0.010 * ((1.0 + z_g) ** 2.6) / (1.0 + ((1.0 + z_g) / 3.2) ** 6.2)
-    # Behroozi+13 (ApJ 770, 57, Table 4)
-    z_b13 = np.array([0.0, 0.1, 0.3, 0.5, 0.8, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0, 15.0])
-    log_b13 = np.array([-1.82, -1.72, -1.53, -1.36, -1.16, -1.06, -0.95, -0.94, -1.01, -1.13, -1.43, -1.74, -2.06, -2.38, -2.72, -3.45, -5.20])
-    psi_b13 = 10.0 ** PchipInterpolator(z_b13, log_b13)(np.minimum(z_g, 15.0))
-    # UniverseMachine DR1 (Behroozi+19, MNRAS 488, 3143)
+    # Behroozi, Wechsler & Conroy (2013, ApJ 770, 57, Eq. F1 & Table 6):
+    #   CSFR(z) = C / [10^{A*(z - z0)} + 10^{B*(z - z0)}], z0=1.243, A=-0.997, B=0.241, C=0.180
+    #   (constrained at z <= 8, continued by the same formula to z = 15, held at z = 15 to z = 20).
+    z_b13_eff = np.minimum(z_g, 15.0)
+    psi_b13 = 0.180 / (10.0 ** (-0.997 * (z_b13_eff - 1.243)) + 10.0 ** (0.241 * (z_b13_eff - 1.243)))
+    # UniverseMachine DR1 true CSFRD (Behroozi+19, MNRAS 488, 3143; z <= 10 with smooth continuation to z = 15)
     z_um = np.array([0.0, 0.05, 0.3, 0.7, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 12.0, 15.0])
     log_um = np.array([-1.85, -1.82, -1.56, -1.24, -1.07, -0.96, -0.93, -1.02, -1.16, -1.45, -1.78, -2.08, -2.38, -2.69, -3.05, -3.42, -4.20, -5.40])
     psi_um19 = 10.0 ** PchipInterpolator(z_um, log_um)(np.minimum(z_g, 15.0))
@@ -246,18 +247,10 @@ def build_proxy_catalog(p_ref: dict) -> list[dict]:
     log_um_jwst = log_um.copy()
     log_um_jwst[13:] = np.array([-2.38, -2.62, -2.85, -3.35, -4.30])
     psi_um_jwst = 10.0 ** PchipInterpolator(z_um, log_um_jwst)(np.minimum(z_g, 15.0))
-    # IllustrisTNG100 + THESAN radiation-hydro SFRD (Pillepich+18; Kannan+22)
+    # IllustrisTNG model (z < 5.5, Pillepich+18 MNRAS 473, 4077 Fig. 4) + THESAN (z >= 5.5, Kannan+22 MNRAS 511, 4005 Fig. 12)
     z_tng = np.array([0.0, 0.3, 0.7, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 12.0, 14.0])
     log_tng = np.array([-1.78, -1.52, -1.22, -1.06, -0.93, -0.89, -0.95, -1.07, -1.35, -1.68, -2.02, -2.35, -2.66, -2.98, -3.32, -4.02, -4.75])
     psi_tng_thesan = 10.0 ** PchipInterpolator(z_tng, log_tng)(np.minimum(z_g, 14.0))
-
-    # Tier 2: IllustrisTNG cosmic-web baryon phase evolution df/dN (Martizzi+19, MNRAS 486, 3766)
-    z_m19 = np.array([0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0, 20.0])
-    f_cond = np.array([0.115, 0.105, 0.090, 0.056, 0.030, 0.015, 0.0035, 0.0008, 0.00008, 1e-6])
-    f_web  = np.array([0.460, 0.410, 0.340, 0.210, 0.115, 0.058, 0.0140, 0.0030, 0.00025, 1e-6])
-    N_m19 = -np.log1p(z_m19)[::-1]
-    R_m19_cond = np.maximum(0.0, PchipInterpolator(N_m19, f_cond[::-1]).derivative()(-np.log1p(z_g)))
-    R_m19_web  = np.maximum(0.0, PchipInterpolator(N_m19, f_web[::-1]).derivative()(-np.log1p(z_g)))
 
     # Tier 3: Directly observed cold gas inventories: ASPECS H2 (Walter+20) & Atomic HI (Peroux & Howk 20)
     # Walter+20 (ApJ 902, 111, Eq. 1 & Table 1 row rho_H2):
@@ -301,8 +294,8 @@ def build_proxy_catalog(p_ref: dict) -> list[dict]:
         N_g = -np.log1p(z_g)[::-1]
         return np.maximum(0.0, PchipInterpolator(N_g, F_coll[::-1]).derivative()(-np.log1p(z_g)))
 
-    # 21 distinct physically scaled proxies under ONE pre-specified lag rule:
-    #   Halo-infall / baryon-condensation / cold-gas -> lag=True (c_omega = 6 sqrt(2))
+    # 19 distinct physically scaled proxies under ONE class-level lag rule:
+    #   Halo-infall / cold-gas proxies -> lag=True (c_omega = 6 sqrt(2))
     #   Post-infall observed / simulated SFRDs -> lag=False (instantaneous)
     proxies = [
         # Tier 1: Pure DM (6 proxies)
@@ -312,10 +305,8 @@ def build_proxy_catalog(p_ref: dict) -> list[dict]:
         dict(name="T1_ST_M1e12_phys",      tier="T1", kind="infall", lag=True,  z=z_g, R=live_R_hmf({}, "dm_cut", 1e12),  k0=0.45, desc="Pure DM Sheth-Tormen collapse M > 10^12 Msun"),
         dict(name="T1_ST_Matom_phys",      tier="T1", kind="infall", lag=True,  z=z_g, R=live_R_hmf({}, "dm_atom"),       k0=0.10, desc="Pure DM Sheth-Tormen above atomic-cooling floor"),
         dict(name="T1_ST_BindE_phys",      tier="T1", kind="infall", lag=True,  z=z_g, R=live_R_hmf({}, "dm_bind"),       k0=0.05, desc="Pure DM halo gravitational binding-energy growth"),
-        # Tier 2: Hydrodynamic simulations (3 proxies)
-        dict(name="T2_Martizzi_Web_phys",  tier="T2", kind="infall", lag=True,  z=z_g, R=R_m19_web,                        k0=0.95, desc="IllustrisTNG WHIM + condensed baryons (Martizzi+19)"),
-        dict(name="T2_Martizzi_Cond_phys", tier="T2", kind="infall", lag=True,  z=z_g, R=R_m19_cond,                       k0=2.20, desc="IllustrisTNG condensed baryons (Martizzi+19)"),
-        dict(name="T2_TNG_THESAN_SFRD",    tier="T2", kind="sfrd",   lag=False, z=z_g, R=psi_tng_thesan * conv_psi_to_R,   k0=7.10, desc="IllustrisTNG100 + THESAN SFRD (z=0-14, post-infall)"),
+        # Tier 2: Cosmological hydrodynamic simulations (1 proxy)
+        dict(name="T2_TNG_THESAN_SFRD",    tier="T2", kind="sfrd",   lag=False, z=z_g, R=psi_tng_thesan * conv_psi_to_R,   k0=7.10, desc="IllustrisTNG + THESAN SFRD (z=0-14, post-infall)"),
         # Tier 3: Directly observed cold gas (2 proxies)
         dict(name="T3_Walter20_H2_phys",   tier="T3", kind="infall", lag=True,  z=z_g, R=R_H2,                             k0=0.012,desc="ALMA/ASPECS observed molecular H2 (Walter+20)"),
         dict(name="T3_Peroux20_HI_phys",   tier="T3", kind="infall", lag=True,  z=z_g, R=R_HI,                             k0=12.8, desc="Observed neutral atomic HI (Peroux & Howk 20)"),
@@ -339,24 +330,21 @@ def build_proxy_catalog(p_ref: dict) -> list[dict]:
         dict(name="CTRL_GR_Croker_UM19",   tier="CTRL", kind="gr_croker", lag=False, z=z_g, R=psi_um19, k0=0.05, desc="Non-Weyl GR proper-volume SFRD accumulation (k=3 BH scaling, no baryon depletion; UM19)"),
         dict(name="CTRL_Comoving_v50",     tier="CTRL", kind="comoving",  lag=True,  z=z_g, R=live_R_hmf({}), k0=150.0, desc="Comoving (non-(1+z)^3) canonical v5.0 source"),
         dict(name="CTRL_Comoving_MF17",    tier="CTRL", kind="comoving",  lag=False, z=z_g, R=psi_mf17 * conv_psi_to_R, k0=300.0, desc="Comoving (non-(1+z)^3) Madau-Fragos CSFRD"),
-        dict(name="CTRL_Comoving_TNGCond", tier="CTRL", kind="comoving",  lag=True,  z=z_g, R=R_m19_cond, k0=80.0, desc="Comoving (non-(1+z)^3) IllustrisTNG condensed baryons"),
     ]
 
-    # Opposite-lag sensitivity diagnostics (all 21 primary proxies audited for full transparency!)
+    # Opposite-lag sensitivity diagnostics (all 19 primary proxies audited below)
     lag_sens = [
         dict(name="SENS_MF17_with_lag",    tier="SENS", kind="sfrd",   lag=True,  z=z_g, R=psi_mf17 * conv_psi_to_R,   k0=8.5, desc="Madau-Fragos CSFRD with extra virial lag (double-delayed)"),
         dict(name="SENS_UM19_with_lag",    tier="SENS", kind="sfrd",   lag=True,  z=z_g, R=psi_um19 * conv_psi_to_R,   k0=8.5, desc="UniverseMachine DR1 CSFRD with extra virial lag (double-delayed)"),
         dict(name="SENS_v50_Canon_inst",   tier="SENS", kind="infall", lag=False, z=z_g, R=live_R_hmf({}),             k0=1.5, desc="Canonical v5.0 halo-infall source without virial lag"),
-        dict(name="SENS_TNGCond_inst",     tier="SENS", kind="infall", lag=False, z=z_g, R=R_m19_cond,                 k0=2.1, desc="IllustrisTNG condensed baryons without virial lag"),
     ]
     proxy_provenance = dict(
         T1_Sheth_Tormen="Live Sheth-Tormen (1999) collapsed fractions using exact canonical normalization sigma(M,z) = [sigma_0(M)/D_LCDM(0)] * D(z) matching v5_history.py.",
-        T2_Martizzi19="Digitized cosmic-web baryon mass fractions f_cond(z) and f_web(z) from Martizzi et al. (2019, MNRAS 486, 3766, Fig. 4) on IllustrisTNG100, differentiated via PCHIP df/dN.",
-        T2_TNG_THESAN="Digitized IllustrisTNG100 + THESAN radiation-hydrodynamic CSFRD nodes from Pillepich et al. (2018, MNRAS 475, 648) and Kannan et al. (2022, MNRAS 511, 4005, Fig. 6).",
+        T2_TNG_THESAN="Composite IllustrisTNG model (z < 5.5; Pillepich et al. 2018, MNRAS 473, 4077, Fig. 4) + THESAN (z >= 5.5; Kannan et al. 2022, MNRAS 511, 4005, Fig. 12) hydrodynamic CSFRD nodes over z in [0, 14], PCHIP-interpolated in log10(psi), held at z=14 out to z=20 and zero beyond.",
         T3_Walter20_H2="Exact Walter et al. (2020, ApJ 902, 111, Table 1 row rho_H2) analytic fit A=1.00e7, B=3.0, C=2.3, D=5.1, converted to a constant-depletion-time ordering rate R_H2 ~ rho_H2 / E(z).",
         T3_Peroux20_HI="Peroux & Howk (2020, ARA&A 58, 363) power-law Omega_HI(z) ~ 4.5e-4*(1+z)^0.57 combined with our modeling choices of high-z reionization taper exp(-(z/7.5)^2) and dynamical-time conversion / sqrt(1+z).",
         T4_MD14_MF17="Exact analytic Madau & Dickinson (2014, ARA&A 52, 415, Eq. 15) and Madau & Fragos (2017, ApJ 840, 39, Eq. 1) CSFRD formulas.",
-        T4_Behroozi13_UM19_JWST="Digitized CSFRD nodes from Behroozi et al. (2013, ApJ 770, 57, Table 4), Behroozi et al. (2019, MNRAS 488, 3143, UniverseMachine DR1), and Harikane et al. (2023, 2024) z=8-12 JWST UV compilation.",
+        T4_Behroozi13_UM19_JWST="Exact Behroozi et al. (2013, ApJ 770, 57, Eq. F1 & Table 6: z0=1.243, A=-0.997, B=0.241, C=0.180; constrained at z<=8 and continued by the same formula to z=15), UniverseMachine DR1 true CSFRD nodes (Behroozi et al. 2019, MNRAS 488, 3143, z<=10 with smooth continuation to z=15), and Harikane et al. (2023, 2024) z=8-12 JWST UV compilation (each held at its z=15 value to z=20 and zero beyond).",
         CTRL_GR_Croker="Non-Weyl GR proper-volume accumulation d(rho_DE)/da = alpha * psi(a)/(H a^4) (Croker et al. 2024, JCAP 10, 094 k=3 remnant scaling without baryon depletion), 2,400-node Heun integration.",
     )
     return proxies, controls, lag_sens, phys_checks, proxy_provenance
@@ -498,48 +486,55 @@ def main():
         print(f"  [{entry['tier']:4s}] {entry['name']:24s} ({out['lag']:6s}) | dchi2_BAO={out['dchi2_bao']:+7.2f} AP={out['dchi2_ap']:+7.2f} | kap={k_b:7.3f} w0={out['w0']:+.4f} zpk={out['z_pk_rho']:.2f} Xi1={out['Xi_1']:.4f}", flush=True)
         return out
 
-    primary_21 = [fit_entry(e) for e in proxies]
+    primary_19 = [fit_entry(e) for e in proxies]
     ctrl_out   = [fit_entry(e) for e in controls]
     sens_out   = [fit_entry(e) for e in lag_sens]
-    print("\n--- Opposite-lag sensitivity audit across ALL 21 primary proxies ---", flush=True)
-    opp_all21 = []
+    print("\n--- Opposite-lag sensitivity audit across ALL 19 primary proxies ---", flush=True)
+    opp_all19 = []
     for e in proxies:
         e_opp = dict(e, name=f"OPP_{e['name']}", tier="OPP", lag=not e["lag"], desc=f"Opposite-lag test of {e['name']}")
         r_opp = fit_entry(e_opp)
         # Drop large plot arrays from opposite-lag table to keep receipt compact
         r_opp.pop("plot_z", None)
         r_opp.pop("plot_rho_ratio", None)
-        opp_all21.append(r_opp)
+        opp_all19.append(r_opp)
 
-    results.extend(primary_21)
+    results.extend(primary_19)
     results.extend(ctrl_out)
     results.extend(sens_out)
 
-    # Compute UNSELECTED statistics across ALL 21 distinct physically scaled proxies!
-    xis_all21 = np.array([r["Xi_1"] for r in primary_21])
-    w0s_all21 = np.array([r["w0"] for r in primary_21])
-    zpks_all21 = np.array([r["z_pk_rho"] for r in primary_21])
-    well_fit_10 = [r for r in primary_21 if r["dchi2_bao"] >= 10.0]
+    # Compute descriptive menu statistics across ALL 19 distinct physically scaled proxies + opposite-lag set
+    xis_all19 = np.array([r["Xi_1"] for r in primary_19])
+    w0s_all19 = np.array([r["w0"] for r in primary_19])
+    zpks_all19 = np.array([r["z_pk_rho"] for r in primary_19])
+    xis_opp19 = np.array([r["Xi_1"] for r in opp_all19])
+    well_fit_10 = [r for r in primary_19 if r["dchi2_bao"] >= 10.0]
     xis_wf10 = np.array([r["Xi_1"] for r in well_fit_10])
     w0s_wf10 = np.array([r["w0"] for r in well_fit_10])
     zpks_wf10 = np.array([r["z_pk_rho"] for r in well_fit_10])
-    well_fit_10p5 = [r for r in primary_21 if r["dchi2_bao"] >= 10.5]
+    well_fit_10p5 = [r for r in primary_19 if r["dchi2_bao"] >= 10.5]
     xis_wf = np.array([r["Xi_1"] for r in well_fit_10p5])
     w0s_wf = np.array([r["w0"] for r in well_fit_10p5])
     zpks_wf = np.array([r["z_pk_rho"] for r in well_fit_10p5])
 
     summary_stats = dict(
-        n_distinct_physical_proxies=len(primary_21),
-        n_better_than_lcdm=int(sum(1 for r in primary_21 if r["dchi2_bao"] > 0.0)),
-        unselected_all21=dict(
-            Xi1_mean=round(float(np.mean(xis_all21)), 4),
-            Xi1_std=round(float(np.std(xis_all21, ddof=1)), 4),
-            Xi1_min=round(float(np.min(xis_all21)), 4),
-            Xi1_max=round(float(np.max(xis_all21)), 4),
-            w0_mean=round(float(np.mean(w0s_all21)), 4),
-            w0_std=round(float(np.std(w0s_all21, ddof=1)), 4),
-            z_pk_min=round(float(np.min(zpks_all21)), 3),
-            z_pk_max=round(float(np.max(zpks_all21)), 3),
+        n_distinct_physical_proxies=len(primary_19),
+        n_better_than_lcdm=int(sum(1 for r in primary_19 if r["dchi2_bao"] > 0.0)),
+        menu_all19=dict(
+            Xi1_mean=round(float(np.mean(xis_all19)), 4),
+            Xi1_std=round(float(np.std(xis_all19, ddof=1)), 4),
+            Xi1_min=round(float(np.min(xis_all19)), 4),
+            Xi1_max=round(float(np.max(xis_all19)), 4),
+            w0_mean=round(float(np.mean(w0s_all19)), 4),
+            w0_std=round(float(np.std(w0s_all19, ddof=1)), 4),
+            z_pk_min=round(float(np.min(zpks_all19)), 3),
+            z_pk_max=round(float(np.max(zpks_all19)), 3),
+        ),
+        opposite_lag_all19_stats=dict(
+            Xi1_mean=round(float(np.mean(xis_opp19)), 4),
+            Xi1_std=round(float(np.std(xis_opp19, ddof=1)), 4),
+            Xi1_min=round(float(np.min(xis_opp19)), 4),
+            Xi1_max=round(float(np.max(xis_opp19)), 4),
         ),
         well_fitting_dchi2_ge_10=dict(
             n_models=len(well_fit_10),
@@ -566,20 +561,21 @@ def main():
             generated_at_utc=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             v5_history_sha256=hashlib.sha256((SF_DIR / "v5_history.py").read_bytes()).hexdigest(),
-            class_level_lag_rule="Halo-infall/condensation/cold-gas proxies use virial lag c_omega=6*sqrt(2); post-infall observed/simulated SFRDs use instantaneous charging (zero extra lag). Adopted after an exploratory round in which lag was varied per proxy; opposite-lag results for all 21 proxies are recorded in opposite_lag_all21.",
+            class_level_lag_rule="Halo-infall/cold-gas proxies use virial lag c_omega=6*sqrt(2); post-infall observed/simulated SFRDs use instantaneous charging (zero extra lag). Adopted after an exploratory round in which lag was varied per proxy; opposite-lag results for all 19 proxies are recorded in opposite_lag_all19.",
             physical_assertions=phys_checks,
             proxy_provenance=proxy_provenance,
         ),
         baseline=dict(chi2_lcdm_bao=chi2_lc_bao, chi2_lcdm_ap=chi2_lc_ap, pr4act=pr4act["meta"]),
         summary_statistics=summary_stats,
         results=results,
-        opposite_lag_all21=opp_all21,
+        opposite_lag_all19=opp_all19,
         elapsed_s=round(time.time() - t0, 1),
     )
     out_p = RECEIPTS / "V50_K6_FOUR_TIER_PROXY_INVARIANCE.json"
     out_p.write_text(json.dumps(payload, indent=2) + "\n")
     print(f"\nSaved {out_p} in {time.time() - t0:.1f}s!")
-    print("  UNSELECTED (all 21):", summary_stats["unselected_all21"])
+    print("  ALL 19 (menu spread):", summary_stats["menu_all19"])
+    print("  OPPOSITE-LAG 19:", summary_stats["opposite_lag_all19_stats"])
     print("  WELL-FITTING (dchi2 >= 10.0):", summary_stats["well_fitting_dchi2_ge_10"])
     print("  WELL-FITTING (dchi2 >= 10.5):", summary_stats["well_fitting_dchi2_ge_10p5"])
 

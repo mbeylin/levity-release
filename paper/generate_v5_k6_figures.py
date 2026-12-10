@@ -103,7 +103,7 @@ def save_fig(fig, stem):
 
 def make_fig1():
     """Fig 1: (a) Live v5.0 CSFRD(z) vs Madau-Fragos 2017, UniverseMachine DR1, & JWST + Eulerian bias inset;
-              (b) Dimensionless ordering rate R_HMF(z), physical source S_N(z), virial flux F_W(z), & cumulative Weyl charge."""
+              (b) Dimensionless ordering rate R_HMF(z), physical source S_N(z), virial flux F_W(z), & cumulative deposited q_tilde."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.1), constrained_layout=True)
 
     # Panel (a): Comoving CSFRD(z) = f_star0 * rho_b0 * H(z) * R_HMF(z) [Msun yr^-1 Mpc^-3]
@@ -171,7 +171,7 @@ def make_fig1():
     ax2.plot(zp, R_norm, ":", color=TEAL, lw=1.8, label=r"Accretion kernel $R_{\mathrm{HMF}}(z)$ (pk $z = 1.70$)")
     ax2.plot(zp, SN_norm, "-", color=NAVY, lw=2.1, label=r"Proper-vol. source $\Phi_W^3 S_N(z)$ (pk $z = 4.27$)")
     ax2.plot(zp, FW_norm, "--", color=ORANGE, lw=2.0, label=r"Virial-lagged flux $F_W(z)$ ($c_\omega = 6\sqrt{2}$)")
-    ax2.plot(zp, q_cum, "-.", color=CRIMSON, lw=1.9, label=r"Cumulative Weyl charge $\tilde{q}(z)/\tilde{q}(0)$")
+    ax2.plot(zp, q_cum, "-.", color=CRIMSON, lw=1.9, label=r"Cumulative deposited $\tilde{q}(z)/\tilde{q}(0)$")
     ax2.axvline(6.0, color=SLATE, ls=":", lw=1.0, alpha=0.8)
     q_frac_asc = (q_weyl / float(q_weyl[-1]))[::-1]
     z_sub_asc = z_sub[::-1]
@@ -182,8 +182,8 @@ def make_fig1():
     ax2.set_xlim(0.0, 11.5)
     ax2.set_ylim(-0.02, 1.09)
     ax2.set_xlabel(r"Redshift $z$")
-    ax2.set_ylabel(r"Normalized Rate / Cumulative Charge")
-    ax2.set_title(r"(b) Conserved-Flux Charging & Redshift Accounting")
+    ax2.set_ylabel(r"Normalized Rate / Cumulative Deposit")
+    ax2.set_title(r"(b) Unit-Gain Relaxation Flux & Redshift Accounting")
     ax2.grid(alpha=0.22)
     ax2.legend(loc="upper right", frameon=True, framealpha=0.93, fontsize=7.0)
 
@@ -393,7 +393,7 @@ def make_fig3():
 
 def make_fig4():
     """Fig 4 (Flagship 3-Panel): 4-Tier Structure-Formation Proxy Study under Class-Level Lag Rule
-    (corrected C1 PR4+ACT covariance; showing well-fitting, moderate, and failing proxies + unselected Xi(1))."""
+    (corrected C1 PR4+ACT covariance; showing well-fitting, moderate, and failing proxies + menu Xi(1) spread)."""
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.5, 4.6), gridspec_kw={"width_ratios": [1.40, 1.0, 1.04]}, constrained_layout=True)
 
     res_by_name = {r["name"]: r for r in ft["results"]}
@@ -404,11 +404,10 @@ def make_fig4():
         ("T4_Tacchella18_phys",   "T4*: Tacchella+18 (lag $6\\sqrt{2}$)",  NAVY),
         ("T4_MD14_SFRD",          "T4: Madau–Dickinson 14 (inst.)",       TEAL),
         ("T4_MF17_SFRD",          "T4: Madau–Fragos 17 (inst.)",          TEAL),
-        ("T2_Martizzi_Web_phys",  "T2: TNG WHIM+Cond. (lag)",             ORANGE),
-        ("T2_Martizzi_Cond_phys", "T2: TNG Condensed (lag)",              ORANGE),
+        ("T4_Hegde_b06_phys",     "T4*: Shallower AGN $\\beta_{\\mathrm{hi}}=0.6$", NAVY),
         ("T1_ST_M1e11_phys",      "T1: Pure DM $>10^{11}\\,M_\\odot$ (lag)", SKY),
         ("T1_ST_M1e10_phys",      "T1: Pure DM $>10^{10}\\,M_\\odot$ (lag)", SKY),
-        ("T2_TNG_THESAN_SFRD",    "T2: TNG100+THESAN SFRD (inst.)",       ORANGE),
+        ("T2_TNG_THESAN_SFRD",    "T2: TNG+THESAN SFRD (inst.)",          ORANGE),
         ("T4_UM19_JWST_SFRD",     "T4: UniverseMachine+JWST (inst.)",     TEAL),
         ("T3_Walter20_H2_phys",   "T3: ASPECS $\\mathrm{H}_2$ (Walter+20, lag)", GOLD),
         ("T3_Peroux20_HI_phys",   "T3: Péroux+20 $\\mathrm{H\\,I}$ (early)", GOLD),
@@ -469,14 +468,15 @@ def make_fig4():
     ax2.grid(alpha=0.22)
     ax2.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=6.6)
 
-    # Panel (c): UNSELECTED structural prediction Xi(1) vs w0 across ALL 21 distinct physical proxies!
-    xis_21 = np.array([float(r["Xi_1"]) for r in prim21])
-    xi_mean, xi_sd = float(np.mean(xis_21)), float(np.std(xis_21, ddof=1))
-    xi_lo21, xi_hi21 = float(np.min(xis_21)), float(np.max(xis_21))
+    # Panel (c): Descriptive menu spread of Xi(1) vs w0 across ALL 19 physical proxies!
+    prim19 = prim21
+    xis_19 = np.array([float(r["Xi_1"]) for r in prim19])
+    xi_mean, xi_sd = float(np.mean(xis_19)), float(np.std(xis_19, ddof=1))
+    xi_lo19, xi_hi19 = float(np.min(xis_19)), float(np.max(xis_19))
 
-    ax3.axhspan(xi_lo21, xi_hi21, color=TEAL, alpha=0.14, label=rf"All-21 range (${xi_lo21:.3f}\mathrm{{-}}{xi_hi21:.3f}$)")
+    ax3.axhspan(xi_lo19, xi_hi19, color=TEAL, alpha=0.14, label=rf"All-19 menu range (${xi_lo19:.3f}\mathrm{{-}}{xi_hi19:.3f}$)")
     seen_c = set()
-    for r in prim21:
+    for r in prim19:
         t = r["tier"]
         col = tier_col.get(t, SLATE)
         mk = {"T4*": "o", "T2": "s", "T4": "^", "T3": "D", "T1": "v"}[t]
@@ -489,17 +489,18 @@ def make_fig4():
             ax3.scatter([r["w0"]], [r["Xi_1"]], c=col, marker=mk, s=46, edgecolors="white", linewidths=0.5, zorder=4, label=lbl)
         else:
             ax3.scatter([r["w0"]], [r["Xi_1"]], facecolors="none", edgecolors=col, marker=mk, s=42, linewidths=1.2, zorder=3)
+    ax3.scatter([], [], facecolors="none", edgecolors=GOLD, marker="D", s=40, linewidths=1.2, label=r"T3 (cold gas)")
     ax3.scatter([], [], facecolors="none", edgecolors=SLATE, marker="o", s=38, linewidths=1.2, label=r"Open: $\Delta\chi^2<10$")
     ax3.axhline(1.0, color=CRIMSON, ls="--", lw=1.2, label=r"GR ($\Xi \equiv 1$)")
     ax3.errorbar([-0.912], [xi_mean], yerr=[[0.008], [0.008]], fmt="none", ecolor=CRIMSON, elinewidth=1.4, capsize=3.5)
     ax3.text(-0.912, xi_mean + 0.011, r"ET $\pm 0.8\%$", color=CRIMSON, fontsize=6.7, ha="left", va="bottom")
-    ax3.text(-0.844, 0.928, rf"All 21 (unselected):" + "\n" + rf"$\Xi(1) = {xi_mean:.4f} \pm {xi_sd:.4f}$",
+    ax3.text(-0.844, 0.928, rf"All-19 menu spread:" + "\n" + rf"$\Xi(1) = {xi_mean:.4f} \pm {xi_sd:.4f}$",
              ha="right", fontsize=7.1, bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=SLATE, alpha=0.92))
     ax3.set_xlim(-0.918, -0.840)
     ax3.set_ylim(0.860, 1.012)
     ax3.set_xlabel(r"Effective $w_{\mathrm{eff}}(0)$")
     ax3.set_ylabel(r"GW Distance Ratio $\Xi(1)$")
-    ax3.set_title(r"(c) Structural $\Xi(1)$ Band (All 21 Unselected)")
+    ax3.set_title(r"(c) Descriptive $\Xi(1)$ Spread (19-Proxy Menu)")
     ax3.grid(alpha=0.22)
     ax3.legend(loc="center left", bbox_to_anchor=(0.01, 0.72), frameon=True, framealpha=0.92, fontsize=6.0, ncol=2)
 
@@ -728,13 +729,13 @@ def make_fig7():
     zs = np.linspace(0.0, 3.0, 200)
     xis = np.exp(sp_lnPhi(-np.log1p(zs)) - float(sp_lnPhi(0.0)))
     xi1 = float(lr["Xi1"])
-    u21 = ft["summary_statistics"]["unselected_all21"]
-    xi_min21, xi_max21 = float(u21["Xi1_min"]), float(u21["Xi1_max"])
-    xi_lo = 1.0 - (1.0 - xis) * ((1.0 - xi_min21) / (1.0 - xi1))
-    xi_hi = 1.0 - (1.0 - xis) * ((1.0 - xi_max21) / (1.0 - xi1))
+    u19 = ft["summary_statistics"]["menu_all19"]
+    xi_min19, xi_max19 = float(u19["Xi1_min"]), float(u19["Xi1_max"])
+    xi_lo = 1.0 - (1.0 - xis) * ((1.0 - xi_min19) / (1.0 - xi1))
+    xi_hi = 1.0 - (1.0 - xis) * ((1.0 - xi_max19) / (1.0 - xi1))
 
     ax1.plot(zs, xis, "-", color=NAVY, lw=2.2, label=rf"Cosmic Levity ($\Xi(1) = {xi1:.4f}$)")
-    ax1.fill_between(zs, xi_lo, xi_hi, color=TEAL, alpha=0.22, label=rf"Unselected 21-proxy band (${xi_min21:.3f}\mathrm{{-}}{xi_max21:.3f}$)")
+    ax1.fill_between(zs, xi_lo, xi_hi, color=TEAL, alpha=0.22, label=rf"19-proxy menu spread (${xi_min19:.3f}\mathrm{{-}}{xi_max19:.3f}$)")
     ax1.axhline(1.0, color=SLATE, ls="--", lw=1.1, label=r"General Relativity ($\Xi \equiv 1$)")
     ax1.errorbar([0.96], [1.000], yerr=[[1.000 - 0.834], [1.258 - 1.000]], fmt="o", color=ORANGE,
                  capsize=3.5, ms=4.8, label=r"GWTC-4.0 icarogw dark (68% CI)")

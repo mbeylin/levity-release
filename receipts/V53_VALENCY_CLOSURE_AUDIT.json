@@ -1,0 +1,1490 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-10T19:41:45Z",
+    "script_sha256": "f8b6110444bb568e58ac1ab6bcdbf7dea268cf7df41d8c59cae34dfd362b7ad5",
+    "qb_class_scalefree_sha256": "4937392a286f686407adb9cccf29e315023daa949ba818ff445a0afef08d288c",
+    "gr_class_sha256": "a43faf7bf438459b132b2f31d5a695d0281ed3f6f1bb535cb205c870dd83bf3b"
+  },
+  "w5_scale_dependent_sigma_audit": {
+    "z_grid": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      15.0
+    ],
+    "max_abs_rel_sigma_m_M8_14_z0_12": 0.00033,
+    "max_abs_rel_sigma_cb_M8_14_z0_12": 0.00464,
+    "max_abs_scale_dep_m_M8_14_z0_12": 6e-05,
+    "max_abs_scale_dep_cb_M8_14_z0_12": 6e-05,
+    "sigma_ratio_z0_M1e10_1e12_1e14_cb": [
+      1.00456,
+      1.00455,
+      1.00452
+    ],
+    "sigma_ratio_z0_M1e10_1e12_1e14_m": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sigma_ratio_z2_M1e10_1e12_1e14_cb": [
+      1.00457,
+      1.00455,
+      1.00453
+    ],
+    "sigma_ratio_z6_M1e10_1e12_1e14_cb": [
+      1.00459,
+      1.00457,
+      1.00454
+    ],
+    "bg_ode_ref": {
+      "H0": 67.5475,
+      "w0": -0.86221,
+      "Xi1": 0.88318,
+      "R_hmf_z0": 0.098699,
+      "R_hmf_z2": 0.218499,
+      "R_hmf_z6": 0.030463
+    },
+    "bg_exact_cb_fixed_kappa": {
+      "H0": 67.9155,
+      "w0": -0.86028,
+      "Xi1": 0.88214,
+      "R_hmf_z0": 0.098671,
+      "R_hmf_z2": 0.219851,
+      "R_hmf_z6": 0.031285
+    },
+    "bg_exact_cb_reprofiled_kappa": {
+      "kappa": 1.58192,
+      "H0": 67.5475,
+      "w0": -0.86201,
+      "Xi1": 0.88331,
+      "R_hmf_z0": 0.098626,
+      "R_hmf_z2": 0.219886,
+      "R_hmf_z6": 0.031285
+    },
+    "bg_exact_m_fixed_kappa": {
+      "H0": 67.5406,
+      "w0": -0.86224,
+      "Xi1": 0.88319,
+      "R_hmf_z0": 0.098698,
+      "R_hmf_z2": 0.218498,
+      "R_hmf_z6": 0.03045
+    },
+    "bg_exact_m_reprofiled_kappa": {
+      "kappa": 1.61342,
+      "H0": 67.5475,
+      "w0": -0.86221,
+      "Xi1": 0.88317,
+      "R_hmf_z0": 0.098699,
+      "R_hmf_z2": 0.218498,
+      "R_hmf_z6": 0.03045
+    },
+    "max_rel_R_hmf_cb_z0_6": 0.02697,
+    "max_rel_H_z0_10_cb_fixed": 0.00545,
+    "max_rel_H_z0_10_cb_rekap": 0.00022,
+    "max_rel_H_z0_10_m_fixed": 0.0001,
+    "max_rel_H_z0_10_m_rekap": 1e-05,
+    "elapsed_s": 486.7
+  },
+  "w1_physical_source_bias_audit": {
+    "elapsed_s": 474.7,
+    "baseline_Q6_locked": 12674.2253,
+    "corrected_minus_half_Dm_Q6_locked": 12674.0305,
+    "Delta_Q6_locked": -0.1948,
+    "Delta_Q_cmb": -0.1943,
+    "block_diffs_corr_minus_base": {
+      "CamSpec_PR4": -0.0007,
+      "lowTT": -0.1927,
+      "lowEE": -0.0009,
+      "ThreeXTwoACTPlanck": -0.0006,
+      "DESI": 0.0,
+      "SN": 0.0
+    },
+    "S8_base": 0.8285,
+    "S8_corr": 0.8285,
+    "mg_z0_base": {
+      "k=0.001": {
+        "mu": 0.678248,
+        "Sigma": 0.981329,
+        "eta": 1.898216
+      },
+      "k=0.01": {
+        "mu": 1.000088,
+        "Sigma": 1.00076,
+        "eta": 1.001344
+      },
+      "k=0.1": {
+        "mu": 1.000012,
+        "Sigma": 1.000018,
+        "eta": 1.000013
+      }
+    },
+    "mg_z0_corr": {
+      "k=0.001": {
+        "mu": 0.729196,
+        "Sigma": 0.983338,
+        "eta": 1.699678
+      },
+      "k=0.01": {
+        "mu": 1.000088,
+        "Sigma": 1.00076,
+        "eta": 1.001344
+      },
+      "k=0.1": {
+        "mu": 1.000012,
+        "Sigma": 1.000018,
+        "eta": 1.000013
+      }
+    }
+  },
+  "w12_linear_vs_halofit_robustness": {
+    "elapsed_s": 4340.0,
+    "fixed_5block_halofit": {
+      "CL": {
+        "Q5": 12601.6725,
+        "blocks": {
+          "CamSpec_PR4": 10542.2702,
+          "lowTT": 24.787,
+          "lowEE": 395.6631,
+          "DESI": 9.1941,
+          "SN": 1629.7581
+        },
+        "H0": 67.548,
+        "rd_Mpc": 147.4664,
+        "pars": {
+          "wb": 0.022207637589237716,
+          "wc": 0.11934174159143998,
+          "logA": 3.0371214362479337,
+          "ns": 0.9629925994373412,
+          "tau": 0.05192940983352775,
+          "kappa": 1.6128281903577761
+        }
+      },
+      "LCDM": {
+        "Q5": 12613.981,
+        "blocks": {
+          "CamSpec_PR4": 10545.9401,
+          "lowTT": 23.0197,
+          "lowEE": 397.2355,
+          "DESI": 13.2342,
+          "SN": 1634.5515
+        },
+        "H0": 68.098,
+        "rd_Mpc": 147.7383,
+        "pars": {
+          "wb": 0.02230624955037642,
+          "wc": 0.11791388177553981,
+          "logA": 3.0527312794509376,
+          "ns": 0.9668348968619153,
+          "tau": 0.05967388423851751,
+          "h": 0.6809773691949473
+        }
+      },
+      "w0wa": {
+        "Q5": 12601.1234,
+        "blocks": {
+          "CamSpec_PR4": 10542.9228,
+          "lowTT": 23.3372,
+          "lowEE": 395.9714,
+          "DESI": 9.325,
+          "SN": 1629.567
+        },
+        "H0": 67.294,
+        "rd_Mpc": 147.5322,
+        "pars": {
+          "wb": 0.022248117326492865,
+          "wc": 0.11892608834981583,
+          "logA": 3.042597401453284,
+          "ns": 0.964123675138646,
+          "tau": 0.05449992857120543,
+          "h": 0.6729436843721728,
+          "w0": -0.8116707642126344,
+          "wa": -0.6742756020616858
+        }
+      }
+    },
+    "fixed_5block_linear_lensing": {
+      "CL": {
+        "Q5": 12602.3468,
+        "blocks": {
+          "CamSpec_PR4": 10542.9733,
+          "lowTT": 24.7582,
+          "lowEE": 395.6631,
+          "DESI": 9.1941,
+          "SN": 1629.7581
+        },
+        "H0": 67.548,
+        "rd_Mpc": 147.4664,
+        "pars": {
+          "wb": 0.022207637589237716,
+          "wc": 0.11934174159143998,
+          "logA": 3.0371214362479337,
+          "ns": 0.9629925994373412,
+          "tau": 0.05192940983352775,
+          "kappa": 1.6128281903577761
+        }
+      },
+      "LCDM": {
+        "Q5": 12615.0589,
+        "blocks": {
+          "CamSpec_PR4": 10547.0272,
+          "lowTT": 22.9949,
+          "lowEE": 397.2511,
+          "DESI": 13.2342,
+          "SN": 1634.5515
+        },
+        "H0": 68.098,
+        "rd_Mpc": 147.7383,
+        "pars": {
+          "wb": 0.02230624955037642,
+          "wc": 0.11791388177553981,
+          "logA": 3.0527312794509376,
+          "ns": 0.9668348968619153,
+          "tau": 0.05967388423851751,
+          "h": 0.6809773691949473
+        }
+      },
+      "w0wa": {
+        "Q5": 12601.9192,
+        "blocks": {
+          "CamSpec_PR4": 10543.7485,
+          "lowTT": 23.3144,
+          "lowEE": 395.9643,
+          "DESI": 9.325,
+          "SN": 1629.567
+        },
+        "H0": 67.294,
+        "rd_Mpc": 147.5322,
+        "pars": {
+          "wb": 0.022248117326492865,
+          "wc": 0.11892608834981583,
+          "logA": 3.042597401453284,
+          "ns": 0.964123675138646,
+          "tau": 0.05449992857120543,
+          "h": 0.6729436843721728,
+          "w0": -0.8116707642126344,
+          "wa": -0.6742756020616858
+        }
+      }
+    },
+    "refit_5block_linear_lensing": {
+      "CL": {
+        "converged": true,
+        "rounds": [
+          {
+            "round": 1,
+            "method": "COBYQA",
+            "init_radius": 0.35,
+            "nfev": 40,
+            "nit": 19,
+            "success": false,
+            "message": "The maximum number of function evaluations has been exceeded",
+            "best_val": 12602.095,
+            "gain": 0.2518
+          },
+          {
+            "round": 2,
+            "method": "COBYQA",
+            "init_radius": 0.18,
+            "nfev": 28,
+            "nit": 14,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12602.0792,
+            "gain": 0.0158
+          }
+        ],
+        "best": {
+          "Q5": 12602.0792,
+          "blocks": {
+            "CamSpec_PR4": 10542.554,
+            "lowTT": 24.8349,
+            "lowEE": 395.7494,
+            "DESI": 9.1645,
+            "SN": 1629.7764
+          },
+          "H0": 67.499,
+          "rd_Mpc": 147.4658,
+          "pars": {
+            "wb": 0.022181614715488324,
+            "wc": 0.11945357229486912,
+            "logA": 3.036690022094167,
+            "ns": 0.9626436877628217,
+            "tau": 0.05272720748628831,
+            "kappa": 1.6076033391374462
+          }
+        }
+      },
+      "LCDM": {
+        "converged": true,
+        "rounds": [
+          {
+            "round": 1,
+            "method": "COBYQA",
+            "init_radius": 0.35,
+            "nfev": 40,
+            "nit": 21,
+            "success": false,
+            "message": "The maximum number of function evaluations has been exceeded",
+            "best_val": 12613.3431,
+            "gain": 1.7158
+          },
+          {
+            "round": 2,
+            "method": "COBYQA",
+            "init_radius": 0.18,
+            "nfev": 31,
+            "nit": 16,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12613.3063,
+            "gain": 0.0368
+          },
+          {
+            "round": 3,
+            "method": "COBYQA",
+            "init_radius": 0.18,
+            "nfev": 26,
+            "nit": 12,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12613.3063,
+            "gain": 0.0
+          }
+        ],
+        "best": {
+          "Q5": 12613.3063,
+          "blocks": {
+            "CamSpec_PR4": 10546.9324,
+            "lowTT": 22.9045,
+            "lowEE": 395.8612,
+            "DESI": 13.0162,
+            "SN": 1634.592
+          },
+          "H0": 68.098,
+          "rd_Mpc": 147.7817,
+          "pars": {
+            "wb": 0.022278423122611603,
+            "wc": 0.11786595055243036,
+            "logA": 3.035955600355547,
+            "ns": 0.9660007364395508,
+            "tau": 0.05399819691685852,
+            "h": 0.6809818740364915
+          }
+        }
+      },
+      "w0wa": {
+        "converged": false,
+        "rounds": [
+          {
+            "round": 1,
+            "method": "COBYQA",
+            "init_radius": 0.35,
+            "nfev": 55,
+            "nit": 27,
+            "success": false,
+            "message": "The maximum number of function evaluations has been exceeded",
+            "best_val": 12601.4156,
+            "gain": 0.5036
+          },
+          {
+            "round": 2,
+            "method": "COBYQA",
+            "init_radius": 0.18,
+            "nfev": 37,
+            "nit": 16,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12601.3935,
+            "gain": 0.0221
+          },
+          {
+            "round": 3,
+            "method": "COBYQA",
+            "init_radius": 0.18,
+            "nfev": 55,
+            "nit": 28,
+            "success": false,
+            "message": "The maximum number of function evaluations has been exceeded",
+            "best_val": 12601.3465,
+            "gain": 0.047
+          }
+        ],
+        "best": {
+          "Q5": 12601.3465,
+          "blocks": {
+            "CamSpec_PR4": 10543.5415,
+            "lowTT": 23.2492,
+            "lowEE": 395.6706,
+            "DESI": 9.3319,
+            "SN": 1629.5533
+          },
+          "H0": 67.281,
+          "rd_Mpc": 147.532,
+          "pars": {
+            "wb": 0.022238435246765574,
+            "wc": 0.11896682511245878,
+            "logA": 3.034695756089417,
+            "ns": 0.9638897554197595,
+            "tau": 0.05229703601281012,
+            "h": 0.6728139818171773,
+            "w0": -0.8145295094552657,
+            "wa": -0.6636934302887023
+          }
+        }
+      }
+    },
+    "summary": {
+      "dQ5_halofit_fixed_CL_vs_LCDM": -12.3085,
+      "dQ5_linear_fixed_CL_vs_LCDM": -12.7121,
+      "dQ5_linear_refit_CL_vs_LCDM": -11.2271,
+      "dQ5_linear_refit_CL_vs_w0wa": 0.7327,
+      "shift_fixed_linear_minus_halofit_CL_vs_LCDM": -0.4036,
+      "shift_refit_linear_minus_halofit_CL_vs_LCDM": 1.0814
+    }
+  },
+  "w3_extension_baseline_convergence": {
+    "elapsed_s": 11139.9,
+    "converged_jobs": {
+      "OPT_LCDM_AP": {
+        "id": "OPT_LCDM_AP",
+        "type": "opt_full",
+        "model": "LCDM",
+        "target_key": "Q6_ap",
+        "bg_kw": {},
+        "optimizer": "COBYQA",
+        "converged": true,
+        "rounds": [
+          {
+            "round": 1,
+            "method": "COBYQA",
+            "init_radius": 0.35,
+            "nfev": 32,
+            "nit": 15,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12688.202,
+            "gain": 0.0014
+          },
+          {
+            "round": 2,
+            "method": "COBYQA",
+            "init_radius": 0.15,
+            "nfev": 27,
+            "nit": 13,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12688.2004,
+            "gain": 0.0016
+          }
+        ],
+        "start_u_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "init_target": 12688.2034,
+        "best_target": 12688.2004,
+        "total_nfev": 59,
+        "aligned": null,
+        "fast": {
+          "Q6_bao": 12686.7569,
+          "Q6_ap": 12688.2004,
+          "Q8_bao": 12691.6979,
+          "Q8_ap": 12693.1415,
+          "Q6_pp": 12457.5817,
+          "Q6_u3": 11080.2635,
+          "Q5_nosn": 11052.3682,
+          "Q_cmb": 10965.8216,
+          "chi2_desi_bao": 13.8083,
+          "chi2_desi_ap": 15.2518,
+          "chi2_pp": 1405.2134,
+          "chi2_u3": 27.8953,
+          "chi2_des_y6": 4.9398,
+          "chi2_kids": 0.0013,
+          "blocks": {
+            "CamSpec_PR4": 10545.6368,
+            "lowTT": 23.1073,
+            "lowEE": 397.0775,
+            "ThreeXTwoACTPlanck": 72.7383,
+            "DESI": 13.8083,
+            "SN": 1634.3886
+          },
+          "H0": 68.049,
+          "rd_Mpc": 147.7108,
+          "S8": 0.8157,
+          "sigma8": 0.8097,
+          "DM_233": 38.9959,
+          "DH_233": 8.6299,
+          "AP_233": 4.5187,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022302827819869,
+            "wc": 0.1180307480211223,
+            "logA": 3.0518960606764494,
+            "ns": 0.9663398168334264,
+            "tau": 0.059123419935282466,
+            "h": 0.680486349588644
+          }
+        },
+        "elapsed": 3767.9,
+        "locked": {
+          "Q6_bao": 12686.7372,
+          "Q6_ap": 12688.1807,
+          "Q8_bao": 12691.683,
+          "Q8_ap": 12693.1266,
+          "Q6_pp": 12457.562,
+          "Q6_u3": 11080.2438,
+          "Q5_nosn": 11052.3486,
+          "Q_cmb": 10965.8156,
+          "chi2_desi_bao": 13.8083,
+          "chi2_desi_ap": 15.2519,
+          "chi2_pp": 1405.2134,
+          "chi2_u3": 27.8952,
+          "chi2_des_y6": 4.9445,
+          "chi2_kids": 0.0014,
+          "blocks": {
+            "CamSpec_PR4": 10545.5825,
+            "lowTT": 23.079,
+            "lowEE": 397.1541,
+            "ThreeXTwoACTPlanck": 72.7247,
+            "DESI": 13.8083,
+            "SN": 1634.3886
+          },
+          "H0": 68.049,
+          "rd_Mpc": 147.7108,
+          "S8": 0.8157,
+          "sigma8": 0.8097,
+          "DM_233": 38.9959,
+          "DH_233": 8.6299,
+          "AP_233": 4.5187,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022302827819869,
+            "wc": 0.1180307480211223,
+            "logA": 3.0518960606764494,
+            "ns": 0.9663398168334264,
+            "tau": 0.059123419935282466,
+            "h": 0.680486349588644
+          }
+        }
+      },
+      "OPT_LCDM_Q8_AP": {
+        "id": "OPT_LCDM_Q8_AP",
+        "type": "opt_full",
+        "model": "LCDM",
+        "target_key": "Q8_ap",
+        "bg_kw": {},
+        "optimizer": "COBYQA",
+        "converged": true,
+        "rounds": [
+          {
+            "round": 1,
+            "method": "COBYQA",
+            "init_radius": 0.35,
+            "nfev": 32,
+            "nit": 15,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12692.0311,
+            "gain": 0.019
+          },
+          {
+            "round": 2,
+            "method": "COBYQA",
+            "init_radius": 0.15,
+            "nfev": 26,
+            "nit": 12,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12692.0311,
+            "gain": 0.0
+          }
+        ],
+        "start_u_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "init_target": 12692.0501,
+        "best_target": 12692.0311,
+        "total_nfev": 58,
+        "aligned": null,
+        "fast": {
+          "Q6_bao": 12687.3239,
+          "Q6_ap": 12689.0764,
+          "Q8_bao": 12690.2787,
+          "Q8_ap": 12692.0311,
+          "Q6_pp": 12458.0175,
+          "Q6_u3": 11080.6665,
+          "Q5_nosn": 11052.4406,
+          "Q_cmb": 10966.4902,
+          "chi2_desi_bao": 12.3199,
+          "chi2_desi_ap": 14.0724,
+          "chi2_pp": 1405.5769,
+          "chi2_u3": 28.2259,
+          "chi2_des_y6": 2.8595,
+          "chi2_kids": 0.0952,
+          "blocks": {
+            "CamSpec_PR4": 10547.4589,
+            "lowTT": 22.8516,
+            "lowEE": 396.1796,
+            "ThreeXTwoACTPlanck": 73.6305,
+            "DESI": 12.3199,
+            "SN": 1634.8833
+          },
+          "H0": 68.199,
+          "rd_Mpc": 147.7725,
+          "S8": 0.8093,
+          "sigma8": 0.806,
+          "DM_233": 38.9647,
+          "DH_233": 8.6336,
+          "AP_233": 4.5131,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022330053173507378,
+            "wc": 0.11768582010985185,
+            "logA": 3.0455103572058326,
+            "ns": 0.9670723551597588,
+            "tau": 0.055975725990909844,
+            "h": 0.6819867523721707
+          }
+        },
+        "elapsed": 3739.7,
+        "locked": {
+          "Q6_bao": 12687.3236,
+          "Q6_ap": 12689.0761,
+          "Q8_bao": 12690.2814,
+          "Q8_ap": 12692.0339,
+          "Q6_pp": 12458.0172,
+          "Q6_u3": 11080.6662,
+          "Q5_nosn": 11052.4403,
+          "Q_cmb": 10966.5161,
+          "chi2_desi_bao": 12.3199,
+          "chi2_desi_ap": 14.0724,
+          "chi2_pp": 1405.5769,
+          "chi2_u3": 28.2258,
+          "chi2_des_y6": 2.863,
+          "chi2_kids": 0.0948,
+          "blocks": {
+            "CamSpec_PR4": 10547.4042,
+            "lowTT": 22.8285,
+            "lowEE": 396.2834,
+            "ThreeXTwoACTPlanck": 73.6043,
+            "DESI": 12.3199,
+            "SN": 1634.8833
+          },
+          "H0": 68.199,
+          "rd_Mpc": 147.7725,
+          "S8": 0.8093,
+          "sigma8": 0.8061,
+          "DM_233": 38.9647,
+          "DH_233": 8.6336,
+          "AP_233": 4.5131,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022330053173507378,
+            "wc": 0.11768582010985185,
+            "logA": 3.0455103572058326,
+            "ns": 0.9670723551597588,
+            "tau": 0.055975725990909844,
+            "h": 0.6819867523721707
+          }
+        }
+      },
+      "OPT_w0wa_AP": {
+        "id": "OPT_w0wa_AP",
+        "type": "opt_full",
+        "model": "w0wa",
+        "target_key": "Q6_ap",
+        "bg_kw": {},
+        "optimizer": "COBYQA",
+        "converged": true,
+        "rounds": [
+          {
+            "round": 1,
+            "method": "COBYQA",
+            "init_radius": 0.4,
+            "nfev": 36,
+            "nit": 15,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12676.7142,
+            "gain": 0.0
+          },
+          {
+            "round": 2,
+            "method": "COBYQA",
+            "init_radius": 0.15,
+            "nfev": 33,
+            "nit": 15,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12676.7093,
+            "gain": 0.0049
+          }
+        ],
+        "start_u_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "init_target": 12676.7142,
+        "best_target": 12676.7093,
+        "total_nfev": 69,
+        "aligned": null,
+        "fast": {
+          "Q6_bao": 12673.551,
+          "Q6_ap": 12676.7093,
+          "Q8_bao": 12684.0572,
+          "Q8_ap": 12687.2155,
+          "Q6_pp": 12447.6488,
+          "Q6_u3": 11066.7177,
+          "Q5_nosn": 11044.061,
+          "Q_cmb": 10962.1652,
+          "chi2_desi_bao": 9.4889,
+          "chi2_desi_ap": 12.6471,
+          "chi2_pp": 1403.5878,
+          "chi2_u3": 22.6567,
+          "chi2_des_y6": 10.0787,
+          "chi2_kids": 0.4275,
+          "blocks": {
+            "CamSpec_PR4": 10542.7904,
+            "lowTT": 23.4158,
+            "lowEE": 395.959,
+            "ThreeXTwoACTPlanck": 72.4069,
+            "DESI": 9.4889,
+            "SN": 1629.49
+          },
+          "H0": 67.269,
+          "rd_Mpc": 147.5114,
+          "S8": 0.8271,
+          "sigma8": 0.809,
+          "DM_233": 38.9893,
+          "DH_233": 8.6874,
+          "AP_233": 4.488,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022244959734306693,
+            "wc": 0.1190173217189972,
+            "logA": 3.042323976714749,
+            "ns": 0.9637668860646034,
+            "tau": 0.05440070494553272,
+            "h": 0.6726923724532271,
+            "w0": -0.8278166633233547,
+            "wa": -0.6117241162283533
+          }
+        },
+        "elapsed": 4274.6,
+        "locked": {
+          "Q6_bao": 12673.5548,
+          "Q6_ap": 12676.713,
+          "Q8_bao": 12684.0543,
+          "Q8_ap": 12687.2125,
+          "Q6_pp": 12447.6525,
+          "Q6_u3": 11066.7215,
+          "Q5_nosn": 11044.0648,
+          "Q_cmb": 10962.1807,
+          "chi2_desi_bao": 9.4889,
+          "chi2_desi_ap": 12.6471,
+          "chi2_pp": 1403.5878,
+          "chi2_u3": 22.6567,
+          "chi2_des_y6": 10.0727,
+          "chi2_kids": 0.4267,
+          "blocks": {
+            "CamSpec_PR4": 10542.7406,
+            "lowTT": 23.3927,
+            "lowEE": 396.0474,
+            "ThreeXTwoACTPlanck": 72.3951,
+            "DESI": 9.4889,
+            "SN": 1629.4901
+          },
+          "H0": 67.269,
+          "rd_Mpc": 147.5114,
+          "S8": 0.8271,
+          "sigma8": 0.809,
+          "DM_233": 38.9893,
+          "DH_233": 8.6874,
+          "AP_233": 4.488,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022244959734306693,
+            "wc": 0.1190173217189972,
+            "logA": 3.042323976714749,
+            "ns": 0.9637668860646034,
+            "tau": 0.05440070494553272,
+            "h": 0.6726923724532271,
+            "w0": -0.8278166633233547,
+            "wa": -0.6117241162283533
+          }
+        }
+      },
+      "OPT_w0wa_Q8": {
+        "id": "OPT_w0wa_Q8",
+        "type": "opt_full",
+        "model": "w0wa",
+        "target_key": "Q8_bao",
+        "bg_kw": {},
+        "optimizer": "COBYQA",
+        "converged": true,
+        "rounds": [
+          {
+            "round": 1,
+            "method": "COBYQA",
+            "init_radius": 0.45,
+            "nfev": 49,
+            "nit": 23,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12680.4781,
+            "gain": 0.0092
+          },
+          {
+            "round": 2,
+            "method": "COBYQA",
+            "init_radius": 0.158,
+            "nfev": 37,
+            "nit": 12,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12680.4628,
+            "gain": 0.0153
+          }
+        ],
+        "start_u_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "init_target": 12680.4873,
+        "best_target": 12680.4628,
+        "total_nfev": 86,
+        "aligned": null,
+        "fast": {
+          "Q6_bao": 12675.412,
+          "Q6_ap": 12679.1884,
+          "Q8_bao": 12680.4628,
+          "Q8_ap": 12684.2393,
+          "Q6_pp": 12449.0291,
+          "Q6_u3": 11069.4166,
+          "Q5_nosn": 11046.0206,
+          "Q_cmb": 10963.3861,
+          "chi2_desi_bao": 9.3942,
+          "chi2_desi_ap": 13.1707,
+          "chi2_pp": 1403.0084,
+          "chi2_u3": 23.3959,
+          "chi2_des_y6": 5.0482,
+          "chi2_kids": 0.0027,
+          "blocks": {
+            "CamSpec_PR4": 10544.8061,
+            "lowTT": 22.991,
+            "lowEE": 395.589,
+            "ThreeXTwoACTPlanck": 73.2404,
+            "DESI": 9.3942,
+            "SN": 1629.3913
+          },
+          "H0": 67.632,
+          "rd_Mpc": 147.6666,
+          "S8": 0.816,
+          "sigma8": 0.8043,
+          "DM_233": 38.9329,
+          "DH_233": 8.6892,
+          "AP_233": 4.4806,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022272942608320374,
+            "wc": 0.11831765636611778,
+            "logA": 3.0344559367371273,
+            "ns": 0.9652290312593333,
+            "tau": 0.050723066547186293,
+            "h": 0.6763189319413456,
+            "w0": -0.8474344704384897,
+            "wa": -0.545591161885515
+          }
+        },
+        "elapsed": 4940.0,
+        "locked": {
+          "Q6_bao": 12675.4116,
+          "Q6_ap": 12679.1881,
+          "Q8_bao": 12680.4591,
+          "Q8_ap": 12684.2355,
+          "Q6_pp": 12449.0287,
+          "Q6_u3": 11069.4162,
+          "Q5_nosn": 11046.0203,
+          "Q_cmb": 10963.4056,
+          "chi2_desi_bao": 9.3941,
+          "chi2_desi_ap": 13.1706,
+          "chi2_pp": 1403.0084,
+          "chi2_u3": 23.3959,
+          "chi2_des_y6": 5.0448,
+          "chi2_kids": 0.0027,
+          "blocks": {
+            "CamSpec_PR4": 10544.7466,
+            "lowTT": 22.9627,
+            "lowEE": 395.6963,
+            "ThreeXTwoACTPlanck": 73.2205,
+            "DESI": 9.3941,
+            "SN": 1629.3913
+          },
+          "H0": 67.632,
+          "rd_Mpc": 147.6666,
+          "S8": 0.816,
+          "sigma8": 0.8043,
+          "DM_233": 38.9329,
+          "DH_233": 8.6892,
+          "AP_233": 4.4806,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022272942608320374,
+            "wc": 0.11831765636611778,
+            "logA": 3.0344559367371273,
+            "ns": 0.9652290312593333,
+            "tau": 0.050723066547186293,
+            "h": 0.6763189319413456,
+            "w0": -0.8474344704384897,
+            "wa": -0.545591161885515
+          }
+        }
+      },
+      "OPT_w0wa_Q8_AP": {
+        "id": "OPT_w0wa_Q8_AP",
+        "type": "opt_full",
+        "model": "w0wa",
+        "target_key": "Q8_ap",
+        "bg_kw": {},
+        "optimizer": "COBYQA",
+        "converged": true,
+        "rounds": [
+          {
+            "round": 1,
+            "method": "COBYQA",
+            "init_radius": 0.4,
+            "nfev": 49,
+            "nit": 23,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12683.9577,
+            "gain": 0.0524
+          },
+          {
+            "round": 2,
+            "method": "COBYQA",
+            "init_radius": 0.15,
+            "nfev": 38,
+            "nit": 17,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12683.9292,
+            "gain": 0.0285
+          },
+          {
+            "round": 3,
+            "method": "COBYQA",
+            "init_radius": 0.18,
+            "nfev": 35,
+            "nit": 15,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12683.9201,
+            "gain": 0.0091
+          }
+        ],
+        "start_u_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "init_target": 12684.0101,
+        "best_target": 12683.9201,
+        "total_nfev": 121,
+        "aligned": null,
+        "fast": {
+          "Q6_bao": 12675.4423,
+          "Q6_ap": 12678.7695,
+          "Q8_bao": 12680.5929,
+          "Q8_ap": 12683.9201,
+          "Q6_pp": 12448.8172,
+          "Q6_u3": 11069.4265,
+          "Q5_nosn": 11045.9663,
+          "Q_cmb": 10963.6121,
+          "chi2_desi_bao": 9.1839,
+          "chi2_desi_ap": 12.5111,
+          "chi2_pp": 1402.8509,
+          "chi2_u3": 23.4602,
+          "chi2_des_y6": 5.1463,
+          "chi2_kids": 0.0044,
+          "blocks": {
+            "CamSpec_PR4": 10544.9662,
+            "lowTT": 23.0367,
+            "lowEE": 395.6092,
+            "ThreeXTwoACTPlanck": 73.1703,
+            "DESI": 9.1839,
+            "SN": 1629.476
+          },
+          "H0": 67.533,
+          "rd_Mpc": 147.6613,
+          "S8": 0.8162,
+          "sigma8": 0.8034,
+          "DM_233": 38.9434,
+          "DH_233": 8.68,
+          "AP_233": 4.4866,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022283003730035368,
+            "wc": 0.11829578613058327,
+            "logA": 3.0360715242294463,
+            "ns": 0.9652106971480322,
+            "tau": 0.0514067423018006,
+            "h": 0.6753267194176279,
+            "w0": -0.8611087954312179,
+            "wa": -0.4766714865733303
+          }
+        },
+        "elapsed": 6215.9,
+        "locked": {
+          "Q6_bao": 12675.4042,
+          "Q6_ap": 12678.7314,
+          "Q8_bao": 12680.5513,
+          "Q8_ap": 12683.8784,
+          "Q6_pp": 12448.7791,
+          "Q6_u3": 11069.3884,
+          "Q5_nosn": 11045.9282,
+          "Q_cmb": 10963.5942,
+          "chi2_desi_bao": 9.1839,
+          "chi2_desi_ap": 12.5111,
+          "chi2_pp": 1402.8509,
+          "chi2_u3": 23.4602,
+          "chi2_des_y6": 5.1427,
+          "chi2_kids": 0.0043,
+          "blocks": {
+            "CamSpec_PR4": 10544.8971,
+            "lowTT": 23.0084,
+            "lowEE": 395.6887,
+            "ThreeXTwoACTPlanck": 73.1501,
+            "DESI": 9.1839,
+            "SN": 1629.476
+          },
+          "H0": 67.533,
+          "rd_Mpc": 147.6613,
+          "S8": 0.8162,
+          "sigma8": 0.8034,
+          "DM_233": 38.9434,
+          "DH_233": 8.68,
+          "AP_233": 4.4866,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022283003730035368,
+            "wc": 0.11829578613058327,
+            "logA": 3.0360715242294463,
+            "ns": 0.9652106971480322,
+            "tau": 0.0514067423018006,
+            "h": 0.6753267194176279,
+            "w0": -0.8611087954312179,
+            "wa": -0.4766714865733303
+          }
+        }
+      },
+      "OPT_w0wa_Q8_MS": {
+        "id": "OPT_w0wa_Q8_MS",
+        "type": "opt_full",
+        "model": "w0wa",
+        "target_key": "Q8_bao",
+        "bg_kw": {},
+        "optimizer": "COBYQA",
+        "converged": true,
+        "rounds": [
+          {
+            "round": 1,
+            "method": "COBYQA",
+            "init_radius": 0.7,
+            "nfev": 75,
+            "nit": 36,
+            "success": false,
+            "message": "The maximum number of function evaluations has been exceeded",
+            "best_val": 12680.429,
+            "gain": 13.8648
+          },
+          {
+            "round": 2,
+            "method": "COBYQA",
+            "init_radius": 0.35,
+            "nfev": 58,
+            "nit": 26,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12680.4056,
+            "gain": 0.0234
+          },
+          {
+            "round": 3,
+            "method": "COBYQA",
+            "init_radius": 0.18,
+            "nfev": 36,
+            "nit": 16,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12680.3908,
+            "gain": 0.0148
+          }
+        ],
+        "start_u_shift": [
+          0.35,
+          -0.35,
+          0.35,
+          -0.35,
+          0.35,
+          -0.35,
+          0.35,
+          -0.35
+        ],
+        "init_target": 12694.2938,
+        "best_target": 12680.3908,
+        "total_nfev": 168,
+        "aligned": null,
+        "fast": {
+          "Q6_bao": 12675.4151,
+          "Q6_ap": 12679.2085,
+          "Q8_bao": 12680.3908,
+          "Q8_ap": 12684.1842,
+          "Q6_pp": 12449.077,
+          "Q6_u3": 11069.2817,
+          "Q5_nosn": 11046.0247,
+          "Q_cmb": 10963.572,
+          "chi2_desi_bao": 9.2334,
+          "chi2_desi_ap": 13.0268,
+          "chi2_pp": 1403.0523,
+          "chi2_u3": 23.257,
+          "chi2_des_y6": 4.974,
+          "chi2_kids": 0.0017,
+          "blocks": {
+            "CamSpec_PR4": 10544.8443,
+            "lowTT": 23.0973,
+            "lowEE": 395.6304,
+            "ThreeXTwoACTPlanck": 73.2193,
+            "DESI": 9.2334,
+            "SN": 1629.3904
+          },
+          "H0": 67.57,
+          "rd_Mpc": 147.6935,
+          "S8": 0.8158,
+          "sigma8": 0.8036,
+          "DM_233": 38.9263,
+          "DH_233": 8.6879,
+          "AP_233": 4.4805,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.02227158536577944,
+            "wc": 0.1182233459811953,
+            "logA": 3.0360981875576463,
+            "ns": 0.9648854328151324,
+            "tau": 0.051714598378005495,
+            "h": 0.675695468224155,
+            "w0": -0.8453932683494115,
+            "wa": -0.5402243833249452
+          }
+        },
+        "elapsed": 7972.1,
+        "locked": {
+          "Q6_bao": 12675.3988,
+          "Q6_ap": 12679.1922,
+          "Q8_bao": 12680.371,
+          "Q8_ap": 12684.1644,
+          "Q6_pp": 12449.0606,
+          "Q6_u3": 11069.2654,
+          "Q5_nosn": 11046.0084,
+          "Q_cmb": 10963.5772,
+          "chi2_desi_bao": 9.2334,
+          "chi2_desi_ap": 13.0268,
+          "chi2_pp": 1403.0523,
+          "chi2_u3": 23.257,
+          "chi2_des_y6": 4.9706,
+          "chi2_kids": 0.0017,
+          "blocks": {
+            "CamSpec_PR4": 10544.7674,
+            "lowTT": 23.0693,
+            "lowEE": 395.7405,
+            "ThreeXTwoACTPlanck": 73.1977,
+            "DESI": 9.2334,
+            "SN": 1629.3904
+          },
+          "H0": 67.57,
+          "rd_Mpc": 147.6935,
+          "S8": 0.8158,
+          "sigma8": 0.8036,
+          "DM_233": 38.9263,
+          "DH_233": 8.6879,
+          "AP_233": 4.4805,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.02227158536577944,
+            "wc": 0.1182233459811953,
+            "logA": 3.0360981875576463,
+            "ns": 0.9648854328151324,
+            "tau": 0.051714598378005495,
+            "h": 0.675695468224155,
+            "w0": -0.8453932683494115,
+            "wa": -0.5402243833249452
+          }
+        }
+      },
+      "OPT_LCDM_Q8_AP_MS": {
+        "id": "OPT_LCDM_Q8_AP_MS",
+        "type": "opt_full",
+        "model": "LCDM",
+        "target_key": "Q8_ap",
+        "bg_kw": {},
+        "optimizer": "COBYQA",
+        "converged": true,
+        "rounds": [
+          {
+            "round": 1,
+            "method": "COBYQA",
+            "init_radius": 0.65,
+            "nfev": 55,
+            "nit": 35,
+            "success": false,
+            "message": "The maximum number of function evaluations has been exceeded",
+            "best_val": 12692.063,
+            "gain": 2.0087
+          },
+          {
+            "round": 2,
+            "method": "COBYQA",
+            "init_radius": 0.325,
+            "nfev": 28,
+            "nit": 13,
+            "success": true,
+            "message": "The lower bound for the trust-region radius has been reached",
+            "best_val": 12692.063,
+            "gain": 0.0
+          }
+        ],
+        "start_u_shift": [
+          0.4,
+          -0.4,
+          0.4,
+          -0.4,
+          0.4,
+          -0.4
+        ],
+        "init_target": 12694.0717,
+        "best_target": 12692.063,
+        "total_nfev": 83,
+        "aligned": null,
+        "fast": {
+          "Q6_bao": 12687.2643,
+          "Q6_ap": 12689.0405,
+          "Q8_bao": 12690.2868,
+          "Q8_ap": 12692.063,
+          "Q6_pp": 12457.9475,
+          "Q6_u3": 11080.5934,
+          "Q5_nosn": 11052.3418,
+          "Q_cmb": 10966.7507,
+          "chi2_desi_bao": 12.2324,
+          "chi2_desi_ap": 14.0086,
+          "chi2_pp": 1405.6056,
+          "chi2_u3": 28.2515,
+          "chi2_des_y6": 2.9361,
+          "chi2_kids": 0.0864,
+          "blocks": {
+            "CamSpec_PR4": 10547.6006,
+            "lowTT": 22.8192,
+            "lowEE": 396.3309,
+            "ThreeXTwoACTPlanck": 73.3587,
+            "DESI": 12.2324,
+            "SN": 1634.9225
+          },
+          "H0": 68.205,
+          "rd_Mpc": 147.7862,
+          "S8": 0.8096,
+          "sigma8": 0.8065,
+          "DM_233": 38.9627,
+          "DH_233": 8.634,
+          "AP_233": 4.5127,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022327928174640608,
+            "wc": 0.1176439151024062,
+            "logA": 3.0468861551877744,
+            "ns": 0.9673083826305054,
+            "tau": 0.05656981383975245,
+            "h": 0.6820530064173941
+          }
+        },
+        "elapsed": 4766.4,
+        "locked": {
+          "Q6_bao": 12687.2708,
+          "Q6_ap": 12689.047,
+          "Q8_bao": 12690.2965,
+          "Q8_ap": 12692.0726,
+          "Q6_pp": 12457.954,
+          "Q6_u3": 11080.5999,
+          "Q5_nosn": 11052.3484,
+          "Q_cmb": 10966.7813,
+          "chi2_desi_bao": 12.2324,
+          "chi2_desi_ap": 14.0086,
+          "chi2_pp": 1405.6056,
+          "chi2_u3": 28.2515,
+          "chi2_des_y6": 2.9396,
+          "chi2_kids": 0.086,
+          "blocks": {
+            "CamSpec_PR4": 10547.5544,
+            "lowTT": 22.7977,
+            "lowEE": 396.4291,
+            "ThreeXTwoACTPlanck": 73.3347,
+            "DESI": 12.2324,
+            "SN": 1634.9224
+          },
+          "H0": 68.205,
+          "rd_Mpc": 147.7862,
+          "S8": 0.8096,
+          "sigma8": 0.8065,
+          "DM_233": 38.9627,
+          "DH_233": 8.634,
+          "AP_233": 4.5127,
+          "w0": null,
+          "Xi1": null,
+          "weyl_cons_err": null,
+          "bianchi_res": null,
+          "bg_consistency": null,
+          "pert_fallback_homog": false,
+          "pars": {
+            "wb": 0.022327928174640608,
+            "wc": 0.1176439151024062,
+            "logA": 3.0468861551877744,
+            "ns": 0.9673083826305054,
+            "tau": 0.05656981383975245,
+            "h": 0.6820530064173941
+          }
+        }
+      }
+    },
+    "summary": {
+      "Q6_ap": {
+        "CL_fast": 12678.7322,
+        "LCDM_fast_converged": 12688.2004,
+        "w0wa_fast_converged": 12676.7093,
+        "dQ_CL_vs_LCDM": -9.4682,
+        "dQ_CL_vs_w0wa": 2.0229,
+        "dBIC_CL_vs_w0wa": -16.7415,
+        "LCDM_locked": 12688.1807,
+        "w0wa_locked": 12676.713
+      },
+      "Q8_bao": {
+        "CL_fast": 12682.6602,
+        "LCDM_fast_converged": 12690.2505,
+        "w0wa_fast_converged": 12680.3908,
+        "dQ_CL_vs_LCDM": -7.5903,
+        "dQ_CL_vs_w0wa": 2.2694,
+        "dBIC_CL_vs_w0wa": -16.495,
+        "LCDM_locked": 12690.2626,
+        "w0wa_locked": 12680.4591
+      },
+      "Q8_ap": {
+        "CL_fast": 12688.1015,
+        "LCDM_fast_converged": 12692.0311,
+        "w0wa_fast_converged": 12683.9201,
+        "dQ_CL_vs_LCDM": -3.9296,
+        "dQ_CL_vs_w0wa": 4.1814,
+        "dBIC_CL_vs_w0wa": -14.583,
+        "LCDM_locked": 12692.0339,
+        "w0wa_locked": 12683.8784
+      }
+    }
+  }
+}
