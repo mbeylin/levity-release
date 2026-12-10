@@ -1,0 +1,63 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-10T02:31:23Z",
+    "script": "scripts/v51_perturbation_and_nuisance_audit.py",
+    "script_sha256": "7f5be65c84a5df76c7d197c464e75937292f6d173b65c3684c6b33f030d1d079",
+    "v50_archived_binary_sha256": "5d4cb3833989ea3a4669bfdf974f2c740e11fdd1584d3b6f932b32b6243c08d8",
+    "v51_rebuilt_binary_sha256": "4937392a286f686407adb9cccf29e315023daa949ba818ff445a0afef08d288c",
+    "note": "Audits (i) exact intrinsic spatial Laplacian D_mu D^mu X comoving term in CLASS and (ii) 9D CamSpec nuisance marginalization volume evaluated at each model's best fit."
+  },
+  "w1_intrinsic_laplacian_class_audit": {
+    "Q_cmb_v50_previous": 10962.721334,
+    "Q_cmb_v51_DmuDmu": 10962.721336,
+    "Delta_Q_cmb": 2.164237e-06,
+    "max_rel_diff_TT_l2_2500": 4.3796e-07,
+    "max_rel_diff_EE_l2_2500": 1.1281e-07
+  },
+  "w3_camspec_9d_nuisance_marginalization": {
+    "method": "Exact 9D CamSpec foreground/calibration nuisance integral at each model's best fit (Laplace Hessian + 20,000-draw IS over Chebyshev Gram matrix + Planck 2018 lowTT + SimAll lowEE with official CamSpec prior bounds)",
+    "n_draws_per_model": 20000,
+    "models": {
+      "Cosmic_Levity_k6": {
+        "Q_cmb": 10962.721336,
+        "laplace_logvol": -18.18016,
+        "is_20k_logvol": -18.19846,
+        "ess": 6284.5,
+        "frac_in_bounds": 0.9988
+      },
+      "Flat_LCDM_k6": {
+        "Q_cmb": 10966.201023,
+        "laplace_logvol": -18.05323,
+        "is_20k_logvol": -18.06174,
+        "ess": 5974.9,
+        "frac_in_bounds": 0.999
+      },
+      "Flat_w0waCDM_k8": {
+        "Q_cmb": 10962.235183,
+        "laplace_logvol": -18.12731,
+        "is_20k_logvol": -18.145,
+        "ess": 6225.0,
+        "frac_in_bounds": 0.9989
+      }
+    },
+    "delta_lnZ_nuisance_volume_shifts": {
+      "laplace": {
+        "Levity_minus_LCDM": -0.12693,
+        "w0wa_minus_LCDM": -0.07408,
+        "Levity_minus_w0wa": -0.05285
+      },
+      "is_20k": {
+        "Levity_minus_LCDM": -0.13672,
+        "w0wa_minus_LCDM": -0.08326,
+        "Levity_minus_w0wa": -0.05346
+      }
+    },
+    "implied_nuisance_marginalized_dlnZ_BAO": {
+      "Levity_vs_LCDM_uniform": 5.6041,
+      "Levity_vs_LCDM_log_uniform": 4.936,
+      "Levity_vs_w0wa_uniform": 5.3183,
+      "w0wa_vs_LCDM": 0.2857,
+      "AP_Levity_vs_LCDM_uniform": 4.1591
+    }
+  }
+}

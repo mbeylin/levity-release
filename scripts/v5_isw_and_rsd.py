@@ -209,15 +209,19 @@ def run_local_and_future(p_cl: dict) -> dict:
     dlnA0_dN = float(sp_lnA0(0.0, 1))
     ppn = v4ppn.run_v4_ppn(bg_override=(H0_kms, delta_M0, dlnA0_dN))
 
-    # 2. Far-future Radau evolution to a = 1000 (S_N = 0 for a > 1; conservative zero-charging floor)
+    # 2. Far-future Radau evolution to a = 1000 and asymptotic de Sitter free-fall freeze-out
+    #    (S_N = 0 for a > 1; consistent wm = wb + wc matter clock matching v5_history.py)
     wb, wc = float(p_cl["wb"]), float(p_cl["wc"])
     wm = wb + wc
     mass = M2_REF / 9.0
     cw = v5h.CW_VIR
-    y0_fut = [float(bg["W"][-1]), float(bg["Wp"][-1]), float(bg["q_bg"][-1]), float(bg["lnPhi_W"][-1]), float(bg["X_bg"][-1]), float(bg["V_bg"][-1])]
+    y0_fut = [
+        float(bg["W"][-1]), float(bg["Wp"][-1]), float(bg["q_bg"][-1]),
+        float(bg["lnPhi_W"][-1]), float(bg["X_bg"][-1]), float(bg["V_bg"][-1]), 0.0,
+    ]
 
     def rhs_fut(N, y):
-        W, Wp, q, lnPhi, X, V = y
+        W, Wp, q, lnPhi, X, V, _tff = y
         a = math.exp(N)
         a2 = a * a
         b = mass * W
@@ -229,15 +233,15 @@ def run_local_and_future(p_cl: dict) -> dict:
         p_de = -q - mass * 2.0 * hc * (1.0 - phi) * W / a2
         hcp = -0.5 * (hc * hc + 3.0 * a2 * p_de)
         Om = (wm / (a * a2)) / (H * H)
-        sqOm = math.sqrt(max(Om, 1e-12))
+        sqOm = math.sqrt(max(Om, 0.0))
         dX = sqOm * V
         dV = sqOm * (-(cw * cw) * X - 2.0 * cw * V)
         FW = sqOm * max(0.0, X)
         qN = math.exp(-3.0 * lnPhi) * FW + 3.0 * dM * q
         wpp = (hcp + (4.0 - 3.0 * phi) * hc * hc) * W - 0.5 * a2 * (hc * qN / mass)
-        return [Wp / hc, wpp / hc, qN, phi, dX, dV]
+        return [Wp / hc, wpp / hc, qN, phi, dX, dV, sqOm]
 
-    sol = solve_ivp(rhs_fut, (0.0, math.log(1000.0)), y0_fut, method="Radau", rtol=1e-9, atol=1e-11, max_step=0.05)
+    sol = solve_ivp(rhs_fut, (0.0, math.log(1000.0)), y0_fut, method="Radau", rtol=1e-10, atol=1e-13, max_step=0.05)
     assert sol.success
     min_1p_dM = 1e9
     for idx_t in range(len(sol.t)):
@@ -255,19 +259,50 @@ def run_local_and_future(p_cl: dict) -> dict:
     p_end = -q_end - mass * 2.0 * hc_end * (1.0 - phi_end) * W_end / (a_end ** 2)
     w_end = p_end / max(rho_end, 1e-30)
 
+    # Extend to N = 18 (a ~ 6.6e7) to compute converged asymptotic free-fall time & freeze-out fraction
+    sol_asym = solve_ivp(rhs_fut, (0.0, 18.0), y0_fut, method="Radau", rtol=1e-11, atol=1e-14)
+    assert sol_asym.success
+    q_f, lnP_f, X_f, V_f, tff_f = (float(sol_asym.y[k, -1]) for k in (2, 3, 4, 5, 6))
+    q_tilde_0 = math.exp(3.0 * float(bg["lnPhi_W"][-1])) * float(bg["q_bg"][-1])
+    in_tr_0 = (2.0 / cw) * float(bg["X_bg"][-1]) + (1.0 / (cw * cw)) * float(bg["V_bg"][-1])
+    S_tot_0 = q_tilde_0 + in_tr_0
+    q_tilde_inf = math.exp(3.0 * lnP_f) * q_f
+    in_tr_inf = (2.0 / cw) * X_f + (1.0 / (cw * cw)) * V_f
+    z0_imp_undep = (1.0 + cw * tff_f) * math.exp(-cw * tff_f)
+    # Self-consistent int Y dtau_ff spread across c_omega in [4, 24]
+    int_Y_vals = []
+    for cw_t in (4.0, 6.0, cw, 12.0, 24.0):
+        _, _, mt_t = v5h.integrate_v5_bg(p_cl, cw_wff=cw_t, locked_precision=False)
+        int_Y_vals.append(float(np.trapezoid(mt_t["S_N_W_sub"], mt_t["N_sub"])))
+    cw_spread = (max(int_Y_vals) - min(int_Y_vals)) / int_Y_vals[2]
+
     # Exact Xi(10) as well
     sp_dM = CubicSpline(bg["N"], bg["delta_M"])
     xi1 = float(math.exp(sp_dM.integrate(-math.log(2.0), 0.0)))
     xi10 = float(math.exp(sp_dM.integrate(-math.log(11.0), 0.0)))
 
     res = dict(
-        provenance=dict(generated_at_utc=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")),
+        provenance=dict(
+            generated_at_utc=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            script="scripts/v5_isw_and_rsd.py",
+            matter_clock_convention="omega_b + omega_c (matching v5_history.py; S_N = 0 for N > 0)",
+        ),
         ppn_screening=ppn,
         far_future_a1000=dict(min_1_plus_deltaM=round(min_1p_dM, 5), w_eff_a1000=round(w_end, 6), delta_M_a1000=round(-phi_end, 6)),
+        future_freefall_deposition=dict(
+            z0_deposited_fraction=round(q_tilde_0 / S_tot_0, 6),
+            z0_in_transit_fraction=round(in_tr_0 / S_tot_0, 6),
+            future_delta_tau_ff_z0_to_inf=round(tff_f, 6),
+            cw_times_future_delta_tau_ff=round(cw * tff_f, 4),
+            asymptotic_deposited_fraction_a_to_inf_no_future_source=round(q_tilde_inf / S_tot_0, 8),
+            permanent_de_sitter_freezeout_fraction_no_future_source=float(f"{in_tr_inf / S_tot_0:.5e}"),
+            z0_impulse_permanent_freezeout_fraction=round(z0_imp_undep, 5),
+            self_consistent_int_Y_rel_shift_cw_4_to_24=round(cw_spread, 5),
+        ),
         gw_propagation=dict(Xi_1=round(xi1, 5), Xi_10=round(xi10, 5), c_T_over_c=1.0, delta_M0=round(delta_M0, 5)),
     )
     (RECEIPTS / "V50_K6_LOCAL_AND_FUTURE.json").write_text(json.dumps(res, indent=2) + "\n")
-    print(f"=== v5.0 LOCAL & FUTURE === |gamma-1|_1AU={abs(ppn['bounds']['cE_0.25']['at_1AU']['gamma_PPN_minus_1_num']):.2e} | min(1+dM)={min_1p_dM:.4f} | w(1000)={w_end:.5f} | Xi(1)={xi1:.4f} | Xi(10)={xi10:.4f}")
+    print(f"=== v5.1 LOCAL & FUTURE === (A0*1AU)^2={abs(ppn['bounds']['cE_0.25']['at_1AU']['gamma_iso_minus_1_ana']):.2e} | min(1+dM)={min_1p_dM:.4f} | w(1000)={w_end:.5f} | dtau_ff={tff_f:.4f} | dep_inf={100*q_tilde_inf/S_tot_0:.3f}% | Xi(1)={xi1:.4f}")
     return res
 
 

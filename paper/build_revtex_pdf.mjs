@@ -87,6 +87,7 @@ function unicodeToLatexProse(str) {
 
 function escapeLatexText(s) {
   let out = s
+    .replace(/\\\*/g, "*")
     .replace(/\\/g, "\\textbackslash{}")
     .replace(/([%&#_{}])/g, "\\$1")
     .replace(/~/g, "\\textasciitilde{}")

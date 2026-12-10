@@ -167,14 +167,17 @@ def check_2_v5_gauge_sf14(work_dir: Path, bg, mod):
     sp_lnPhi = CubicSpline(N_bg, bg['lnPhi_W'])
     sp_X = CubicSpline(N_bg, bg['X_bg'] * (H100 ** 2))
     sp_V = CubicSpline(N_bg, bg['V_bg'] * (H100 ** 2))
+    sp_Vp = CubicSpline(N_bg, sp_V(N_bg, 1) * bg['hc'] * H100)
     sp_Y = CubicSpline(N_bg, bg['Y_bg'] * (H100 ** 2))
     sp_lnF = CubicSpline(N_bg, np.log(np.maximum(bg['F_cov'], 1e-35)))
     sp_Om = CubicSpline(N_bg, bg['Om'])
     m2_phys = M2_REF * (H100 ** 2)
+    cw_vir = 6.0 * math.sqrt(2.0)
 
     max_Dm_err = 0.0
     max_phi_err = 0.0
     max_qcomov_err = 0.0
+    max_dVp_err = 0.0
     max_cE_err = 0.0
     max_cperp_err = 0.0
     max_dY_err = 0.0
@@ -192,6 +195,9 @@ def check_2_v5_gauge_sf14(work_dir: Path, bg, mod):
         q_pp = float(sp_qp(Nv, 1)) * h
         X_bg = float(sp_X(Nv))
         X_p = float(sp_X(Nv, 1)) * h
+        V_bg = float(sp_V(Nv))
+        V_p = float(sp_V(Nv, 1)) * h
+        V_pp = float(sp_Vp(Nv, 1)) * h
         Y_bg = float(sp_Y(Nv))
         Y_p = float(sp_Y(Nv, 1)) * h
         dlnF_dN = float(sp_lnF(Nv, 1))
@@ -240,20 +246,28 @@ def check_2_v5_gauge_sf14(work_dir: Path, bg, mod):
             max_qcomov_err = max(max_qcomov_err, abs(dq_comov) / max(1e-30, abs(q_p)))
 
             dX_g = -X_p
+            dV_g = -V_p
+            dY_g = -Y_p
+            dX_comov = dX_g - (omega_c * V_bg) * (tm / k2)
+            Vbg_src = (cw_vir * cw_vir) * (Y_bg - X_bg) - 2.0 * cw_vir * V_bg
+            dVp_code = omega_c * (cw_vir * cw_vir * (dY_g - dX_g) - 2.0 * cw_vir * dV_g + 0.5 * dm * Vbg_src) - (k2 / omega_c) * dX_comov
+            dVp_proper_ex = -V_pp + h * V_p
+            max_dVp_err = max(max_dVp_err, abs(dVp_code - dVp_proper_ex) / max(1e-30, abs(dVp_proper_ex)))
             a_dRq = PhiW_m3 * omega_c * (dX_g + 0.5 * dm * X_bg - 3.0 * X_bg * dlnPhiW)
             dqp_code = -3.0 * h * phi * dq + m2_phys * mv * q_bg + a_dRq
             dqp_proper_ex = -q_pp + h * q_p
             max_dq_err = max(max_dq_err, abs(dqp_code - dqp_proper_ex) / max(1e-30, abs(dqp_proper_ex)))
 
     print(
-        f'[2/6] Pure synchronous-gauge gate (v5.0 sf_mode=14, flags=4, c_perp): PASS '
-        f'(Dm={max_Dm_err:.2e}, c_perp={max_cperp_err:.2e}, dY={max_dY_err:.2e}, dq_comov={max_qcomov_err:.2e}, dq\'={max_dq_err:.2e})'
+        f'[2/6] Pure synchronous-gauge gate (v5.1 sf_mode=14, flags=4, c_perp): PASS '
+        f'(Dm={max_Dm_err:.2e}, c_perp={max_cperp_err:.2e}, dY={max_dY_err:.2e}, dq_comov={max_qcomov_err:.2e}, dV\'={max_dVp_err:.2e}, dq\'={max_dq_err:.2e})'
     )
     assert max_Dm_err < 1e-13
     assert max_cE_err < 1e-15
     assert max_cperp_err < 1e-13
     assert max_dY_err < 1e-3
     assert max_qcomov_err < 1e-13
+    assert max_dVp_err < 5e-4
     assert max_phi_err < 1e-6
     assert max_dq_err < 1e-5
 
@@ -393,14 +407,16 @@ def check_5_v5_ppn(bg, mod):
     dlnA0_dN = float(sp_lnA0(0.0, 1))
     out = mod['v4ppn'].run_v4_ppn(bg_override=(H0_kms, delta_M0, dlnA0_dN))
     b25 = out['bounds']['cE_0.25']
-    g1au = abs(b25['at_1AU']['gamma_PPN_minus_1_num'])
+    g1au = abs(b25['at_1AU']['gamma_iso_minus_1_ana'])
+    shap = abs(b25['cassini_shapiro_frac_cassini_1AU_8p43AU'])
     llr = abs(b25['Gdot_over_GH0_LLR'])
     print(
-        f'[5/6] Live v5.0 Solar-System PPN & LLR screening (delta_M(0)={out["delta_M0"]:+.4f}): PASS '
-        f'(|gamma_PPN(1AU)-1|={g1au:.2e}, |Gdot/(G H0)|_LLR={llr:.2e})',
+        f'[5/6] Live Solar-System quasi-static patch & LLR screening (delta_M(0)={out["delta_M0"]:+.4f}): PASS '
+        f'((A0*1AU)^2={g1au:.2e}, |dy_Cassini/y_GR|={shap:.2e}, |Gdot/(G H0)|_LLR={llr:.2e})',
         flush=True,
     )
-    assert g1au < 3.5e-31
+    assert g1au < 1.0e-31
+    assert shap < 1.0e-34
     assert llr < 2.0e-36
 
 
@@ -535,10 +551,10 @@ def check_6_v5_3block_bundled(pars_v5: dict, bg, mod):
 
 def run_quick():
     t0 = time.time()
-    print('=== Cosmic Levity (Public Release v5.0): Clean-Checkout Quick Verification ===')
+    print('=== Cosmic Levity (Public Release v5.1): Clean-Checkout Quick Verification ===')
     mod = _import_numeric()
     pars_v5 = _load_v5_pars()
-    with tempfile.TemporaryDirectory(prefix='levity_v50_quick_') as td:
+    with tempfile.TemporaryDirectory(prefix='levity_v51_quick_') as td:
         td_p = Path(td)
         _, bg = check_1_v5_background(td_p, pars_v5, mod)
         check_2_v5_gauge_sf14(td_p, bg, mod)
@@ -546,7 +562,7 @@ def run_quick():
         check_4_v5_future_and_bianchi1(bg, pars_v5, mod)
         check_5_v5_ppn(bg, mod)
         check_6_v5_3block_bundled(pars_v5, bg, mod)
-    print(f'=== ALL 6 CLEAN-CHECKOUT v5.0 VERIFICATION CHECKS PASSED in {time.time() - t0:.1f}s ===')
+    print(f'=== ALL 6 CLEAN-CHECKOUT v5.1 VERIFICATION CHECKS PASSED in {time.time() - t0:.1f}s ===')
 
 
 def read_class_table(path: Path, np):
@@ -837,7 +853,7 @@ def _verify_paper_markdown_against_v5_receipts(c5: dict, sw5: dict, rob5: dict, 
 
 
 def run_receipts():
-    print('=== Cosmic Levity (Public Release v5.0): Machine-Readable Receipt & Manuscript Audit ===')
+    print('=== Cosmic Levity (Public Release v5.1): Machine-Readable Receipt & Manuscript Audit ===')
     v5_req = [
         'V50_K6_CANONICAL_CERTIFICATION.json',
         'V50_K6_SWAPS_AND_Q8.json',
@@ -850,6 +866,7 @@ def run_receipts():
         'V50_K6_ISW_CROSS_AUDIT.json',
         'V50_K6_CANONICAL_RSD.json',
         'V50_K6_LOCAL_AND_FUTURE.json',
+        'V51_PERTURBATION_AND_NUISANCE_AUDIT.json',
         'GWTC4_V2_REAL_DATA_AUDIT.json',
     ]
     for fn in v5_req:
@@ -931,6 +948,24 @@ def run_receipts():
     # Section-scoped Markdown table cells & bundled data SHA-256 verification
     _verify_paper_markdown_against_v5_receipts(c5, sw5, rob5, ev5, m5, ft5, b1)
 
+    # v5.1 intrinsic spatial Laplacian & 9D CamSpec nuisance marginalization audit check
+    a51 = json.loads((RECEIPTS / 'V51_PERTURBATION_AND_NUISANCE_AUDIT.json').read_text())
+    w1a = a51['w1_intrinsic_laplacian_class_audit']
+    w3a = a51['w3_camspec_9d_nuisance_marginalization']
+    assert abs(float(w1a['Delta_Q_cmb'])) < 1e-4, f'W1 Delta Q_cmb unexpectedly large: {w1a}'
+    assert len(a51['provenance']['v51_rebuilt_binary_sha256']) == 64
+    sh3 = w3a['delta_lnZ_nuisance_volume_shifts']['is_20k']
+    ev3 = w3a['implied_nuisance_marginalized_dlnZ_BAO']
+    cmp_b = ev5['comparisons_vs_certified_baselines']['Q6_bao']
+    assert abs((cmp_b['dlnZ_v5_vs_LCDM_locked'] + sh3['Levity_minus_LCDM']) - ev3['Levity_vs_LCDM_uniform']) < 1e-3
+    assert abs((cmp_b['dlnZ_v5_vs_LCDM_logprior_locked'] + sh3['Levity_minus_LCDM']) - ev3['Levity_vs_LCDM_log_uniform']) < 1e-3
+    assert abs((cmp_b['dlnZ_v5_vs_w0wa_locked'] + sh3['Levity_minus_w0wa']) - ev3['Levity_vs_w0wa_uniform']) < 1e-3
+    print(
+        f'  [OK] v5.1 perturbation & 9D CamSpec nuisance audit verified: '
+        f'W1 Delta_Q_cmb={w1a["Delta_Q_cmb"]:+.2e}, W3 shifts=({sh3["Levity_minus_LCDM"]:+.3f}, {sh3["Levity_minus_w0wa"]:+.3f}), '
+        f'marg dlnZ=(+{ev3["Levity_vs_LCDM_uniform"]:.2f}, +{ev3["Levity_vs_LCDM_log_uniform"]:.2f} logU, +{ev3["Levity_vs_w0wa_uniform"]:.2f} vs w0wa).'
+    )
+
     # Preserved historical v4.0 & v3.x receipts intact
     for fn in (
         'V40_K6_CANONICAL_CERTIFICATION.json', 'V40_K6_PHASE_B_PSIS_EVIDENCE.json', 'V40_K6_COMPLETE_N_AUDITS.json',
@@ -938,11 +973,11 @@ def run_receipts():
     ):
         assert (RECEIPTS / fn).is_file(), f'Missing preserved historical receipt: {fn}'
     print('  [OK] Preserved historical v4.0 and v3.x receipts intact.')
-    print('=== ALL v5.0 RECEIPTS, LIVE JSONL PSIS CHECKS, MANUSCRIPT TABLES & BUNDLED HASHES VERIFIED ===')
+    print('=== ALL v5.1 RECEIPTS, LIVE JSONL PSIS CHECKS, MANUSCRIPT TABLES & BUNDLED HASHES VERIFIED ===')
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v5.0) clean-checkout verification.')
+    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v5.1) clean-checkout verification.')
     ap.add_argument('mode', choices=['quick', 'mg', 'likelihood', 'receipts'], default='quick', nargs='?')
     args, rest = ap.parse_known_args()
     if args.mode == 'quick':

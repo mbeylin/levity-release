@@ -277,8 +277,9 @@ static Tangent rt_state(struct background *ba,struct perturbations_workspace *pw
 
           dXp_local = omega_c * (dV + 0.5 * dm * V_bg);
           double Vbg_src = cw * cw * (Y_bg - X_bg) - 2.0 * cw * V_bg;
+          double dX_comov = dX - (omega_c * V_bg) * (tm / k2);
           dVp_local = omega_c * (cw * cw * (dY - dX) - 2.0 * cw * dV + 0.5 * dm * Vbg_src)
-                      - (k2 / fmax(omega_c, 1e-30)) * dX;
+                      - (k2 / fmax(omega_c, 1e-30)) * dX_comov;
 
           double dq_comov = dq - (h * q_bg_N) * (tm / k2);
           double flux_term = 0.0;
