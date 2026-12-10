@@ -853,7 +853,7 @@ def _verify_paper_markdown_against_v5_receipts(c5: dict, sw5: dict, rob5: dict, 
 
 
 def run_receipts():
-    print('=== Cosmic Levity (Public Release v5.1): Machine-Readable Receipt & Manuscript Audit ===')
+    print('=== Cosmic Levity (Public Release v5.2): Machine-Readable Receipt & Manuscript Audit ===')
     v5_req = [
         'V50_K6_CANONICAL_CERTIFICATION.json',
         'V50_K6_SWAPS_AND_Q8.json',
@@ -973,11 +973,11 @@ def run_receipts():
     ):
         assert (RECEIPTS / fn).is_file(), f'Missing preserved historical receipt: {fn}'
     print('  [OK] Preserved historical v4.0 and v3.x receipts intact.')
-    print('=== ALL v5.1 RECEIPTS, LIVE JSONL PSIS CHECKS, MANUSCRIPT TABLES & BUNDLED HASHES VERIFIED ===')
+    print('=== ALL v5.2 RECEIPTS, LIVE JSONL PSIS CHECKS, MANUSCRIPT TABLES & BUNDLED HASHES VERIFIED ===')
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v5.1) clean-checkout verification.')
+    ap = argparse.ArgumentParser(description='Cosmic Levity (Public Release v5.2) clean-checkout verification.')
     ap.add_argument('mode', choices=['quick', 'mg', 'likelihood', 'receipts'], default='quick', nargs='?')
     args, rest = ap.parse_known_args()
     if args.mode == 'quick':
