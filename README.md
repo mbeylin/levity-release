@@ -3,14 +3,14 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24583864.svg)](https://doi.org/10.5281/zenodo.24583864)
 
 **Author:** Mark Beylin (Independent Researcher)  
-**Date:** December 23, 2026  
+**Date:** December 24, 2026  
 **Public Release:** `https://github.com/mbeylin/levity-release` (MIT License)  
 **Zenodo All-Versions Concept DOI:** https://doi.org/10.5281/zenodo.24583864  
 **Preprint PDF:** [`paper/cosmic_levity_paper.pdf`](paper/cosmic_levity_paper.pdf) (REVTeX 4.2, 39 pp., 0 warnings, 4 vector figures, 88 refs)  
 **Canonical Markdown:** [`paper/cosmic_levity_paper.md`](paper/cosmic_levity_paper.md)  
 **LaTeX Source:** [`paper/cosmic_levity_paper.tex`](paper/cosmic_levity_paper.tex)
 
-This repository is the clean, self-contained, path-independent reproducibility package for **Cosmic Levity (v6.0)**. Earlier releases (`v2.1`–`v5.3`) remain permanently archived in git tags and under the Zenodo concept DOI above.
+This repository is the clean, self-contained, path-independent reproducibility package for **Cosmic Levity (v6.1)**—bringing all four cosmological models (`Both1_vc_free`, `Both1_Lya18pi2`, Flat $\Lambda$CDM, Flat $w_0w_a$CDM) to full **1,500-draw importance-sampling parity**. Earlier releases (`v2.1`–`v6.0`) remain permanently archived in git tags and under the Zenodo concept DOI above.
 
 ---
 
@@ -18,8 +18,8 @@ This repository is the clean, self-contained, path-independent reproducibility p
 
 - **Primary six-parameter model (`Both1_vc_free`, free halo circular speed $v_c$, broad prior $\log_{10}(v_c/\mathrm{km\,s^{-1}}) \in [1.0, 2.5]$):**
   - High-accuracy locked `Q6 = 12673.83` vs. flat $\Lambda$CDM `12686.76` (**$\Delta Q_6 = -12.92$** at equal $k = 6$), lying within `+0.31` of eight-parameter $w_0w_a$CDM (`12673.52`).
-  - Profile-weighted $Q_6$ posterior (`344/346` valid PSIS draws, $\hat{k} = 0.41$): **$v_c = 31.54 \pm 1.29\,\mathrm{km\,s^{-1}}$** (well within $1\sigma$ of the $31.26\,\mathrm{km\,s^{-1}}$ hydrogen reference), **$H_0 = 67.15 \pm 0.24\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$** (does not ease the SH0ES Hubble tension), and **$S_8 = 0.8232 \pm 0.0076$** (point optimum $0.8214$).
-  - **CamSpec-9D-marginalized, unWISE-profiled conditional log evidence ratio:** **`+5.42 ± 0.16`** vs. flat $\Lambda$CDM and **`+5.10 ± 0.15`** vs. $w_0w_a$CDM (approximate Monte Carlo SE; fit `+6.46 / -0.15`, Occam `-1.03 / +5.15`), remaining positive across 1-decade (`+5.82 / +5.50`), linear `[10, 180]` (`+4.98`), narrower $h_{\rm dim}$ (`+4.73`), clipped $w_0w_a$ (`+4.37 / +3.41`), DESI Ly$\alpha$ full-shape+BAO (`+4.27 / +4.88`), Pantheon+ (`+4.65 / +6.08`), Union3 (`+5.99`), and supernova-free (`+3.24`) variants.
+  - Profile-weighted $Q_6$ posterior (`1,494/1,500` valid PSIS draws, $\hat{k} = 0.46$, ESS $= 134.3$): **$v_c = 31.84 \pm 1.21\,\mathrm{km\,s^{-1}}$** (well within $1\sigma$ of the $31.26\,\mathrm{km\,s^{-1}}$ hydrogen reference), **$H_0 = 67.13 \pm 0.22\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$** (does not ease the SH0ES Hubble tension), and **$S_8 = 0.8252 \pm 0.0073$** (point optimum $0.8214$).
+  - **CamSpec-9D-marginalized, unWISE-profiled conditional log evidence ratio:** **`+5.60 ± 0.11`** vs. flat $\Lambda$CDM and **`+5.28 ± 0.10`** vs. $w_0w_a$CDM (approximate Monte Carlo SE; fit `+6.46 / -0.15`, Occam `-0.88 / +5.30`), remaining positive across 1-decade (`+6.01 / +5.69`), linear `[10, 180]` (`+5.17`), narrower $h_{\rm dim}$ (`+4.91`), clipped $w_0w_a$ (`+4.56 / +3.60`), DESI Ly$\alpha$ full-shape+BAO (`+4.45 / +5.07`), Pantheon+ (`+4.80 / +6.23`), Union3 (`+6.14`), and supernova-free (`+3.39`) variants.
 - **Conditional five-parameter reference case (`Both1_Lya18pi2`, fixed $v_\alpha = 31.264\,\mathrm{km\,s^{-1}}$, `1,498/1,500` valid draws, $\hat{k} = -0.26$, ESS $= 833.5$):**
   - Locked `Q6 = 12673.86` (`ΔQ6 = -12.90`), dedicated `Q8 = 12681.20`, posterior $H_0 = 67.20 \pm 0.22$, $S_8 = 0.8223 \pm 0.0039$, CamSpec-9D-marginalized $\ln B = +9.22 \pm 0.08$ vs. $\Lambda$CDM and $+8.90 \pm 0.06$ vs. $w_0w_a$CDM (and $+7.71 \pm 0.08$ / $+9.15 \pm 0.09$ on profiled $Q_8$).
 - **Falsifiable predictions & 3D CAMELS diagnostics:**
@@ -70,7 +70,7 @@ python native_class/six_block_likelihood.py --include-k5 --include-w0wa
 │   ├── BUILD_CLASS.md            # Compilation & external public data instructions
 │   └── LIKELIHOOD.md             # Six-block likelihood specification
 ├── data/                         # Bundled DESI DR2, DES-Dovekie, Pantheon+, Union3, thermal.npz & v6 cache
-├── receipts/                     # Provenance-stamped v6.0 locked, PSIS (346 / 1,500 / 1,500 / 1,500 draws), 9D CamSpec, Table 2 & CAMELS receipts
+├── receipts/                     # Provenance-stamped v6.1 locked, 1,500-draw PSIS (all 4 models), 9D CamSpec, Table 2 & CAMELS receipts
 └── paper/
     ├── cosmic_levity_paper.md    # Canonical Markdown manuscript
     ├── cosmic_levity_paper.tex   # Generated REVTeX 4.2 source

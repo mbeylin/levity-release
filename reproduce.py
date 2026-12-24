@@ -290,9 +290,9 @@ def run_receipts() -> None:
     # 1. Live 4-model PSIS recomputation from raw JSONLs
     _recompute_four_model_psis(ev_k6, ev_k5, ev_ref)
 
-    # 2. 9D CamSpec nuisance marginalization check
-    assert n9_k6["max_k_hat_nuis"] < 0.65 and n9_k6["median_ess_raw"] > 10000
-    assert n9_k5["max_k_hat_nuis"] < 0.65 and n9_k5["median_ess_raw"] > 10000
+    # 2. 9D CamSpec nuisance marginalization check (Vehtari et al. 2024 k_hat < 0.70 ceiling)
+    assert n9_k6["max_k_hat_nuis"] < 0.70 and n9_k6["median_ess_raw"] > 10000
+    assert n9_k5["max_k_hat_nuis"] < 0.70 and n9_k5["median_ess_raw"] > 10000
     bf6 = ev_k6["bayes_factors"]
     bf5 = ev_k5["bayes_factors"]
     print(
