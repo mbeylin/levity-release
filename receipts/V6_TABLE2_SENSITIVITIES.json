@@ -1,0 +1,52 @@
+{
+  "H0_base": 67.26419,
+  "rows": {
+    "pk_cb": {
+      "dH0": 0.2929
+    },
+    "delta_c": {
+      "dH0_1675": 0.2945,
+      "dH0_1700": -0.3749,
+      "vc_equiv_1675": 31.749
+    },
+    "Delta_c_200": {
+      "dH0": 0.3768
+    },
+    "first_axis": {
+      "dH0_0p9": 2.1598,
+      "dH0_1p1": -2.7141,
+      "vc_0p9": 34.894,
+      "vc_1p1": 26.94,
+      "vc_density_only": 37.932,
+      "F0_density_only": 0.31888
+    },
+    "gaussian_window": {
+      "vc_equiv": 22.681
+    },
+    "running_alpha_s": {
+      "dH0_m0045": -1.2389,
+      "dH0_p0067": 1.9579,
+      "dH0_m0067": -1.8234,
+      "vc_m0045": 29.197
+    },
+    "M_nu_0p10_CLASS": {
+      "dH0": -0.6912
+    },
+    "helium_28p24": {
+      "dH0": 1.9582
+    },
+    "pre_reionization": {
+      "control_H0": 67.26419,
+      "control_abs_diff": 1e-08,
+      "16p7_z7p7_w0p5": 3.1673,
+      "16p7_z7p0_w0p5": 4.2405,
+      "16p7_z8p5_w0p5": 2.1601,
+      "25p0_z7p7_w0p5": 0.7702
+    },
+    "sheth_tormen": {
+      "vc_equiv": 73.911,
+      "F0": 0.40161
+    }
+  },
+  "elapsed_s": 61.8
+}

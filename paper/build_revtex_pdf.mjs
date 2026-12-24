@@ -75,9 +75,15 @@ function unicodeToLatexProse(str) {
     .replace(/⊙/g, "$\\odot$")
     .replace(/ä/g, '\\"{a}')
     .replace(/ö/g, '\\"{o}')
+    .replace(/ï/g, '\\"{i}')
     .replace(/á/g, "\\'{a}")
     .replace(/é/g, "\\'{e}")
+    .replace(/É/g, "\\'{E}")
+    .replace(/ê/g, "\\^{e}")
     .replace(/è/g, "\\`{e}")
+    .replace(/í/g, "\\'{i}")
+    .replace(/ó/g, "\\'{o}")
+    .replace(/š/g, "\\v{s}")
     .replace(/ü/g, '\\"{u}')
     .replace(/“/g, "``")
     .replace(/”/g, "''")
@@ -94,6 +100,46 @@ function escapeLatexText(s) {
     .replace(/\^/g, "\\textasciicircum{}");
   out = unicodeToLatexProse(out);
   return out;
+}
+
+function toPlainBookmark(mdStr) {
+  return mdStr
+    .replace(/\$([^$]+)\$/g, (_, m) =>
+      m
+        .replace(/\\mathrm\{([^}]*)\}/g, "$1")
+        .replace(/\\rm\s*/g, "")
+        .replace(/\\alpha/g, "alpha")
+        .replace(/\\beta/g, "beta")
+        .replace(/\\gamma/g, "gamma")
+        .replace(/\\delta/g, "delta")
+        .replace(/\\Delta/g, "Delta")
+        .replace(/\\Lambda/g, "Lambda")
+        .replace(/\\sigma/g, "sigma")
+        .replace(/\\kappa/g, "kappa")
+        .replace(/\\ln/g, "ln")
+        .replace(/\\approx/g, "~")
+        .replace(/\\simeq/g, "~")
+        .replace(/\\,/g, " ")
+        .replace(/\\;/g, " ")
+        .replace(/\\%/g, " percent")
+        .replace(/\\_/g, "")
+        .replace(/[_^]/g, "")
+        .replace(/[{}]/g, "")
+    )
+    .replace(/[`*]/g, "")
+    .replace(/—/g, " - ")
+    .replace(/–/g, "-")
+    .replace(/(?<!\\)%/g, " percent")
+    .replace(/&/g, "\\&")
+    .replace(/#/g, "\\#")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function headingLatex(raw) {
+  const rich = convertInline(raw);
+  if (!raw.includes("$") && !/[α-ωΑ-Ωℓ×±≈≤≥≡≠→∞]/.test(raw)) return rich;
+  return `\\texorpdfstring{${rich}}{${toPlainBookmark(raw)}}`;
 }
 
 function convertInline(text) {
@@ -478,7 +524,7 @@ while (idx < lines.length) {
     const cleanTitle = secRaw
       .replace(/^Appendix [A-Z]\.\s*/, "")
       .replace(/^\d+\.\s*/, "");
-    bodyLatex.push(`\n\\section{${convertInline(cleanTitle)}}\n`);
+    bodyLatex.push(`\n\\section{${headingLatex(cleanTitle)}}\n`);
     idx++;
     continue;
   }
@@ -486,8 +532,8 @@ while (idx < lines.length) {
   // Subsection headings (### ...)
   if (trimmed.startsWith("### ")) {
     const subRaw = trimmed.slice(4).trim();
-    // Table title heading (capture exact label e.g. 1, 6A, 6B, B.1)!
-    const tabMatch = subRaw.match(/^Table\s+([0-9A-Z.]+)\.\s*(.*)$/);
+    // Table title heading (capture exact label e.g. 0, 1a, 1, 6A, 6B, B.1)!
+    const tabMatch = subRaw.match(/^Table\s+([0-9A-Za-z.]+)\.\s*(.*)$/);
     if (tabMatch) {
       pendingTableLabel = tabMatch[1];
       pendingTableCaption = tabMatch[2];
@@ -503,12 +549,20 @@ while (idx < lines.length) {
     const cleanSub = subRaw.replace(/^[A-Z0-9]+\.\d+\s+/, "");
     if (cleanSub === "Acknowledgments") {
       // Keep Acknowledgments heading + its short paragraph together on one page (zero hanging lines!)
-      bodyLatex.push(`\n\\Needspace{10\\baselineskip}\n\\section*{${convertInline(cleanSub)}}\n`);
+      bodyLatex.push(`\n\\Needspace{10\\baselineskip}\n\\section*{${headingLatex(cleanSub)}}\n`);
     } else if (cleanSub === "Data and Code Availability") {
-      bodyLatex.push(`\n\\section*{${convertInline(cleanSub)}}\n`);
+      bodyLatex.push(`\n\\section*{${headingLatex(cleanSub)}}\n`);
     } else {
-      bodyLatex.push(`\n\\subsection{${convertInline(cleanSub)}}\n`);
+      bodyLatex.push(`\n\\subsection{${headingLatex(cleanSub)}}\n`);
     }
+    idx++;
+    continue;
+  }
+
+  // Sub-subsection heading (#### ...)
+  if (trimmed.startsWith("#### ")) {
+    const subsubRaw = trimmed.slice(5).trim();
+    bodyLatex.push(`\n\\subsubsection*{${headingLatex(subsubRaw)}}\n`);
     idx++;
     continue;
   }
@@ -563,6 +617,17 @@ while (idx < lines.length) {
         .replace(/^>\s*/, "")
         .replace(/^\*\*Figure\s+\d+\.\*\*\s*/, "");
       idx = j + 1;
+    } else if (
+      j < lines.length &&
+      /^\*Figure\s+\d+[:.]/.test(lines[j].trim()) &&
+      lines[j].trim().endsWith("*")
+    ) {
+      capText = lines[j]
+        .trim()
+        .replace(/^\*/, "")
+        .replace(/\*$/, "")
+        .replace(/^Figure\s+\d+[:.]\s*/, "");
+      idx = j + 1;
     } else {
       idx++;
     }
@@ -578,7 +643,7 @@ while (idx < lines.length) {
     continue;
   }
 
-  // Markdown Table
+  // Markdown Table (automatically attaches immediately following *Note...* / *$^\dagger$...* inside the table float!)
   if (trimmed.startsWith("|")) {
     const { latex: tLines, nextIdx, envName } = parseTable(idx, pendingTableLabel);
     if (pendingTableCaption) {
@@ -588,9 +653,23 @@ while (idx < lines.length) {
       pendingTableCaption = null;
       pendingTableLabel = null;
     }
+    let jNote = nextIdx;
+    while (jNote < lines.length && lines[jNote].trim() === "") jNote++;
+    if (
+      jNote < lines.length &&
+      /^\*(?:Note|\$\^\\dagger\$)/.test(lines[jNote].trim()) &&
+      lines[jNote].trim().endsWith("*")
+    ) {
+      const noteRaw = lines[jNote].trim().slice(1, -1);
+      tLines.push(
+        `\\vspace{0.35em}\\par\\begin{minipage}{0.98\\textwidth}\\footnotesize\\raggedright ${convertInline(noteRaw)}\\end{minipage}`
+      );
+      idx = jNote + 1;
+    } else {
+      idx = nextIdx;
+    }
     tLines.push(`\\end{${envName}}`);
     bodyLatex.push(tLines.join("\n"));
-    idx = nextIdx;
     continue;
   }
 
@@ -707,7 +786,7 @@ const tex = `\\documentclass[aps,prd,onecolumn,11pt,tightenlines,nofootinbib,flo
 \\usepackage[T1]{fontenc}
 \\usepackage{lmodern}
 \\usepackage{microtype}
-\\usepackage{amsmath,amssymb,amsfonts}
+\\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
 \\usepackage{graphicx}
 \\usepackage{booktabs}
 \\usepackage{adjustbox}
@@ -716,7 +795,9 @@ const tex = `\\documentclass[aps,prd,onecolumn,11pt,tightenlines,nofootinbib,flo
 \\usepackage{placeins}
 \\usepackage{needspace}
 \\usepackage{xcolor}
-\\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Cosmic Levity: Late-Time Acceleration From Baryonic Structure Formation},pdfauthor={Mark Beylin},pdfsubject={Cosmology, Modified Gravity, Dark Energy, Standard Sirens}]{hyperref}
+\\usepackage{silence}
+\\WarningFilter{nameref}{The definition of \\label has changed!}
+\\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={${title.replace(/[{}]/g, "")}},pdfauthor={Mark Beylin},pdfsubject={Cosmology, Modified Gravity, Dark Energy, Structure Formation}]{hyperref}
 
 \\makeatletter
 \\def\\Dated@name{}
@@ -766,6 +847,7 @@ ${bodyLatex.join("\n\n")}
 
 \\FloatBarrier
 \\begingroup
+\\raggedright
 \\setlength{\\bibsep}{1.5pt}
 \\let\\olditem\\bibitem
 \\renewcommand{\\bibitem}[1]{\\vspace{-2.8pt}\\olditem{#1}}

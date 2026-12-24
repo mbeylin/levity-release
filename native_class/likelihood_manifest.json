@@ -1,0 +1,166 @@
+{
+  "release_version": "v6.0",
+  "title": "Cosmic Levity: Late-Time Acceleration from Structure Formation",
+  "v6_locked_endpoints": {
+    "Cosmic_Levity_k6_primary": {
+      "k_params": 6,
+      "model": "Both1_vc_free",
+      "kappa": 0.5,
+      "Delta_c": 177.65287921960845,
+      "delta_c": 1.686,
+      "physical": {
+        "wb": 0.02228276826960806,
+        "wc": 0.11835274770535953,
+        "logA": 3.0434123760839036,
+        "ns": 0.9647470699681266,
+        "tau": 0.05534365122659824,
+        "vc_kms": 31.27092184416137
+      },
+      "locked_Q6_bao": 12673.83169,
+      "locked_H0": 67.2575,
+      "locked_S8": 0.82143
+    },
+    "Cosmic_Levity_k5_conditional": {
+      "k_params": 5,
+      "model": "Both1_Lya18pi2",
+      "kappa": 0.5,
+      "Delta_c": 177.65287921960845,
+      "delta_c": 1.686,
+      "vc_kms_fixed": 31.264196502854254,
+      "physical": {
+        "wb": 0.02228790753687178,
+        "wc": 0.118344871622315,
+        "logA": 3.0433813198892405,
+        "ns": 0.9647981419394983,
+        "tau": 0.055421253437131016
+      },
+      "locked_Q6_bao": 12673.85958,
+      "locked_Q8_at_Q6_vec": 12681.21971,
+      "locked_Q8_dedicated_opt": 12681.19818,
+      "locked_H0": 67.2639,
+      "locked_S8": 0.82130
+    },
+    "Flat_LCDM_k6": {
+      "k_params": 6,
+      "model": "LCDM",
+      "physical": {
+        "wb": 0.022304155431891147,
+        "wc": 0.117926283467315,
+        "logA": 3.0534617881774793,
+        "ns": 0.9667620596267271,
+        "tau": 0.06014653154437738,
+        "h": 0.6808954745100975
+      },
+      "locked_Q6_bao": 12686.75612
+    },
+    "Flat_w0waCDM_k8": {
+      "k_params": 8,
+      "model": "w0waCDM",
+      "physical": {
+        "wb": 0.0222234073081555,
+        "wc": 0.11915808438289024,
+        "logA": 3.0415041558194433,
+        "ns": 0.9633675452260896,
+        "tau": 0.05434287611594937,
+        "h": 0.6738876739095273,
+        "w0": -0.8001699372959039,
+        "wa": -0.7500608942229797
+      },
+      "locked_Q6_bao": 12673.52372
+    }
+  },
+  "authoritative_six_block_counts": {
+    "CamSpec_PR4": 9915,
+    "lowTT": 28,
+    "lowEE": 28,
+    "ThreeXTwoACTPlanck": 71,
+    "DESI": 13,
+    "SN": 1820,
+    "N_total": 11875,
+    "ln_N": 9.382190224735933
+  },
+  "neutrino_prescription": {
+    "description": "Three degenerate 0.02 eV massive neutrinos matching data/thermal.npz to ~1e-12 (exact N_eff = 3.04400, sum m_nu = 0.06 eV)",
+    "N_ur": 0,
+    "N_ncdm": 1,
+    "deg_ncdm": 3,
+    "m_ncdm": 0.02,
+    "T_ncdm": 0.7164863646133482,
+    "T_cmb": 2.7255,
+    "N_eff_exact": 3.044
+  },
+  "locked_class_precision": {
+    "hubble_evolution": "no",
+    "gauge": "synchronous",
+    "YHe": "BBN",
+    "recombination": "HyRec",
+    "non linear": "halofit",
+    "output": "tCl,pCl,lCl,mPk,dTk",
+    "l_max_scalars": 3000,
+    "lensing": "yes",
+    "write background": "yes",
+    "write thermodynamics": "yes",
+    "headers": "yes",
+    "write warnings": "yes",
+    "overwrite_root": "yes",
+    "background_Nloga": 96000,
+    "a_ini_over_a_today_default": 1e-09,
+    "tol_background_integration": 1e-12,
+    "tol_thermo_integration": 3e-09,
+    "tol_perturbations_integration": 2e-07,
+    "perturbations_sampling_stepsize": 0.01,
+    "perturbations_integration_stepsize": 0.125,
+    "k_step_super": 0.001,
+    "k_step_sub": 0.01,
+    "l_logstep": 1.0001,
+    "l_linstep": 12,
+    "q_linstep": 0.049,
+    "q_logstep_spline": 85.0,
+    "q_logstep_trapzd": 10.0,
+    "k_per_decade_for_pk": 270,
+    "P_k_max_1/Mpc": 10.2,
+    "transfer_neglect_late_source": 400.5,
+    "z_pk": "0.00000,0.08000,0.16000,0.24000,0.32000,0.38000,0.40000,0.48000,0.51000,0.56000,0.61000,0.64000,0.69800,0.72000,0.80000,0.85000,0.88000,0.96000,1.04000,1.12000,1.20000,1.28000,1.36000,1.44000,1.48000,1.52000,1.60000,1.68000,1.76000,1.84000,1.92000,2.00000,2.08000,2.16000,2.24000,2.32000,2.33000,2.40000,2.48000,2.56000,2.64000,2.72000,2.80000,2.88000,2.96000,3.04000,3.12000,3.20000"
+  },
+  "nuisance_accounting": {
+    "cmb_profiled_params": [
+      "A_planck",
+      "calTE",
+      "calEE",
+      "amp_143",
+      "amp_217",
+      "amp_143x217",
+      "n_143",
+      "n_217",
+      "n_143x217"
+    ],
+    "cmb_gaussian_priors": {
+      "A_planck": [1.0, 0.0025],
+      "calTE": [1.0, 0.01],
+      "calEE": [1.0, 0.01]
+    },
+    "camspec_9d_marginalization": "64 posterior draws x 32,000 Student-t_5 Rao-Blackwellized importance samples",
+    "lensing_3x2pt_smc_seeds": [611211, 611212, 611213, 611214],
+    "lensing_3x2pt_smc_particles": 2048,
+    "sn_MB_marginalization": "exact analytic Gaussian marginalization over uninformative flat M_B offset"
+  },
+  "bundled_dataset_sha256": {
+    "data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+    "data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+    "data/des_dovekie/DES-Dovekie_HD.csv": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf",
+    "data/des_dovekie/STAT+SYS.npz": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b",
+    "data/pantheon_plus/Pantheon+SH0ES.dat": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+    "data/pantheon_plus/Pantheon+SH0ES_STAT+SYS.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+    "data/union3/union3_lcparam_full.txt": "a840fe71c606bda11b869dbfcacc21c0199a5dc393f3790d10a7b58de97deae7",
+    "data/union3/union3_mag_covmat.txt": "64c79abd24bf5154bc1e38ad0c031e31dd6247cdcc5ca930829698169809a146",
+    "data/thermal.npz": "f4018d4c743f8aac24ed9d7bc9d0888c817fef92fb18a4c3c72f6872e6af1adc",
+    "data/v6_k6_bg_sigma_cache.npz": "e5c2b9eb19472911a8568f7a3a33ef8ca0c22a82eda9e6f9ec6d8fd4708e7058"
+  },
+  "external_public_archives": {
+    "planck_camspec_pr4": "cobaya-install planck_NPIPE_highl_CamSpec.TTTEEE",
+    "planck_lowl_tt_ee": "cobaya-install planck_2018_lowl.TT planck_2018_lowl.EE",
+    "act_planck_unwise_3x2pt": "git clone https://github.com/ACTCollaboration/unWISExLens_lklh.git (Farren et al. 2025, arXiv:2409.02109)",
+    "healpix_pixel_window": "pixel_window_n2048.fits (standard HEALPix data package)",
+    "camels_tng_cv0": "https://users.flatironinstitute.org/~camels/Sims/IllustrisTNG/CV/CV_0/"
+  }
+}

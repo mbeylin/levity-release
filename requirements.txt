@@ -1,12 +1,14 @@
-# Core Python dependencies for reproduce.py quick (background, gauge test, inverse reconstruction,
-# stiff Radau far-future, live-source 3-block SN swaps, and publication figure generation)
+# Core Python dependencies for Cosmic Levity v6.0 verification & figure generation
 numpy>=1.26,<3.0
 scipy>=1.14,<2.0
 matplotlib>=3.8,<4.0
+
+# Required for live-CLASS sigma(M) / Table 2 sensitivity recomputation (src/run_table2_sensitivities.py)
 classy>=3.3.0
 
-# Optional: required only for full six-block native CLASS CMB + 3x2pt likelihood evaluation
-# (see native_class/BUILD_CLASS.md for public likelihood data download instructions)
+# Optional: required only for streaming CAMELS-TNG HDF5 snapshots (src/run_camels_shocks_audit.py)
+# or full six-block native CLASS CMB + 3x2pt likelihood evaluation (native_class/six_block_likelihood.py)
+# h5py>=3.10.0
 # cobaya>=3.5.0
 # healpy>=1.16.0
 # astropy>=6.0.0

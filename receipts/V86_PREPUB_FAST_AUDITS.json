@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-14",
+  "audit1_multi_sn_evidence": {
+    "Q6_bao": {
+      "label": "DES-SN5YR Dovekie (Popovic+ 2026)",
+      "v86_3dec": {
+        "logZ": -6355.3208,
+        "k_hat": -0.064,
+        "ess": 772.8
+      },
+      "LCDM": {
+        "logZ": -6361.6486,
+        "k_hat": 0.026,
+        "ess": 173.2
+      },
+      "w0wa": {
+        "logZ": -6361.2736,
+        "k_hat": 0.006,
+        "ess": 381.7
+      },
+      "lnB_v86_vs_LCDM_locked_cal": 6.3178,
+      "lnB_v86_5dec_vs_LCDM_locked_cal": 5.807,
+      "lnB_v86_vs_w0wa_locked_cal": 5.9494,
+      "lnB_w0wa_vs_LCDM_locked_cal": 0.3684
+    },
+    "Q6_pp": {
+      "label": "Pantheon+",
+      "v86_3dec": {
+        "logZ": -6241.8019,
+        "k_hat": -0.062,
+        "ess": 769.8
+      },
+      "LCDM": {
+        "logZ": -6247.0256,
+        "k_hat": 0.039,
+        "ess": 171.8
+      },
+      "w0wa": {
+        "logZ": -6248.2506,
+        "k_hat": 0.231,
+        "ess": 253.7
+      },
+      "lnB_v86_vs_LCDM_locked_cal": 5.2136,
+      "lnB_v86_5dec_vs_LCDM_locked_cal": 4.7028,
+      "lnB_v86_vs_w0wa_locked_cal": 6.4452,
+      "lnB_w0wa_vs_LCDM_locked_cal": -1.2316
+    },
+    "Q6_u3": {
+      "label": "Union3",
+      "v86_3dec": {
+        "logZ": -5551.9822,
+        "k_hat": -0.026,
+        "ess": 808.1
+      },
+      "LCDM": {
+        "logZ": -5558.3506,
+        "k_hat": 0.061,
+        "ess": 172.3
+      },
+      "w0wa": {
+        "logZ": -5555.8021,
+        "k_hat": 1.027,
+        "ess": 10.3
+      },
+      "lnB_v86_vs_LCDM_locked_cal": 6.3584,
+      "lnB_v86_5dec_vs_LCDM_locked_cal": 5.8475,
+      "lnB_v86_vs_w0wa_locked_cal": 3.8165,
+      "lnB_w0wa_vs_LCDM_locked_cal": 2.5419
+    },
+    "Q5_nosn": {
+      "label": "No Supernovae (CMB+3x2pt+DESI)",
+      "v86_3dec": {
+        "logZ": -5540.3795,
+        "k_hat": -0.039,
+        "ess": 786.0
+      },
+      "LCDM": {
+        "logZ": -5544.2659,
+        "k_hat": 0.132,
+        "ess": 160.2
+      },
+      "w0wa": {
+        "logZ": -5544.5808,
+        "k_hat": 1.186,
+        "ess": 7.6
+      },
+      "lnB_v86_vs_LCDM_locked_cal": 3.8764,
+      "lnB_v86_5dec_vs_LCDM_locked_cal": 3.3656,
+      "lnB_v86_vs_w0wa_locked_cal": 4.1979,
+      "lnB_w0wa_vs_LCDM_locked_cal": -0.3214
+    }
+  },
+  "audit2_live_raw_modes": {
+    "n_rows": 50,
+    "max_abs_f": 0.10840983828374057,
+    "max_convention_contrast": 0.03868186771405771,
+    "max_res_standard": 4.5648364196683425e-05,
+    "max_res_mixed": 0.01040902085065147,
+    "max_f_error_standard": 4.387978935760373e-08,
+    "max_f_error_mixed": 0.03868182383426835
+  },
+  "audit3_external_hydro_prior": {
+    "L0_posterior_mean": 0.14702,
+    "L0_posterior_sd": 0.0015,
+    "L0_tng100_audit7": 0.14027,
+    "rel_offset_pct": -4.59,
+    "dlnL0_dlndsh": 0.1934,
+    "prior_widths": {
+      "2pct": {
+        "sigma_lnL0": 0.02,
+        "dlnZ_vs_3dec": 0.982,
+        "lnB_vs_LCDM": 7.299,
+        "lnB_vs_w0wa": 6.931,
+        "tension_sigma": 2.09
+      },
+      "3pct": {
+        "sigma_lnL0": 0.03,
+        "dlnZ_vs_3dec": 1.726,
+        "lnB_vs_LCDM": 8.044,
+        "lnB_vs_w0wa": 7.675,
+        "tension_sigma": 1.48
+      },
+      "5pct": {
+        "sigma_lnL0": 0.05,
+        "dlnZ_vs_3dec": 1.923,
+        "lnB_vs_LCDM": 8.241,
+        "lnB_vs_w0wa": 7.872,
+        "tension_sigma": 0.92
+      },
+      "10pct": {
+        "sigma_lnL0": 0.1,
+        "dlnZ_vs_3dec": 1.559,
+        "lnB_vs_LCDM": 7.877,
+        "lnB_vs_w0wa": 7.508,
+        "tension_sigma": 0.47
+      },
+      "15pct": {
+        "sigma_lnL0": 0.15,
+        "dlnZ_vs_3dec": 1.217,
+        "lnB_vs_LCDM": 7.534,
+        "lnB_vs_w0wa": 7.166,
+        "tension_sigma": 0.31
+      },
+      "20pct": {
+        "sigma_lnL0": 0.2,
+        "dlnZ_vs_3dec": 0.951,
+        "lnB_vs_LCDM": 7.269,
+        "lnB_vs_w0wa": 6.901,
+        "tension_sigma": 0.23
+      }
+    }
+  },
+  "audit4_desi_dr3_blind_forecast": {
+    "date_frozen": "2026-12-14",
+    "v86_locked_rd_Mpc": 147.4955,
+    "LCDM_locked_rd_Mpc": 147.7365,
+    "v86_locked_H0": 67.4454,
+    "LCDM_locked_H0": 68.093,
+    "bins": [
+      {
+        "z": 0.0,
+        "H_v86": 67.4454,
+        "H_LCDM": 68.093,
+        "dH_pct": -0.951,
+        "DM_rd_v86": 0.0,
+        "DM_rd_LCDM": 0.0,
+        "dDM_rd_pct": 0.0,
+        "DH_rd_v86": 30.1363,
+        "DH_rd_LCDM": 29.801,
+        "dDH_rd_pct": 1.125,
+        "DV_rd_v86": 0.0,
+        "DV_rd_LCDM": 0.0,
+        "dDV_rd_pct": 0.0
+      },
+      {
+        "z": 0.15,
+        "H_v86": 73.6598,
+        "H_LCDM": 73.2845,
+        "dH_pct": 0.512,
+        "DM_rd_v86": 4.3264,
+        "DM_rd_LCDM": 4.3134,
+        "dDM_rd_pct": 0.303,
+        "DH_rd_v86": 27.5938,
+        "DH_rd_LCDM": 27.6899,
+        "dDH_rd_pct": -0.347,
+        "DV_rd_v86": 4.2631,
+        "DV_rd_LCDM": 4.2594,
+        "dDV_rd_pct": 0.086
+      },
+      {
+        "z": 0.3,
+        "H_v86": 80.3961,
+        "H_LCDM": 79.5196,
+        "dH_pct": 1.102,
+        "DM_rd_v86": 8.2896,
+        "DM_rd_LCDM": 8.304,
+        "dDM_rd_pct": -0.174,
+        "DH_rd_v86": 25.2817,
+        "DH_rd_LCDM": 25.5187,
+        "dDH_rd_pct": -0.929,
+        "DV_rd_v86": 8.0476,
+        "DV_rd_LCDM": 8.082,
+        "dDV_rd_pct": -0.426
+      },
+      {
+        "z": 0.51,
+        "H_v86": 90.8937,
+        "H_LCDM": 89.8842,
+        "dH_pct": 1.123,
+        "DM_rd_v86": 13.286,
+        "DM_rd_LCDM": 13.3504,
+        "dDM_rd_pct": -0.483,
+        "DH_rd_v86": 22.3619,
+        "DH_rd_LCDM": 22.5761,
+        "dDH_rd_pct": -0.949,
+        "DV_rd_v86": 12.6267,
+        "DV_rd_LCDM": 12.7078,
+        "dDV_rd_pct": -0.638
+      },
+      {
+        "z": 0.706,
+        "H_v86": 101.9097,
+        "H_LCDM": 101.116,
+        "dH_pct": 0.785,
+        "DM_rd_v86": 17.4273,
+        "DM_rd_LCDM": 17.5251,
+        "dDM_rd_pct": -0.558,
+        "DH_rd_v86": 19.9446,
+        "DH_rd_LCDM": 20.0684,
+        "dDH_rd_pct": -0.617,
+        "DV_rd_v86": 16.2317,
+        "DV_rd_LCDM": 16.326,
+        "dDV_rd_pct": -0.578
+      },
+      {
+        "z": 0.93,
+        "H_v86": 115.9514,
+        "H_LCDM": 115.5795,
+        "dH_pct": 0.322,
+        "DM_rd_v86": 21.6177,
+        "DM_rd_LCDM": 21.7319,
+        "dDM_rd_pct": -0.526,
+        "DH_rd_v86": 17.5293,
+        "DH_rd_LCDM": 17.5571,
+        "dDH_rd_pct": -0.158,
+        "DV_rd_v86": 19.6768,
+        "DV_rd_LCDM": 19.7565,
+        "dDV_rd_pct": -0.403
+      },
+      {
+        "z": 1.317,
+        "H_v86": 143.6605,
+        "H_LCDM": 144.076,
+        "dH_pct": -0.288,
+        "DM_rd_v86": 27.7171,
+        "DM_rd_LCDM": 27.8215,
+        "dDM_rd_pct": -0.375,
+        "DH_rd_v86": 14.1483,
+        "DH_rd_LCDM": 14.0845,
+        "dDH_rd_pct": 0.453,
+        "DV_rd_v86": 24.2807,
+        "DV_rd_LCDM": 24.305,
+        "dDV_rd_pct": -0.1
+      },
+      {
+        "z": 1.491,
+        "H_v86": 157.4298,
+        "H_LCDM": 158.1519,
+        "dH_pct": -0.457,
+        "DM_rd_v86": 30.069,
+        "DM_rd_LCDM": 30.1607,
+        "dDM_rd_pct": -0.304,
+        "DH_rd_v86": 12.9109,
+        "DH_rd_LCDM": 12.8309,
+        "dDH_rd_pct": 0.623,
+        "DV_rd_v86": 25.9153,
+        "DV_rd_LCDM": 25.9143,
+        "dDV_rd_pct": 0.004
+      },
+      {
+        "z": 2.0,
+        "H_v86": 201.8317,
+        "H_LCDM": 203.185,
+        "dH_pct": -0.666,
+        "DM_rd_v86": 35.8738,
+        "DM_rd_LCDM": 35.9221,
+        "dDM_rd_pct": -0.134,
+        "DH_rd_v86": 10.0705,
+        "DH_rd_LCDM": 9.9871,
+        "dDH_rd_pct": 0.835,
+        "DV_rd_v86": 29.5946,
+        "DV_rd_LCDM": 29.5392,
+        "dDV_rd_pct": 0.188
+      },
+      {
+        "z": 2.33,
+        "H_v86": 233.5542,
+        "H_LCDM": 235.113,
+        "dH_pct": -0.663,
+        "DM_rd_v86": 38.963,
+        "DM_rd_LCDM": 38.9855,
+        "dDM_rd_pct": -0.058,
+        "DH_rd_v86": 8.7027,
+        "DH_rd_LCDM": 8.6309,
+        "dDH_rd_pct": 0.832,
+        "DV_rd_v86": 31.3404,
+        "DV_rd_LCDM": 31.266,
+        "dDV_rd_pct": 0.238
+      }
+    ]
+  }
+}

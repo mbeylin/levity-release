@@ -1,71 +1,81 @@
-# Cosmic Levity: Late-Time Acceleration From Baryonic Structure Formation
+# Cosmic Levity: Late-Time Acceleration from Structure Formation
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24583864.svg)](https://doi.org/10.5281/zenodo.24583864)
 
 **Author:** Mark Beylin (Independent Researcher)  
-**Date:** December 9, 2026  
-**Public Release:** `v5.3` (`https://github.com/mbeylin/levity-release`, MIT License)  
+**Date:** December 23, 2026  
+**Public Release:** `https://github.com/mbeylin/levity-release` (MIT License)  
 **Zenodo All-Versions Concept DOI:** https://doi.org/10.5281/zenodo.24583864  
-**Preprint PDF:** [`paper/cosmic_levity_paper.pdf`](paper/cosmic_levity_paper.pdf) (REVTeX 4.2, 0 warnings, 89 refs)  
+**Preprint PDF:** [`paper/cosmic_levity_paper.pdf`](paper/cosmic_levity_paper.pdf) (REVTeX 4.2, 39 pp., 0 warnings, 4 vector figures, 88 refs)  
 **Canonical Markdown:** [`paper/cosmic_levity_paper.md`](paper/cosmic_levity_paper.md)  
 **LaTeX Source:** [`paper/cosmic_levity_paper.tex`](paper/cosmic_levity_paper.tex)
 
-This repository is the self-contained, path-independent reproducibility package for **Cosmic Levity (Public Release `v5.3` — Literature-Anchored Galaxy-Formation Source, Four-Tier Proxy Sensitivity, and Nonlinear Bianchi I Spatial-Vector Analysis)**. Anyone cloning this repository can independently validate the complete modeling chain—from the finite-time worldline filter-balanced background integrator (`v5_history.py`, coupling Sheth–Tormen halo mass function, Fakhouri–Ma–Boylan-Kolchin accretion with $h_{\rm Mil} = 0.73$, Furlanetto/Hegde energy-regulated supernovae, Birnboim–Dekel virial-shock/AGN quenching, and Barkana–Loeb atomic cooling, bundled with `data/v50_sigma_cache.json` so background, PPN, Bianchi I, and figure scripts run cleanly offline with `numpy`/`scipy` alone even without `classy`) and native nine-variable linearized peak-background-split `CLASS` perturbations (`qb_class_scalefree`, `sf_mode == 14`, `flags = 4`, spatially projected operator $D_\mu D^\mu X$, plus optional covariant transverse-vector damping `RT_BIND_CPERP`, bit-identical across OpenMP threads; all five `CLASS`-backed optimization, swap, robustness, Bianchi/$c_\perp$, and ISW receipts generated on one unified binary, with `scripts/v51_perturbation_and_nuisance_audit.py` verifying that adding the comoving velocity term of $D_\mu D^\mu X$ shifts $Q_{\rm CMB}$ by $+2.2\times 10^{-6}$ and max $|\Delta C_\ell^{TT}/C_\ell^{TT}|$ by $4.4\times 10^{-7}$, and `scripts/v53_valency_closure_audit.py` / `V53_VALENCY_CLOSURE_AUDIT.json` verifying full convergence across all $\Lambda$CDM and $w_0w_a$CDM extension baselines, exact scale-dependent $\sigma_{\rm CLASS}(M_h, z)$ agreement to $0.033\%$, $-\frac{1}{2}\Delta_m$ physical-source bias perturbation sensitivity $\Delta Q_6 = -0.195$, and linear-lensing five-block refits $\Delta Q_5^{\rm lin} = -11.23$; archived PSIS and locked-calibration draws rescaled identically by $73/70$ in $\kappa$ at canonical $c_\perp = 0$) to converged full-6D optimizations, 19-proxy four-tier sensitivity and control checks (`scripts/v5_four_tier_proxy_bakeoff.py`, `V50_K6_FOUR_TIER_PROXY_INVARIANCE.json`), exact nonlinear axisymmetric Bianchi I spatial-vector and $c_\perp$ stabilization (`V50_K6_BIANCHI1_SPATIAL_AUDIT.json`), 1,500-draw widened-proposal CamSpec-profiled PSIS Bayesian evidence plus best-fit and 72-draw posterior-averaged 9D CamSpec nuisance marginalization (`V50_K6_PHASE_B_EVIDENCE.json` + `V51_PERTURBATION_AND_NUISANCE_AUDIT.json` + `V53_EXPANDED_MOCK_AND_NUISANCE_AUDIT.json`), 16 full six-block feedback/$c_\omega$/bare-$\Lambda$ refits (`V50_K6_ROBUSTNESS_MATRIX.json`), pure Planck CMB-only $\kappa$ profiling, $10^7$-mock PR4+ACT global look-elsewhere calibration across both the 123-template baseline and expanded 161-template proxy+lag menu (`V50_K6_MOCK_LOOK_ELSEWHERE.json` + `V53_EXPANDED_MOCK_AND_NUISANCE_AUDIT.json`), quasi-static Solar-System screening estimates, and zero-warning REVTeX 4.2 PDF compilation. All frozen historical `v4.0` and `v3.x` receipts remain preserved intact under `receipts/`. *(Erratum note vs. `v4.0`: `v5.0`/`v5.1` corrects a factor-of-2 Hessian scaling bug in the compressed PR4+ACT CMB prior covariance used in mock look-elsewhere calibration, shifting compressed mock global significances down by $\sim 0.4\sigma$ while leaving all full six-block `CLASS` likelihoods and PSIS Bayesian evidences unaffected.)*
+This repository is the clean, self-contained, path-independent reproducibility package for **Cosmic Levity (v6.0)**. Earlier releases (`v2.1`–`v5.3`) remain permanently archived in git tags and under the Zenodo concept DOI above.
 
 ---
 
-## Core Proposal & Headline Results (`v5.3`, Six Parameters, Zero Cosmological Constant)
+## Core Results (`N = 11,875`, Unified $3 \times 0.02\,\mathrm{eV}$ Neutrinos, $\Lambda_{\rm eff} = 0$)
 
-**Cosmic Levity** proposes that late-time cosmic acceleration is the causal, horizon-scale geometric counterpart to the irreversible emergence of gravitationally bound cosmic structure. Setting $\Lambda_{\rm eff} = 0$ while preserving exact covariant matter conservation ($\nabla^\mu T_{\mu\nu}^{\rm mat} = 0$), constant local atomic clocks, and an unmodified scalar Planck mass ($M_{\rm eff}^2 \equiv 1$), the theory matches flat $\Lambda$CDM's exact six-parameter count ($k = 6$), replacing the bare cosmological constant $\Lambda / M_{\rm Pl}^4 \sim 10^{-122}$ with a single dimensionless constitutive coupling $\hat{\kappa} = 1.6128 \sim \mathcal{O}(1)$:
-
-$$u_m^\mu\bigl(\nabla_\mu - 3 A_\mu\bigr)q + \nabla_\mu J_Q^\mu = R_q = \Phi_W^{-3}\bar{\omega}_{\rm ff}\,X, \qquad \left[\left(\frac{1}{\omega_0}\,u_m^\mu\nabla_\mu + 1\right)^2 - \frac{c^2}{\omega_0^2}\,D_\mu D^\mu\right]\!X = \frac{\Phi_W^3\,S_{\rm micro}}{\bar{\omega}_{\rm ff}},$$
-
-$$S_{\rm micro} = \kappa\left(\frac{8\pi G\,\rho_b}{3}\right)H\,R_{\rm HMF}(N), \qquad \omega_0 = 6\sqrt{2}\,\bar{\omega}_{\rm ff}, \qquad \Delta T_{\mu\nu}^\perp = c_\perp\,\Theta\,(u_{m,\mu} A_\nu^\perp + u_{m,\nu} A_\mu^\perp),$$
-
-where $\Phi_W = e^{-\Omega} = a/\tilde{a}$, $\bar{\omega}_{\rm ff} \equiv \sqrt{\frac{8\pi G}{3}\bar{\rho}_m} > 0$, and $R_{\rm HMF}(N)$ integrates the Sheth–Tormen (1999) halo mass function times the Fakhouri, Ma & Boylan-Kolchin (2010) halo accretion rate ($h_{\rm Mil} = 0.73$) and minimal feedback efficiency (Furlanetto et al. 2017 / Hegde & Furlanetto 2025, 2026 energy-regulated SNe $\alpha_{\rm lo} = 2/3$, Birnboim & Dekel 2003 virial-shock/AGN quenching $\beta_{\rm hi} = 1.0$ at $M_{\rm peak} = 10^{12}\,M_\odot$, Barkana & Loeb 2001 atomic-cooling floor $T_{\rm vir} = 10^4\,\mathrm{K}$).
-
-### Headline `v5.0` Locked Six-Block & Eight-Block Certification (`N = 11,875`, `receipts/V50_K6_CANONICAL_CERTIFICATION.json`)
-Evaluated natively in thread-safe modified `CLASS v3.3.3` (`qb_class_scalefree`, `sf_mode == 14`, `flags = 4`, $c_E = 0.25$, $\alpha_D = 0.5$) under a single unified three-degenerate-$0.02\,\mathrm{eV}$ neutrino prescription ($N_{\rm eff} = 3.044$) across six non-overlapping datasets (`Planck PR4 CamSpec` `9,915` + `Commander lowTT` `28` + `SimAll lowEE` `28` + `ACT/Planck × unWISE 3×2pt` `71` + `DESI DR2 BAO` `13` + `DES-Dovekie SNe` `1,820`):
-
-- **Equal-parameter comparison vs. Flat $\Lambda$CDM ($k = 6$) and Flat $w_0w_a$CDM ($k = 8$):**
-  - **Cosmic Levity `v5.0` ($k = 6$):** **$Q_6 = 12674.22$** vs. flat $\Lambda$CDM $12686.72$ (**$\Delta Q_6 = -12.50$, equal-parameter $\Delta\mathrm{BIC}_6 = -12.50$**), matching eight-parameter $w_0w_a$CDM ($12673.36$) within $0.86$ (**$\Delta\mathrm{BIC}_6 = -17.91$ vs. $w_0w_a$CDM**) while beating $w_0w_a$CDM on `CamSpec`, `lowEE`, and `DESI` (`DES-Dovekie` $-4.79$, `DESI` $-4.04$, `CamSpec` $-3.68$, `lowEE` $-1.60$, `3×2pt` $-0.17$; `lowTT` $+1.78$). Four-replica SMC lensing marginalization gives $Q_{6,\rm marg} = 12723.68$ vs. $\Lambda$CDM $12736.03$ ($\Delta Q_{6,\rm marg} = -12.35$).
-  - **CamSpec-Profiled & 9D-Nuisance-Marginalized PSIS Bayesian Evidence (`V50_K6_PHASE_B_EVIDENCE.json` + `V51_PERTURBATION_AND_NUISANCE_AUDIT.json` + `V53_EXPANDED_MOCK_AND_NUISANCE_AUDIT.json`, 1,500 draws, $\hat{k} \le 0.07$, $\mathrm{ESS} = 792$):** CamSpec-profiled **$\Delta\ln Z = +5.74 \pm 0.08$** over flat $\Lambda$CDM ($+5.07 \pm 0.08$ log-uniform $\kappa \in [0.1, 10]$; $+5.37 \pm 0.06$ over $w_0w_a$CDM) on DESI DR2 BAO; posterior-averaged 9D CamSpec nuisance marginalization across 24 systematic posterior-weighted draws per model (heavy-tailed 9D Student-$t$ $\nu = 8$, 16,000 draws/point, $\min\mathrm{ESS} \ge 677$; shifts $-0.120 \pm 0.079$ vs. $\Lambda$CDM, $-0.028 \pm 0.077$ vs. $w_0w_a$CDM, consistent with the single-point best-fit volume within Monte Carlo errors of $\pm 0.05\text{--}0.06$) yields **$+5.62 \pm 0.11$** ($+4.95 \pm 0.11$ log-uniform; $+5.34 \pm 0.10$ vs. $w_0w_a$CDM). AP importance reweighting gives CamSpec-profiled **$\Delta\ln Z = +4.30 \pm 0.08$** ($+4.17 \pm 0.11$ posterior-marginalized; $+3.63 \pm 0.08$ log-uniform) over $\Lambda$CDM and $+4.84 \pm 0.07$ ($+4.79 \pm 0.11$ posterior-marginalized) over $w_0w_a$CDM; joint eight-block $Q_8$ gives **$+3.29 \pm 0.10$** ($+2.58$ log-uniform) and combined $Q_8^{\rm AP}$ gives **$+1.48 \pm 0.08$** ($+0.77$ log-uniform).
-  - **Full-6D extensions & catalog swaps (`V50_K6_SWAPS_AND_Q8.json` + `V53_VALENCY_CLOSURE_AUDIT.json`, all models converged to $\Delta Q < 0.02$):** Joint eight-block $Q_8$ (+ DES Y6 & KiDS $S_8$) $\Delta Q_8 = -7.57$ ($12682.68$ vs. $12690.25$, $-16.47$ $\Delta\mathrm{BIC}_8$ vs. converged $w_0w_a$ at $12680.39$); July 2026 DESI Ly$\alpha$ AP $\Delta Q_6^{\rm AP} = -9.47$ ($12678.73$ vs. $12688.20$, $-16.74$ $\Delta\mathrm{BIC}_6$ vs. $w_0w_a$ at $12676.71$); combined $Q_8^{\rm AP}$ $\Delta Q_8^{\rm AP} = -3.93$ ($12688.10$ vs. $12692.03$, $-14.58$ $\Delta\mathrm{BIC}_8$ vs. $w_0w_a$ at $12683.92$); purely linear-lensing five-block refit (no `halofit`, no `unWISE`) $\Delta Q_5^{\rm lin} = -11.23$; Pantheon+ $\Delta Q_6 = -9.91$; Union3 $\Delta Q_6 = -12.60$; No-SN $\Delta Q_5 = -7.47$.
-  - **Pure Planck CMB-only $\kappa$ profile, feedback insensitivity, & bare-$\Lambda$ test (`V50_K6_ROBUSTNESS_MATRIX.json`):** Pure Planck CMB alone ($N = 9{,}971$, linear lensing) measures **$\hat{\kappa}_{\rm CMB} = 1.62 \pm 0.10$** (matching joint $\hat{\kappa} = 1.612 \pm 0.062$); adding a bare cosmological constant yields **$\hat{\Omega}_{\Lambda,\rm bare} = -0.007 \pm 0.120$** (consistent with zero, allowing $|\Omega_{\Lambda,\rm bare}| \lesssim 0.24$ at $2\sigma$); scanning $c_\omega \in [4, 24]$ achieves its minimum near $6\sqrt{2} \simeq 8.49$ ($1\sigma$: $[6.3, 17.0]$); all six galaxy-formation feedback variants fit well ($\Delta Q_6 = -10.77$ to $-12.50$, including Tacchella+18 at $-12.46$ and Momentum SNe at $-10.77$).
-- **Four-Tier Proxy Sensitivity Under Class-Level Lag Rule (`scripts/v5_four_tier_proxy_bakeoff.py`, `V50_K6_FOUR_TIER_PROXY_INVARIANCE.json`):**
-  - Across **all 19 physical proxies** spanning pure DM halos, IllustrisTNG+THESAN hydrodynamic simulations, observed cold gas, and empirical/live CSFRDs, best-fit gravitational-wave distance ratios span a descriptive menu spread of **$\Xi(1) = 0.8866 \pm 0.0105$ (range $0.870\text{--}0.911$; $0.8900 \pm 0.0149$ [range $0.871\text{--}0.920$] under opposite-lag variants)**, tightening to $0.8843 \pm 0.0050$ across the 12 well-fitting Cosmic-Noon proxies ($\Delta\chi^2_{\rm BAO} \ge 10.0$: $+10.3$ to $+11.7$, matching $k = 8$ $w_0w_a$CDM $+11.42$; 18 of 19 improve over $\Lambda$CDM), while overly early ($>10^8\,M_\odot$, tapered $\mathrm{H\,I}$) and massive-cluster ($>10^{12}\,M_\odot$) tracers degrade or fail, and ASPECS $\mathrm{H}_2$ (Walter+20 $D = 5.1$) scores $+8.58$ under the class-level virial lag ($+11.54$ instantaneous). Complete opposite-lag scores for all 19 proxies are archived in the receipt.
-  - Negative controls: comoving (non-$(1+z)^3$) sources fail decisively (**$-71.5$ to $-87.9$**), while non-Weyl General-Relativistic proper-volume SFRD accumulation ($d\rho_{\rm DE}/da \propto \psi/(H a^4)$, omitting baryon depletion) yields only **$+3.68$ / $+2.67$** with $w_{\rm eff}(0) \simeq -1.003$ (unable to turn over above $w = -1$ and recovering less than one-third of the Weyl-3 gain).
-- **Nonlinear Bianchi I Spatial-Vector Analysis & Local Covariant Stabilization (`V50_K6_BIANCHI1_SPATIAL_AUDIT.json`):**
-  - Purely temporal Bianchi I ($A_i \equiv 0$) is an exact invariant subspace where shear damps monotonically to isotropic de Sitter (on FLRW, $\min(3 + 2\delta_M) = +2.308$ retaining in-transit flux and $+2.312$ source-off; even from extreme shear $\sigma_0/H_0 = +0.50$, $\min(3 + 2\delta_M) = +1.658 > 0$).
-  - At minimal $c_\perp = 0$ ($\sigma_0 = 0$), all tested spatial seeds $B_0/H_0 \in [10^{-8}, 1.00]$ lock into an **exact closed-form rational stable node** ($\sigma/H = +5/9$, $\delta_M = +2/3$, $B/H = 2\sqrt{10}/3$, $H_1/H = -1/9$, $H_2/H = +14/9$, $\dot{H}/H^2 = +1$, $3q/H^2 = 260/27$; algebraic residual $2.2\times 10^{-16}$) which is a **literal finite-time big-rip singularity** ($H(t) = 1/(t_s - t)$; $H_0 t_s = 54.3 \approx 787\,\mathrm{Gyr}$ at $B_0/H_0 = 10^{-3}$).
-  - Adding the covariant transverse-vector damping term $\Delta T_{\mu\nu}^\perp = c_\perp\,\Theta\,(u_{m,\mu} A_\nu^\perp + u_{m,\nu} A_\mu^\perp)$ shifts the exact de Sitter root to $r_+ = [(1 - c_E) - 3 c_\perp]/(1 + c_E) < 0$ for all $c_\perp > (1 - c_E)/3 = 1/4$, **locally restoring isotropic de Sitter stability over a finite basin** ($B_0/H_0 \lesssim 2.00$ at $\sigma_0 = 0$, $\lesssim 0.81\text{--}0.83$ at $\sigma_0/H_0 = +0.50$, and $\lesssim 2.10$ at $\sigma_0/H_0 = -0.50$ for $c_\perp = 0.50$, with seed-dependent $H_\infty$), leaving FLRW, GWs, and PPN strictly invariant, and modestly improving the six-block fit by **$\Delta Q_6 = -0.29$** at $c_\perp = 1/2$ (`12673.933`). Pre-acceleration $B/H$ growth, outside-basin dynamics, $\Theta < 0$ sign reversal, and non-axisymmetric/tilted modes remain explicit open problems.
-- **Local Gravity, External Growth, ISW, & $10^7$-Mock Global Look-Elsewhere:**
-  - Subhorizon GR recovery: $|\mu_{\rm abs} - 1| = 9\times 10^{-6}$, $|\Sigma_{\rm abs} - 1| = 2\times 10^{-6}$ at $k = 0.1\,\mathrm{Mpc}^{-1}$ across $c_\perp \in [0, 0.50]$ (with order-unity horizon-scale slip $\mu = 0.676$ [$c_\perp = 0$] / $0.221$ [$c_\perp = 0.50$] at $k = 10^{-3}\,\mathrm{Mpc}^{-1}$); quasi-static Solar-System deviations of order $(A_0 r)^2 \simeq 8.8\times 10^{-32}$ at $1\,\mathrm{AU}$ ($\ge 26$ orders below Cassini; $|\dot{G}_{\rm eff}/(G H_0)|_{\rm LLR} = 2.8\times 10^{-37}$); 8-pt spectroscopic RSD $6.53$ vs. $6.87$ (7-pt BOSS-cov $6.69$ vs. $6.51$); `unWISE` ISW $A_{\rm ISW} = 1.040$ ($z \approx 0.6$) and $0.984$ ($z \approx 1.1$, and $1.040 / 0.983$ at $c_\perp = 0.50$); conditional fixed-menu $10^7$-mock PR4+ACT compressed-pipeline significance across the expanded 161-template menu **$2.88\sigma$** BAO / **$2.41\sigma$** Ly$\alpha$ AP.
+- **Primary six-parameter model (`Both1_vc_free`, free halo circular speed $v_c$, broad prior $\log_{10}(v_c/\mathrm{km\,s^{-1}}) \in [1.0, 2.5]$):**
+  - High-accuracy locked `Q6 = 12673.83` vs. flat $\Lambda$CDM `12686.76` (**$\Delta Q_6 = -12.92$** at equal $k = 6$), lying within `+0.31` of eight-parameter $w_0w_a$CDM (`12673.52`).
+  - Profile-weighted $Q_6$ posterior (`344/346` valid PSIS draws, $\hat{k} = 0.41$): **$v_c = 31.54 \pm 1.29\,\mathrm{km\,s^{-1}}$** (well within $1\sigma$ of the $31.26\,\mathrm{km\,s^{-1}}$ hydrogen reference), **$H_0 = 67.15 \pm 0.24\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$** (does not ease the SH0ES Hubble tension), and **$S_8 = 0.8232 \pm 0.0076$** (point optimum $0.8214$).
+  - **CamSpec-9D-marginalized, unWISE-profiled conditional log evidence ratio:** **`+5.42 ± 0.16`** vs. flat $\Lambda$CDM and **`+5.10 ± 0.15`** vs. $w_0w_a$CDM (approximate Monte Carlo SE; fit `+6.46 / -0.15`, Occam `-1.03 / +5.15`), remaining positive across 1-decade (`+5.82 / +5.50`), linear `[10, 180]` (`+4.98`), narrower $h_{\rm dim}$ (`+4.73`), clipped $w_0w_a$ (`+4.37 / +3.41`), DESI Ly$\alpha$ full-shape+BAO (`+4.27 / +4.88`), Pantheon+ (`+4.65 / +6.08`), Union3 (`+5.99`), and supernova-free (`+3.24`) variants.
+- **Conditional five-parameter reference case (`Both1_Lya18pi2`, fixed $v_\alpha = 31.264\,\mathrm{km\,s^{-1}}$, `1,498/1,500` valid draws, $\hat{k} = -0.26$, ESS $= 833.5$):**
+  - Locked `Q6 = 12673.86` (`ΔQ6 = -12.90`), dedicated `Q8 = 12681.20`, posterior $H_0 = 67.20 \pm 0.22$, $S_8 = 0.8223 \pm 0.0039$, CamSpec-9D-marginalized $\ln B = +9.22 \pm 0.08$ vs. $\Lambda$CDM and $+8.90 \pm 0.06$ vs. $w_0w_a$CDM (and $+7.71 \pm 0.08$ / $+9.15 \pm 0.09$ on profiled $Q_8$).
+- **Falsifiable predictions & 3D CAMELS diagnostics:**
+  - Prospective primary $k = 6$ expansion trajectory (Table 7, peaking at $\Delta H/H = +1.26\%$ at $z = 0.446$, zero crossing at $z = 1.23$ vs. $\Lambda$CDM, within $0.74\%$ in $D_H/r_d$ of $w_0w_a$CDM at $z < 2.3$).
+  - Conditional initial-condition & timing predictions (Table 8): $52.3\%$ of today's processed share by $z = 2$, growing comoving radius $R_A = 0.188 \to 0.409\,\mathrm{Mpc}$, high-redshift tidal shear $K_A(z = 6) = +0.916$ with net-addition sign reversal at $z = 4.84$.
+  - Eight-snapshot 3D CAMELS-IllustrisTNG diagnostics (Table 9) confirm none of the instantaneous gas proxies examined yet tracks $F(z)$ across redshift, defining the open conserved-tracer test.
 
 ---
 
-## Quickstart: Immediate Clean-Checkout Validation
+## Quickstart Verification
 
-### 1. Instant Receipt, Live JSONL PSIS, 4-Tier & Manuscript Verification (~1 s)
 ```bash
+# 1. Instant receipt, 4-model live PSIS, 9D CamSpec, Table 2 & manuscript verification (~3 s)
 python reproduce.py receipts
-```
-Independently recomputes all 8 `v5.0` PSIS $\hat{k}$, ESS, $\ln Z$, and Laplace cross-checks directly from `V50_K6_PHASE_B_CL_IS_DRAWS.jsonl`, verifies unified binary SHA-256 provenance across all `CLASS`-backed receipts, verifies all 19 physical proxies and the descriptive $\Xi(1)$ menu spread, verifies the exact nonlinear Bianchi I big-rip fixed point and `CLASS` $c_\perp$ scan, checks $10^7$-mock and 72-draw posterior CamSpec nuisance consistency, parses section-scoped Markdown table cells in `paper/cosmic_levity_paper.md`, verifies all 12 bundled `data/` SHA-256 hashes, and confirms preserved historical `v4.0` and `v3.x` receipts.
 
-### 2. Standalone Background, Gauge, Bianchi I, PPN & 3-Block Verification (~45 s, Works Offline Without `classy`)
-```bash
+# 2. Offline v6.0 background, Doroshkevich F(2), Bianchi-I & bundled DESI/DES-Dovekie check (~3 s)
 python reproduce.py quick
-```
-Integrates the canonical `v5.0` ($k = 6$) conserved-flux background (automatically falling back to `data/v50_sigma_cache.json` when `classy` is not installed), runs exact synchronous-gauge residual time-shift checks on `sf_mode == 14` (`flags = 4`, `c_perp`), verifies direct tensor ODE integration vs. $\Xi(z)$, runs stiff `Radau` far-future FLRW + exact nonlinear Bianchi I spatial-vector & $c_\perp = 0.50$ stabilization checks, verifies Solar-System PPN/LLR bounds, and evaluates bundled DESI DR2 + DES-Dovekie / Union3 / No-SN checks.
 
-### 3. Native `CLASS` Perturbations, OpenMP Invariance & `c_⊥` Verification
-```bash
-python reproduce.py mg
-```
-Verifies Python-vs-`CLASS` background agreement (`< 2e-5`), bit-identical OpenMP thread invariance across 1, 2, and 4 threads (`< 1e-12`), `v5.0` Table 5 $(\mu, \Sigma, \eta)$ reproduction at both $c_\perp = 0.0$ and $c_\perp = 0.50$, and exact identity $|\Sigma - \mu(1+\eta)/2| < 10^{-14}$.
-
-### 4. Regenerate All 7 Publication Vector Figures & Recompile the Zero-Warning REVTeX 4.2 PDF
-```bash
-python paper/generate_v5_k6_figures.py
+# 3. Regenerate all 4 self-contained vector figures & recompile zero-warning REVTeX 4.2 PDF
+python paper/generate_v6_figures.py
 node paper/build_revtex_pdf.mjs
+
+# 4. Optional live recomputations (require classy / h5py / external Planck+ACT archives)
+python src/run_table2_sensitivities.py              # Live-CLASS Table 2 sensitivity suite
+python src/run_camels_shocks_audit.py               # Stream public CAMELS-TNG CV_0 snapshots (Table 9)
+python native_class/build_vcdm_class.py             # Build patched Type-II VCDM CLASS v3.3.3 binary
+python native_class/six_block_likelihood.py --include-k5 --include-w0wa
+```
+
+---
+
+## Repository Structure
+
+```text
+.
+├── reproduce.py                  # Offline verification & full receipt/PSIS/manuscript gate
+├── src/
+│   ├── levity_v6_model.py        # Self-contained v6.0 physics engine (Doroshkevich, 6-state ODE, VCDM table)
+│   ├── psis_evidence.py          # Vehtari et al. (2024) PSIS smoothing & prior volumes
+│   ├── run_table2_sensitivities.py  # Live-CLASS Table 2 sensitivity generator
+│   └── run_camels_shocks_audit.py   # Streaming 3D CAMELS-IllustrisTNG CV_0 audit (Table 9)
+├── native_class/
+│   ├── vcdm_table.h              # Type-II VCDM CLASS v3.3.3 C header (Eq. 13)
+│   ├── build_vcdm_class.py       # Patched CLASS v3.3.3 + gr_class builder
+│   ├── six_block_likelihood.py   # Full six-block CMB + LSS + BAO + SN likelihood evaluator
+│   ├── likelihood_manifest.json  # Frozen v6.0 endpoints, CLASS precision, & dataset SHA-256 hashes
+│   ├── neutrino_config.py        # Unified 3 x 0.02 eV neutrino prescription
+│   ├── BUILD_CLASS.md            # Compilation & external public data instructions
+│   └── LIKELIHOOD.md             # Six-block likelihood specification
+├── data/                         # Bundled DESI DR2, DES-Dovekie, Pantheon+, Union3, thermal.npz & v6 cache
+├── receipts/                     # Provenance-stamped v6.0 locked, PSIS (346 / 1,500 / 1,500 / 1,500 draws), 9D CamSpec, Table 2 & CAMELS receipts
+└── paper/
+    ├── cosmic_levity_paper.md    # Canonical Markdown manuscript
+    ├── cosmic_levity_paper.tex   # Generated REVTeX 4.2 source
+    ├── cosmic_levity_paper.pdf   # Compiled 39-page zero-warning PDF
+    ├── build_revtex_pdf.mjs      # Markdown -> REVTeX 4.2 -> PDF build script
+    ├── generate_v6_figures.py    # Self-contained vector figure generator
+    └── figures/                  # 4 vector PDF figures (Figures 1-4)
 ```
